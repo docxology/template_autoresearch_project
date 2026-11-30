@@ -49,8 +49,14 @@ def test_build_table_specs_generates_compact_registry_and_diagnostic_tables() ->
                 "id": "readiness-smoke",
                 "status": "graded",
                 "score": 1.0,
-                "grading_output_path": "output/reports/score.json",
-            }
+                "grading_output_path": "output/reports/benchmark_readiness_smoke.json",
+            },
+            {
+                "id": "ml-loop-score",
+                "status": "graded",
+                "score": 0.95,
+                "grading_output_path": "output/reports/ml_benchmark_score.json",
+            },
         ]
     }
     artifact_manifest = {"entries": [{"path": "output/data/autoresearch_loop.json", "size_bytes": 123}]}
@@ -290,6 +296,17 @@ def test_build_table_specs_generates_compact_registry_and_diagnostic_tables() ->
     assert "@fig:ml_candidate_scores" in tables["FIGURE_METHOD_TABLE"][0]
     assert "`ml_candidate_intervals.json`" in tables["FIGURE_METHOD_TABLE"][0]
     assert "mlp tanh 64" in tables["ML_CANDIDATE_LEDGER_TABLE"][0]
+    benchmark_table, benchmark_source, benchmark_pointer = tables["BENCHMARK_SCORE_TABLE"]
+    grades, report_paths = benchmark_table.split("\n\nGrading report paths\n\n")
+    assert grades.startswith("| Benchmark task | Status | Score |\n")
+    assert "| readiness-smoke | graded | 1 |" in grades
+    assert "| ml-loop-score | graded | 0.95 |" in grades
+    assert grades.endswith("{#tbl:benchmark-scores}")
+    assert report_paths.splitlines() == [
+        "- `readiness-smoke` — `output/reports/benchmark_readiness_smoke.json`",
+        "- `ml-loop-score` — `output/reports/ml_benchmark_score.json`",
+    ]
+    assert (benchmark_source, benchmark_pointer) == ("output/data/benchmark_scores.json", "/tasks")
     assert "macro F1" in tables["BOOTSTRAP_INTERVAL_TABLE"][0]
     assert "objective selection" in tables["DIAGNOSTIC_BOUNDARY_TABLE"][0]
     assert "T1195.002" in tables["SECURITY_THREAT_MODEL_TABLE"][0]
