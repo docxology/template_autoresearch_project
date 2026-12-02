@@ -53,7 +53,7 @@ FIGURE_METHODS: dict[str, str] = {
     "fig:ml_probability_margin_distribution": "Confidence and margin histograms split by correctness.",
     "fig:ml_bootstrap_intervals": "Horizontal percentile-bootstrap interval plot.",
     "fig:ml_paired_correctness": "Matched accepted-versus-baseline correctness heatmap.",
-    "fig:ml_selective_accuracy": "Confidence-threshold coverage and selective-accuracy line chart.",
+    "fig:ml_selective_accuracy": "Coverage and selective accuracy by threshold.",
     "fig:ml_probability_quality": "Brier score and negative-log-likelihood bar comparison.",
     "fig:ml_training_dynamics": "Final and best-epoch accuracy bars plus train-test gap bars.",
     "fig:ml_candidate_rank_stability": "Bootstrap top-rank frequency and mean-rank comparison.",
