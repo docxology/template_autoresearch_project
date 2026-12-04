@@ -1,3 +1,7 @@
+```{=html}
+<!--template-web-source-c8a0014d281a165264df4fbdc49ff408f656cf6eefcf4256a60109d86b370578-0-start-->
+```
+
 ```{=latex}
 \thispagestyle{empty}
 \setlength{\parskip}{0pt}
@@ -23,8 +27,9 @@
 | Field | Value |
 | --- | --- |
 | Title | Bounded AutoResearch for a Tiny Reproducible Machine-Learning Task |
-| Version | 0.4.0 |
+| Version | 0.3.2 |
 | Concept DOI | 10.5281/zenodo.20417016 |
+| Version DOI | 10.5281/zenodo.20931907 |
 | GitHub | docxology/template_autoresearch_project |
 | Zenodo | [https://zenodo.org/records/20417016](https://zenodo.org/records/20417016) |
 | SHA-256 | pending |
@@ -54,11 +59,19 @@ Structured manifest: `../data/transmission_manifest.json`
 
 <!-- BEGINNING OF TRANSMISSION -->
 
+```{=html}
+<!--template-web-source-c8a0014d281a165264df4fbdc49ff408f656cf6eefcf4256a60109d86b370578-0-end-->
+```
+
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-c8a0014d281a165264df4fbdc49ff408f656cf6eefcf4256a60109d86b370578-1-start-->
+```
 
 # Abstract {#sec:abstract}
 
@@ -88,11 +101,19 @@ with `0` checksum mismatch(es). The final
 readiness status is `passed`, with review gates deferred to a
 human rather than self-approved by the generated run.
 
+```{=html}
+<!--template-web-source-c8a0014d281a165264df4fbdc49ff408f656cf6eefcf4256a60109d86b370578-1-end-->
+```
+
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-c8a0014d281a165264df4fbdc49ff408f656cf6eefcf4256a60109d86b370578-2-start-->
+```
 
 # Introduction {#sec:introduction}
 
@@ -329,18 +350,26 @@ exemplar borrows those frameworks as disciplined analogies for local research
 artifact integrity: checksums, inventories, review gates, and explicit
 non-claims, not production deployment certification.
 
+```{=html}
+<!--template-web-source-c8a0014d281a165264df4fbdc49ff408f656cf6eefcf4256a60109d86b370578-2-end-->
+```
+
 
 
 ---
 
 
 
+```{=html}
+<!--template-web-source-c8a0014d281a165264df4fbdc49ff408f656cf6eefcf4256a60109d86b370578-3-start-->
+```
+
 # Methodology {#sec:methodology}
 
 The loop is implemented through the project source surface summarized by the
 validated run artifacts. The project scripts remain thin dispatchers; reusable
 behavior writes `output/data/autoresearch_loop.json`, `output/data/ml_task_results.json`,
-`figures/figure_registry.json`, `output/data/autoresearch_phase_ledger.json`, and
+`output/figures/figure_registry.json`, `output/data/autoresearch_phase_ledger.json`, and
 `output/data/manuscript_variable_provenance.json`.
 
 ## Task And Data {#sec:task-data}
@@ -401,13 +430,7 @@ The run follows `7` configured stages:
 - Resolve the human-authored program, project topic, and research questions.
 - Build an `AutoResearchPlan` from the domain profile, experiment plan, and
   pipeline DAG.
-- Validate exact stage-gate names declared in `autoresearch.yaml`: an entry
-Validation rejects unknown stage names — misspelling a gate name halts configuration before any phase executes.
-  naming a stage absent from `pipeline.yaml` is a validation error
-  (`AUTORESEARCH.STAGE_UNKNOWN`), never silently skipped. The claim substance
-  gate has negative controls in `tests/test_gate_negative_controls.py`, which
-  feeds missing, hollow, and garbage evidence artifacts and asserts each claim
-  is rejected.
+- Validate exact stage-gate names declared in `autoresearch.yaml`.
 - Evaluate the configured `MNIST` candidate set up to the
   configured iteration budget.
 - Generate claims only from configured questions and local artifact paths.
@@ -496,12 +519,12 @@ the threat model and inventory, not manually maintained.
 
 | Security artifact | Path | Summary |
 | --- | --- | --- |
-| profile | [security profile](../data/autoresearch_security_profile.json) | local_deterministic |
-| threat model | [threat model](../data/autoresearch_threat_model.json) | default_offline |
-| inventory | [supply inventory](../data/autoresearch_supply_chain_inventory.json) | 14 inputs |
-| inventory export | [inventory export](../data/autoresearch_inventory_export.json) | local non-SBOM export |
-| attestation | [integrity attestation](../data/autoresearch_integrity_attestation.json) | passed |
-| review | [security review](../reports/autoresearch_security_review.md) | human review input |
+| profile | `autoresearch_security_profile.json` | local_deterministic |
+| threat model | `autoresearch_threat_model.json` | default_offline |
+| inventory | `autoresearch_supply_chain_inventory.json` | 14 inputs |
+| inventory export | `autoresearch_inventory_export.json` | local non-SBOM export |
+| attestation | `autoresearch_integrity_attestation.json` | passed |
+| review | `autoresearch_security_review.md` | human review input |
 
 : Local security artifacts generated for the bounded AutoResearch run. {#tbl:security-artifacts}
 
@@ -545,7 +568,7 @@ The experiment writes `output/data/ml_task_results.json`, `output/data/ml_candid
 `output/reports/ml_benchmark_score.json`, `output/data/benchmark_boundary.json`,
 `output/data/figure_quality_report.json`, and
 registered figures through
-`figures/figure_registry.json`. The diagnostic payloads preserve probabilities,
+`output/figures/figure_registry.json`. The diagnostic payloads preserve probabilities,
 confidence and margin summaries, class metrics, calibration bins,
 confusion-pair summaries, train/test gaps, deterministic no-retrain
 perturbation scores, bootstrap intervals, paired baseline comparison,
@@ -581,41 +604,49 @@ maintained manually.
 
 | Figure | Source | Method | Scope |
 | --- | --- | --- | --- |
-| @fig:autoresearch_candidate_lifecycle | [candidate ledger](../data/ml_candidate_ledger.json) | Candidate lifecycle status-count bar chart. | Lifecycle counts describe bounded orchestration, not autonomous approval. |
-| @fig:autoresearch_closure_flow | [loop](../data/autoresearch_loop.json) | File-backed process-flow diagram from final loop state. | The workflow is file-backed and inspectable but not self-approving. |
-| @fig:autoresearch_integrity_chain | [integrity attestation](../data/autoresearch_integrity_attestation.json) | Local checksum attestation chain with checked, missing, and mismatch counts. | Integrity checks are local SHA-256 observations and are not externally signed provenance. |
-| @fig:autoresearch_security_control_matrix | [threat model](../data/autoresearch_threat_model.json) | Structured control matrix from local threat-model controls. | Controls are local research-artifact safeguards, not production security certification. |
-| @fig:autoresearch_stage_matrix | [loop](../data/autoresearch_loop.json) | Horizontal count summary from final loop metrics. | Readiness artifacts summarize local validation only; publication approval is human. |
-| @fig:ml_bootstrap_intervals | [bootstrap intervals](../data/ml_bootstrap_intervals.json) | Horizontal percentile-bootstrap interval plot. | Bootstrap intervals summarize local test-set resampling only. |
-| @fig:ml_calibration_reliability | [calibration report](../data/ml_calibration_report.json) | Reliability curve with confidence-bin support histogram. | Calibration values describe the fixed local split only. |
-| @fig:ml_candidate_rank_stability | [candidate rank stability](../data/ml_candidate_rank_stability.json) | Bootstrap top-rank frequency and mean-rank comparison. | Rank stability describes local resampling behavior, not model-selection certainty. |
-| @fig:ml_candidate_scores | [candidate intervals](../data/ml_candidate_intervals.json) | Lollipop accuracy comparison with Wilson interval error bars and direct labels. | Scores apply only to the fixed local subset and configured candidates. |
-| @fig:ml_classification_metrics_heatmap | [class diagnostics](../data/ml_classification_diagnostics.json) | Per-class precision, recall, and F1 heatmap. | Class metrics diagnose this run only and are not full-dataset estimates. |
-| @fig:ml_complexity_accuracy | [task results](../data/ml_task_results.json) | Log-parameter scatter plot against held-out accuracy. | The plot compares this bounded candidate set and does not infer a scaling law. |
-| @fig:ml_confusion_matrix | [confusion matrix](../data/ml_confusion_matrix.csv) | Row-normalized heatmap with cell counts and row percentages. | Confusion counts diagnose this run only and do not imply full-dataset generalization. |
-| @fig:ml_confusion_pairs | [class diagnostics](../data/ml_classification_diagnostics.json) | Ranked off-diagonal confusion-pair bars with true-class error rates. | Pair counts identify local error cases and are not a general taxonomy. |
-| @fig:ml_generalization_gap | [class diagnostics](../data/ml_classification_diagnostics.json) | Grouped train/test accuracy and loss bars by evaluated candidate. | Gaps are local bounded-loop diagnostics, not convergence guarantees. |
-| @fig:ml_learning_curves | [training history](../data/ml_training_history.csv) | Epoch-level held-out accuracy lines with accepted best-epoch marker. | Learning curves diagnose configured training only, not convergence in general. |
-| @fig:ml_paired_correctness | [paired comparison](../data/ml_paired_comparison.json) | Matched accepted-versus-baseline correctness heatmap. | Matched comparison is limited to the fixed local test split. |
-| @fig:ml_per_class_accuracy | [confusion matrix](../data/ml_confusion_matrix.csv) | Per-class accuracy bars computed from the confusion matrix diagonal. | Per-class values diagnose this local split only and do not certify robustness. |
-| @fig:ml_probability_margin_distribution | [probability diagnostics](../data/ml_probability_diagnostics.json) | Confidence and margin histograms split by correctness. | Distributions are descriptive diagnostics for the fixed local test split. |
-| @fig:ml_probability_quality | [statistical summary](../data/ml_statistical_summary.json) | Brier score and negative-log-likelihood bar comparison. | Probability-quality metrics compare the configured evaluated candidates only. |
-| @fig:ml_robustness_matrix | [robustness report](../data/ml_robustness_report.json) | Candidate-by-transform accuracy heatmap for deterministic perturbations. | Deterministic perturbations are a smoke test and do not certify robustness. |
-| @fig:ml_selective_accuracy | [statistical summary](../data/ml_statistical_summary.json) | Confidence-threshold coverage and selective-accuracy line chart. | Selective accuracy describes thresholded predictions on the fixed local split only. |
-| @fig:ml_training_dynamics | [training diagnostics](../data/ml_training_diagnostics.json) | Final and best-epoch accuracy bars plus train-test gap bars. | Training dynamics diagnose this configured deterministic run only. |
-| @fig:mnist_class_balance | [class balance](../data/ml_class_balance.json) | Grouped train/test class-count bars from the local MNIST fixture. | Class counts describe the local fixed fixture and are not population statistics. |
-| @fig:mnist_error_examples | [error examples](../data/ml_error_examples.json) | Deterministic grid of the first accepted-candidate misclassifications. | Examples are qualitative diagnostics for this run, not an error taxonomy. |
-| @fig:mnist_subset_contact_sheet | [small](../../data/mnist_small.npz) | Class-balanced contact sheet from fixed local MNIST arrays. | The sheet illustrates the local fixed subset and is not a statistical sample claim. |
+| @fig:autoresearch_candidate_lifecycle | `ml_candidate_ledger.json` | Candidate lifecycle status-count bar chart. | Lifecycle counts describe bounded orchestration, not autonomous approval. |
+| @fig:autoresearch_closure_flow | `autoresearch_loop.json` | File-backed process-flow diagram from final loop state. | The workflow is file-backed and inspectable but not self-approving. |
+| @fig:autoresearch_integrity_chain | `autoresearch_integrity_attestation.json` | Local checksum attestation chain with checked, missing, and mismatch counts. | Integrity checks are local SHA-256 observations and are not externally signed provenance. |
+| @fig:autoresearch_security_control_matrix | `autoresearch_threat_model.json` | Structured control matrix from local threat-model controls. | Controls are local research-artifact safeguards, not production security certification. |
+| @fig:autoresearch_stage_matrix | `autoresearch_loop.json` | Horizontal count summary from final loop metrics. | Readiness artifacts summarize local validation only; publication approval is human. |
+| @fig:ml_bootstrap_intervals | `ml_bootstrap_intervals.json` | Horizontal percentile-bootstrap interval plot. | Bootstrap intervals summarize local test-set resampling only. |
+| @fig:ml_calibration_reliability | `ml_calibration_report.json` | Reliability curve with confidence-bin support histogram. | Calibration values describe the fixed local split only. |
+| @fig:ml_candidate_rank_stability | `ml_candidate_rank_stability.json` | Bootstrap top-rank frequency and mean-rank comparison. | Rank stability describes local resampling behavior, not model-selection certainty. |
+| @fig:ml_candidate_scores | `ml_candidate_intervals.json` | Lollipop accuracy comparison with Wilson interval error bars and direct labels. | Scores apply only to the fixed local subset and configured candidates. |
+| @fig:ml_classification_metrics_heatmap | `ml_classification_diagnostics.json` | Per-class precision, recall, and F1 heatmap. | Class metrics diagnose this run only and are not full-dataset estimates. |
+| @fig:ml_complexity_accuracy | `ml_task_results.json` | Log-parameter scatter plot against held-out accuracy. | The plot compares this bounded candidate set and does not infer a scaling law. |
+| @fig:ml_confusion_matrix | `ml_confusion_matrix.csv` | Row-normalized heatmap with cell counts and row percentages. | Confusion counts diagnose this run only and do not imply full-dataset generalization. |
+| @fig:ml_confusion_pairs | `ml_classification_diagnostics.json` | Ranked off-diagonal confusion-pair bars with true-class error rates. | Pair counts identify local error cases and are not a general taxonomy. |
+| @fig:ml_generalization_gap | `ml_classification_diagnostics.json` | Grouped train/test accuracy and loss bars by evaluated candidate. | Gaps are local bounded-loop diagnostics, not convergence guarantees. |
+| @fig:ml_learning_curves | `ml_training_history.csv` | Epoch-level held-out accuracy lines with accepted best-epoch marker. | Learning curves diagnose configured training only, not convergence in general. |
+| @fig:ml_paired_correctness | `ml_paired_comparison.json` | Matched accepted-versus-baseline correctness heatmap. | Matched comparison is limited to the fixed local test split. |
+| @fig:ml_per_class_accuracy | `ml_confusion_matrix.csv` | Per-class accuracy bars computed from the confusion matrix diagonal. | Per-class values diagnose this local split only and do not certify robustness. |
+| @fig:ml_probability_margin_distribution | `ml_probability_diagnostics.json` | Confidence and margin histograms split by correctness. | Distributions are descriptive diagnostics for the fixed local test split. |
+| @fig:ml_probability_quality | `ml_statistical_summary.json` | Brier score and negative-log-likelihood bar comparison. | Probability-quality metrics compare the configured evaluated candidates only. |
+| @fig:ml_robustness_matrix | `ml_robustness_report.json` | Candidate-by-transform accuracy heatmap for deterministic perturbations. | Deterministic perturbations are a smoke test and do not certify robustness. |
+| @fig:ml_selective_accuracy | `ml_statistical_summary.json` | Coverage and selective accuracy by threshold. | Selective accuracy describes thresholded predictions on the fixed local split only. |
+| @fig:ml_training_dynamics | `ml_training_diagnostics.json` | Final and best-epoch accuracy bars plus train-test gap bars. | Training dynamics diagnose this configured deterministic run only. |
+| @fig:mnist_class_balance | `ml_class_balance.json` | Grouped train/test class-count bars from the local MNIST fixture. | Class counts describe the local fixed fixture and are not population statistics. |
+| @fig:mnist_error_examples | `ml_error_examples.json` | Deterministic grid of the first accepted-candidate misclassifications. | Examples are qualitative diagnostics for this run, not an error taxonomy. |
+| @fig:mnist_subset_contact_sheet | `mnist_small.npz` | Class-balanced contact sheet from fixed local MNIST arrays. | The sheet illustrates the local fixed subset and is not a statistical sample claim. |
 
-: Registry-backed figure methods from [`figure_registry.json`](figures/figure_registry.json); full validation hooks, alt text, and claim boundaries remain in the registry. {#tbl:figure-methods}
+: Registry-backed figure methods from `figure_registry.json`; full validation hooks, alt text, and claim boundaries remain in the registry. {#tbl:figure-methods}
 
 \endgroup
+
+```{=html}
+<!--template-web-source-c8a0014d281a165264df4fbdc49ff408f656cf6eefcf4256a60109d86b370578-3-end-->
+```
 
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-c8a0014d281a165264df4fbdc49ff408f656cf6eefcf4256a60109d86b370578-4-start-->
+```
 
 # Results {#sec:results}
 
@@ -892,11 +923,9 @@ candidate probability-quality comparison in @fig:ml_probability_quality
 keeps accuracy separate from proper-score behavior, so the selected candidate is
 not treated as automatically best on every diagnostic axis.
 
-![Confidence-threshold trade-off for exp-mlp-tanh-64 from output/data/ml_statistical_summary.json; the plot compares retained coverage, selective accuracy, and the unthresholded accepted-candidate accuracy on the fixed local split. Generation method: Confidence-threshold coverage and selective-accuracy line chart. Registry metadata records the generation method, source artifact, and claim boundary for validation.](figures/ml_selective_accuracy.png){#fig:ml_selective_accuracy width="0.76\textwidth"}
+![Confidence-threshold trade-off for exp-mlp-tanh-64 from output/data/ml_statistical_summary.json; the plot compares retained coverage, selective accuracy, and the unthresholded accepted-candidate accuracy on the fixed local split. Generation method: Coverage and selective accuracy by threshold. Registry metadata records the generation method, source artifact, and claim boundary for validation.](figures/ml_selective_accuracy.png){#fig:ml_selective_accuracy width="0.76\textwidth"}
 
 ![Brier score and negative log likelihood for evaluated candidates from output/data/ml_statistical_summary.json; lower values indicate better probability quality within the configured local run, and the accepted candidate is highlighted. Generation method: Brier score and negative-log-likelihood bar comparison. Registry metadata records the generation method, source artifact, and claim boundary for validation.](figures/ml_probability_quality.png){#fig:ml_probability_quality width="0.82\textwidth"}
-
-\clearpage
 
 | Statistic | Value |
 | --- | --- |
@@ -962,11 +991,11 @@ surface supports and what it does not support.
 
 | Surface | Source | Method | Supports | Does not support |
 | --- | --- | --- | --- | --- |
-| objective selection | [task results](../data/ml_task_results.json) | rank evaluated candidates by configured held-out metric and deterministic tie... | accepted-candidate selection within this fixed local task | full MNIST state-of-the-art, external benchmark leadership, or universal mode... |
-| descriptive diagnostics | [class diagnostics](../data/ml_classification_diagnostics.json) | per-class metrics, calibration, probability quality, and paired comparison | local error analysis and uncertainty description | population-level certification or deployment readiness |
-| robustness smoke test | [robustness report](../data/ml_robustness_report.json) | deterministic no-retrain transforms applied to the fixed test split | small perturbation smoke-test evidence | adversarial robustness or distribution-shift robustness |
-| artifact integrity | [integrity attestation](../data/autoresearch_integrity_attestation.json) | local SHA-256 checks over declared inputs and generated artifacts | local artifact integrity evidence for the run | external signing, production SLSA compliance, or runtime intrusion detection |
-| review governance | [review decisions](../data/review_decisions.json) | deferred generated review decisions with human review required | readiness for human review | machine self-approval or publication acceptance |
+| objective selection | `ml_task_results.json` | rank evaluated candidates by configured held-out metric and deterministic tie... | accepted-candidate selection within this fixed local task | full MNIST state-of-the-art, external benchmark leadership, or universal mode... |
+| descriptive diagnostics | `ml_classification_diagnostics.json` | per-class metrics, calibration, probability quality, and paired comparison | local error analysis and uncertainty description | population-level certification or deployment readiness |
+| robustness smoke test | `ml_robustness_report.json` | deterministic no-retrain transforms applied to the fixed test split | small perturbation smoke-test evidence | adversarial robustness or distribution-shift robustness |
+| artifact integrity | `autoresearch_integrity_attestation.json` | local SHA-256 checks over declared inputs and generated artifacts | local artifact integrity evidence for the run | external signing, production SLSA compliance, or runtime intrusion detection |
+| review governance | `review_decisions.json` | deferred generated review decisions with human review required | readiness for human review | machine self-approval or publication acceptance |
 
 : Diagnostic claim-boundary table from `output/data/ml_diagnostic_boundary.json`. {#tbl:diagnostic-boundary}
 
@@ -982,98 +1011,111 @@ observed artifact record(s) with checksums and approval state
 `false`. The phase ledger records
 `3` settlement pass(es), while the
 figure-quality report covers `25` registered
-figure(s) with validity `false`.
+figure(s) with validity `true`.
 
 ![Validated AutoResearch run with 7 stages, 6 supported claims, and 78 required artifacts from output/data/autoresearch_loop.json; the count summarizes readiness artifacts, not human approval. Generation method: Horizontal count summary from final loop metrics. Registry metadata records the generation method, source artifact, and claim boundary for validation.](figures/autoresearch_stage_matrix.png){#fig:autoresearch_stage_matrix width="0.8\textwidth"}
 
 ![File-backed AutoResearch closure from program through review, with 6 supported claims and readiness passed; review remains a deferred human decision and the provenance path remains inspectable. Generation method: File-backed process-flow diagram from final loop state. Registry metadata records the generation method, source artifact, and claim boundary for validation.](figures/autoresearch_closure_flow.png){#fig:autoresearch_closure_flow width="0.95\textwidth"}
 
-\clearpage
+| Artifact | Role | Bytes |
+| --- | --- | --- |
+| output/data/autoresearch_claims.json | Loop artifact | 1766 |
+| output/data/autoresearch_evidence_overview.json | Evidence registry | 4443 |
+| output/data/autoresearch_integrity_attestation.json | Security evidence | 22760 |
+| output/data/autoresearch_inventory_export.json | Security evidence | 20160 |
+| output/data/autoresearch_loop.json | Loop artifact | 15943 |
+| output/data/autoresearch_phase_ledger.json | Run or candidate ledger | 3779 |
+| output/data/autoresearch_plan.json | Loop artifact | 20257 |
+| output/data/autoresearch_review_packet.json | Review packet | 16062 |
+| output/data/autoresearch_schema_manifest.json | Loop artifact | 7226 |
+| output/data/autoresearch_security_profile.json | Security evidence | 1537 |
+| output/data/autoresearch_stage_matrix.csv | Loop artifact | 749 |
+| output/data/autoresearch_supply_chain_inventory.json | Security evidence | 21416 |
+| output/data/autoresearch_threat_model.json | Security evidence | 6370 |
+| output/data/benchmark_boundary.json | Benchmark grading | 2363 |
+| output/data/benchmark_scores.json | Benchmark grading | 621 |
+| output/data/figure_quality_report.json | Loop artifact | 15965 |
+| output/data/figure_style.json | Loop artifact | 1117 |
+| output/data/idea_ledger.json | Run or candidate ledger | 4645 |
+| output/data/manuscript_figure_blocks.json | Manuscript hydration | 13043 |
+| output/data/manuscript_variable_provenance.json | Manuscript hydration | 30891 |
+| output/data/manuscript_variables.json | Manuscript hydration | 54229 |
+| output/data/ml_bootstrap_intervals.json | Loop artifact | 615 |
+| output/data/ml_calibration_bin_intervals.json | Loop artifact | 2879 |
+| output/data/ml_calibration_report.json | Loop artifact | 2201 |
+| output/data/ml_candidate_intervals.json | Loop artifact | 1577 |
+| output/data/ml_candidate_ledger.json | Run or candidate ledger | 570872 |
+| output/data/ml_candidate_rank_stability.json | Loop artifact | 3135 |
+| output/data/ml_candidate_selection_audit.json | Loop artifact | 2145 |
+| output/data/ml_class_balance.json | Loop artifact | 2393 |
+| output/data/ml_classification_diagnostics.json | Loop artifact | 4246 |
+| output/data/ml_confusion_matrix.csv | Loop artifact | 271 |
+| output/data/ml_diagnostic_boundary.json | Loop artifact | 2064 |
+| output/data/ml_error_examples.json | Loop artifact | 989 |
+| output/data/ml_paired_comparison.json | Loop artifact | 470 |
+| output/data/ml_prediction_records.json | Loop artifact | 989913 |
+| output/data/ml_probability_diagnostics.json | Loop artifact | 3045 |
+| output/data/ml_robustness_report.json | Loop artifact | 3758 |
+| output/data/ml_statistical_summary.json | Loop artifact | 3032 |
+| output/data/ml_task_results.json | Loop artifact | 703566 |
+| output/data/ml_training_diagnostics.json | Loop artifact | 2968 |
+| output/data/ml_training_history.csv | Loop artifact | 6775 |
+| output/data/mnist_task_config.json | Loop artifact | 3926 |
+| output/data/research_object_manifest.json | Loop artifact | 20591 |
+| output/data/research_program.json | Loop artifact | 823 |
+| output/data/review_decisions.json | Review packet | 669 |
+| output/data/run_ledger.json | Run or candidate ledger | 328 |
+| output/data/transmission_manifest.json | Loop artifact | 366 |
+| output/figures/autoresearch_candidate_lifecycle.png | Generated figure | 31185 |
+| output/figures/autoresearch_closure_flow.png | Generated figure | 54856 |
+| output/figures/autoresearch_integrity_chain.png | Generated figure | 56228 |
+| output/figures/autoresearch_security_control_matrix.png | Generated figure | 91646 |
+| output/figures/autoresearch_stage_matrix.png | Generated figure | 28114 |
+| output/figures/figure_registry.json | Loop artifact | 30636 |
+| output/figures/ml_bootstrap_intervals.png | Generated figure | 25025 |
+| output/figures/ml_calibration_reliability.png | Generated figure | 77375 |
+| output/figures/ml_candidate_rank_stability.png | Generated figure | 53352 |
+| output/figures/ml_candidate_scores.png | Generated figure | 71111 |
+| output/figures/ml_classification_metrics_heatmap.png | Generated figure | 63338 |
+| output/figures/ml_complexity_accuracy.png | Generated figure | 45854 |
+| output/figures/ml_confusion_matrix.png | Generated figure | 91010 |
+| output/figures/ml_confusion_pairs.png | Generated figure | 39269 |
+| output/figures/ml_generalization_gap.png | Generated figure | 49157 |
+| output/figures/ml_learning_curves.png | Generated figure | 66687 |
+| output/figures/ml_paired_correctness.png | Generated figure | 45890 |
+| output/figures/ml_per_class_accuracy.png | Generated figure | 42623 |
+| output/figures/ml_probability_margin_distribution.png | Generated figure | 47234 |
+| output/figures/ml_probability_quality.png | Generated figure | 51530 |
+| output/figures/ml_robustness_matrix.png | Generated figure | 60709 |
+| output/figures/ml_selective_accuracy.png | Generated figure | 56823 |
+| output/figures/ml_training_dynamics.png | Generated figure | 59676 |
+| output/figures/mnist_class_balance.png | Generated figure | 38561 |
+| output/figures/mnist_error_examples.png | Generated figure | 44348 |
+| output/figures/mnist_subset_contact_sheet.png | Generated figure | 32916 |
+| output/figures/transmission_integrity_strip.png | Generated figure | 17761 |
+| output/figures/transmission_pairing.png | Generated figure | 7476 |
+| output/manuscript/00_00_transmission_begin.md | Manuscript hydration | 1484 |
+| output/manuscript/00_abstract.md | Manuscript hydration | 1451 |
+| output/manuscript/01_introduction.md | Manuscript hydration | 14774 |
+| output/manuscript/02_methodology.md | Manuscript hydration | 20240 |
+| output/manuscript/03_results.md | Manuscript hydration | 39461 |
+| output/manuscript/04_conclusion.md | Manuscript hydration | 2642 |
+| output/manuscript/99_references.md | Manuscript hydration | 58 |
+| output/manuscript/99_zz_transmission_end.md | Manuscript hydration | 503 |
+| output/manuscript/config.yaml | Manuscript hydration | 3233 |
+| output/manuscript/preamble.md | Manuscript hydration | 151 |
+| output/manuscript/references.bib | Manuscript hydration | 23228 |
+| output/reports/autoresearch_evidence_overview.md | Evidence registry | 1138 |
+| output/reports/autoresearch_loop.json | Loop artifact | 15943 |
+| output/reports/autoresearch_loop.md | Loop artifact | 1982 |
+| output/reports/autoresearch_review_packet.md | Review packet | 912 |
+| output/reports/autoresearch_security_review.md | Review packet | 1104 |
+| output/reports/autoresearch_summary.md | Loop artifact | 255 |
+| output/reports/benchmark_readiness_smoke.json | Benchmark grading | 778 |
+| output/reports/ml_benchmark_score.json | Benchmark grading | 382 |
+| output/reports/ml_experiment_report.md | Loop artifact | 1687 |
 
-| Artifact | Role |
-| --- | --- |
-| output/data/autoresearch_claims.json | Loop artifact |
-| output/data/autoresearch_evidence_overview.json | Evidence registry |
-| output/data/autoresearch_integrity_attestation.json | Security evidence |
-| output/data/autoresearch_inventory_export.json | Security evidence |
-| output/data/autoresearch_loop.json | Loop artifact |
-| output/data/autoresearch_phase_ledger.json | Run or candidate ledger |
-| output/data/autoresearch_plan.json | Loop artifact |
-| output/data/autoresearch_review_packet.json | Review packet |
-| output/data/autoresearch_schema_manifest.json | Loop artifact |
-| output/data/autoresearch_security_profile.json | Security evidence |
-| output/data/autoresearch_stage_matrix.csv | Loop artifact |
-| output/data/autoresearch_supply_chain_inventory.json | Security evidence |
-| output/data/autoresearch_threat_model.json | Security evidence |
-| output/data/benchmark_boundary.json | Benchmark grading |
-| output/data/benchmark_scores.json | Benchmark grading |
-| output/data/figure_quality_report.json | Loop artifact |
-| output/data/figure_style.json | Loop artifact |
-| output/data/idea_ledger.json | Run or candidate ledger |
-| output/data/ml_bootstrap_intervals.json | Loop artifact |
-| output/data/ml_calibration_bin_intervals.json | Loop artifact |
-| output/data/ml_calibration_report.json | Loop artifact |
-| output/data/ml_candidate_intervals.json | Loop artifact |
-| output/data/ml_candidate_ledger.json | Run or candidate ledger |
-| output/data/ml_candidate_rank_stability.json | Loop artifact |
-| output/data/ml_candidate_selection_audit.json | Loop artifact |
-| output/data/ml_class_balance.json | Loop artifact |
-| output/data/ml_classification_diagnostics.json | Loop artifact |
-| output/data/ml_confusion_matrix.csv | Loop artifact |
-| output/data/ml_diagnostic_boundary.json | Loop artifact |
-| output/data/ml_error_examples.json | Loop artifact |
-| output/data/ml_paired_comparison.json | Loop artifact |
-| output/data/ml_prediction_records.json | Loop artifact |
-| output/data/ml_probability_diagnostics.json | Loop artifact |
-| output/data/ml_robustness_report.json | Loop artifact |
-| output/data/ml_statistical_summary.json | Loop artifact |
-| output/data/ml_task_results.json | Loop artifact |
-| output/data/ml_training_diagnostics.json | Loop artifact |
-| output/data/ml_training_history.csv | Loop artifact |
-| output/data/mnist_task_config.json | Loop artifact |
-| output/data/research_object_manifest.json | Loop artifact |
-| output/data/research_program.json | Loop artifact |
-| output/data/review_decisions.json | Review packet |
-| output/data/run_ledger.json | Run or candidate ledger |
-| figures/autoresearch_candidate_lifecycle.png | Generated figure |
-| figures/autoresearch_closure_flow.png | Generated figure |
-| figures/autoresearch_integrity_chain.png | Generated figure |
-| figures/autoresearch_security_control_matrix.png | Generated figure |
-| figures/autoresearch_stage_matrix.png | Generated figure |
-| figures/figure_registry.json | Loop artifact |
-| figures/ml_bootstrap_intervals.png | Generated figure |
-| figures/ml_calibration_reliability.png | Generated figure |
-| figures/ml_candidate_rank_stability.png | Generated figure |
-| figures/ml_candidate_scores.png | Generated figure |
-| figures/ml_classification_metrics_heatmap.png | Generated figure |
-| figures/ml_complexity_accuracy.png | Generated figure |
-| figures/ml_confusion_matrix.png | Generated figure |
-| figures/ml_confusion_pairs.png | Generated figure |
-| figures/ml_generalization_gap.png | Generated figure |
-| figures/ml_learning_curves.png | Generated figure |
-| figures/ml_paired_correctness.png | Generated figure |
-| figures/ml_per_class_accuracy.png | Generated figure |
-| figures/ml_probability_margin_distribution.png | Generated figure |
-| figures/ml_probability_quality.png | Generated figure |
-| figures/ml_robustness_matrix.png | Generated figure |
-| figures/ml_selective_accuracy.png | Generated figure |
-| figures/ml_training_dynamics.png | Generated figure |
-| figures/mnist_class_balance.png | Generated figure |
-| figures/mnist_error_examples.png | Generated figure |
-| figures/mnist_subset_contact_sheet.png | Generated figure |
-| output/reports/autoresearch_evidence_overview.md | Evidence registry |
-| output/reports/autoresearch_loop.json | Loop artifact |
-| output/reports/autoresearch_loop.md | Loop artifact |
-| output/reports/autoresearch_review_packet.md | Review packet |
-| output/reports/autoresearch_security_review.md | Review packet |
-| output/reports/autoresearch_summary.md | Loop artifact |
-| output/reports/benchmark_readiness_smoke.json | Benchmark grading |
-| output/reports/ml_benchmark_score.json | Benchmark grading |
-| output/reports/ml_experiment_report.md | Loop artifact |
-| output/reports/test_results.json | Loop artifact |
-| output/reports/test_results.md | Loop artifact |
-
-: Reviewed upstream analysis and evidence paths from `output/reports/artifact_manifest.json`; unreviewed paths are omitted, and that terminal manifest remains the complete byte authority. {#tbl:autoresearch-loop}
+: Generated artifact manifest from `output/reports/artifact_manifest.json`. {#tbl:autoresearch-loop}
 
 | Gate | Required | Decision | Rationale |
 | --- | --- | --- | --- |
@@ -1082,12 +1124,17 @@ figure(s) with validity `false`.
 
 : Review-gate decisions from `output/data/review_decisions.json`. {#tbl:review-gates}
 
-| Benchmark task | Status | Score | Grading output |
-| --- | --- | --- | --- |
-| readiness-smoke | graded | 1 | `output/reports/benchmark_readiness_smoke.json` |
-| ml-loop-score | graded | 1 | `output/reports/ml_benchmark_score.json` |
+| Benchmark task | Status | Score |
+| --- | --- | --- |
+| readiness-smoke | graded | 1 |
+| ml-loop-score | graded | 1 |
 
 : Benchmark grading table from `output/data/benchmark_scores.json`. {#tbl:benchmark-scores}
+
+Grading report paths
+
+- `readiness-smoke` — `output/reports/benchmark_readiness_smoke.json`
+- `ml-loop-score` — `output/reports/ml_benchmark_score.json`
 
 | Phase | Order | Group | Observed artifacts | Description |
 | --- | --- | --- | --- | --- |
@@ -1112,31 +1159,31 @@ figure(s) with validity `false`.
 
 | Figure | Pixels | Variance | Source exists | Nonblank |
 | --- | --- | --- | --- | --- |
-| `fig:autoresearch_candidate_lifecycle` | 1184x480 | 0.082 | True | True |
-| `fig:autoresearch_closure_flow` | 1664x448 | 0.015 | True | True |
-| `fig:autoresearch_integrity_chain` | 1440x736 | 0.040 | True | True |
-| `fig:autoresearch_security_control_matrix` | 1472x736 | 0.014 | True | True |
-| `fig:autoresearch_stage_matrix` | 1120x416 | 0.079 | True | True |
-| `fig:ml_bootstrap_intervals` | 1152x448 | 0.009 | True | True |
-| `fig:ml_calibration_reliability` | 1152x832 | 0.015 | True | True |
-| `fig:ml_candidate_rank_stability` | 1408x608 | 0.053 | True | True |
-| `fig:ml_candidate_scores` | 1376x688 | 0.013 | True | True |
-| `fig:ml_classification_metrics_heatmap` | 928x832 | 0.085 | True | True |
-| `fig:ml_complexity_accuracy` | 1120x608 | 0.010 | True | True |
-| `fig:ml_confusion_matrix` | 896x768 | 0.045 | True | True |
-| `fig:ml_confusion_pairs` | 1152x576 | 0.129 | True | True |
-| `fig:ml_generalization_gap` | 1184x864 | 0.059 | True | True |
-| `fig:ml_learning_curves` | 1216x608 | 0.018 | True | True |
-| `fig:ml_paired_correctness` | 768x672 | 0.074 | True | True |
-| `fig:ml_per_class_accuracy` | 1152x512 | 0.098 | True | True |
-| `fig:ml_probability_margin_distribution` | 1184x864 | 0.024 | True | True |
-| `fig:ml_probability_quality` | 1344x608 | 0.046 | True | True |
-| `fig:ml_robustness_matrix` | 1280x608 | 0.079 | True | True |
-| `fig:ml_selective_accuracy` | 1088x608 | 0.016 | True | True |
-| `fig:ml_training_dynamics` | 1408x608 | 0.072 | True | True |
-| `fig:mnist_class_balance` | 1216x544 | 0.071 | True | True |
-| `fig:mnist_error_examples` | 1280x736 | 0.234 | True | True |
-| `fig:mnist_subset_contact_sheet` | 1216x544 | 0.230 | True | True |
+| fig:autoresearch_candidate_lifecycle | 1184x480 | 0.083 | True | True |
+| fig:autoresearch_closure_flow | 1664x448 | 0.016 | True | True |
+| fig:autoresearch_integrity_chain | 1440x736 | 0.041 | True | True |
+| fig:autoresearch_security_control_matrix | 1472x736 | 0.014 | True | True |
+| fig:autoresearch_stage_matrix | 1120x416 | 0.080 | True | True |
+| fig:ml_bootstrap_intervals | 1152x448 | 0.009 | True | True |
+| fig:ml_calibration_reliability | 1152x832 | 0.016 | True | True |
+| fig:ml_candidate_rank_stability | 1408x608 | 0.053 | True | True |
+| fig:ml_candidate_scores | 1376x688 | 0.014 | True | True |
+| fig:ml_classification_metrics_heatmap | 928x832 | 0.092 | True | True |
+| fig:ml_complexity_accuracy | 1120x608 | 0.012 | True | True |
+| fig:ml_confusion_matrix | 896x768 | 0.045 | True | True |
+| fig:ml_confusion_pairs | 1152x576 | 0.129 | True | True |
+| fig:ml_generalization_gap | 1184x864 | 0.059 | True | True |
+| fig:ml_learning_curves | 1216x608 | 0.018 | True | True |
+| fig:ml_paired_correctness | 768x672 | 0.074 | True | True |
+| fig:ml_per_class_accuracy | 1152x512 | 0.099 | True | True |
+| fig:ml_probability_margin_distribution | 1184x864 | 0.024 | True | True |
+| fig:ml_probability_quality | 1344x608 | 0.046 | True | True |
+| fig:ml_robustness_matrix | 1280x608 | 0.072 | True | True |
+| fig:ml_selective_accuracy | 1088x608 | 0.017 | True | True |
+| fig:ml_training_dynamics | 1408x608 | 0.072 | True | True |
+| fig:mnist_class_balance | 1216x544 | 0.071 | True | True |
+| fig:mnist_error_examples | 1280x736 | 0.234 | True | True |
+| fig:mnist_subset_contact_sheet | 1216x544 | 0.230 | True | True |
 
 : Figure-quality checks from `output/data/figure_quality_report.json`; 25 registered figure(s) were checked. {#tbl:figure-quality}
 
@@ -1175,8 +1222,6 @@ and results track the latest analysis run rather than hard-coded counts. The
 final readiness status is `passed`; generated review decisions are
 recorded as deferred for human review rather than as self-approval.
 
-\clearpage
-
 | Source artifact | Injected variables or fragments |
 | --- | --- |
 | output/data/autoresearch_integrity_attestation.json | 5 |
@@ -1207,16 +1252,24 @@ recorded as deferred for human review rather than as self-approval.
 | output/data/ml_training_diagnostics.json | 7 |
 | output/data/research_object_manifest.json | 2 |
 | output/data/review_decisions.json | 1 |
-| figures/figure_registry.json | 51 |
+| output/figures/figure_registry.json | 51 |
 | output/reports/artifact_manifest.json | 1 |
 
 : Variable provenance summary from `output/data/manuscript_variable_provenance.json`. {#tbl:variable-provenance}
+
+```{=html}
+<!--template-web-source-c8a0014d281a165264df4fbdc49ff408f656cf6eefcf4256a60109d86b370578-4-end-->
+```
 
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-c8a0014d281a165264df4fbdc49ff408f656cf6eefcf4256a60109d86b370578-5-start-->
+```
 
 # Conclusion {#sec:conclusion}
 
@@ -1259,21 +1312,37 @@ deterministic, evidence-governed baseline remains useful because it preserves th
 part of scientific automation that should not be optional: inspectable
 provenance, explicit limits, and human-governed publication judgment.
 
+```{=html}
+<!--template-web-source-c8a0014d281a165264df4fbdc49ff408f656cf6eefcf4256a60109d86b370578-5-end-->
+```
+
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-c8a0014d281a165264df4fbdc49ff408f656cf6eefcf4256a60109d86b370578-6-start-->
+```
 
 # References
 
 References are managed in `references.bib`.
 
+```{=html}
+<!--template-web-source-c8a0014d281a165264df4fbdc49ff408f656cf6eefcf4256a60109d86b370578-6-end-->
+```
+
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-c8a0014d281a165264df4fbdc49ff408f656cf6eefcf4256a60109d86b370578-7-start-->
+```
 
 ```{=latex}
 % transmission-end-bookend
@@ -1289,11 +1358,11 @@ References are managed in `references.bib`.
 \section*{END OF TRANSMISSION}\label{end-of-transmission}
 ```
 
-**Release:** v0.4.0 · DOI `10.5281/zenodo.20417016` · SHA-256 `pending…` · pairing pending
+**Release:** v0.3.2 · DOI `10.5281/zenodo.20417016` · SHA-256 `pending…` · pairing pending
 
 ![Integrity QR strip](figures/transmission_integrity_strip.png){width=88%}
 
-**Prior:** `v0.3.2` · `10.5281/zenodo.20931907` · `e07b6285…`
+**Prior:** _No prior releases._
 
 ```{=latex}
 \end{samepage}
@@ -1301,3 +1370,7 @@ References are managed in `references.bib`.
 
 
 <!-- END OF TRANSMISSION -->
+
+```{=html}
+<!--template-web-source-c8a0014d281a165264df4fbdc49ff408f656cf6eefcf4256a60109d86b370578-7-end-->
+```
