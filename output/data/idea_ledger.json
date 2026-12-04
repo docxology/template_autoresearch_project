@@ -12,8 +12,8 @@
       "metric_name": "test_accuracy",
       "status": "proposed",
       "touched_paths": [
-        "projects/templates/template_autoresearch_project/mnist_task.yaml",
-        "projects/templates/template_autoresearch_project/src/ml_task.py"
+        "mnist_task.yaml",
+        "src/ml/task.py"
       ]
     },
     {
@@ -28,8 +28,8 @@
       "metric_name": "test_accuracy",
       "status": "proposed",
       "touched_paths": [
-        "projects/templates/template_autoresearch_project/mnist_task.yaml",
-        "projects/templates/template_autoresearch_project/src/ml_task.py"
+        "mnist_task.yaml",
+        "src/ml/task.py"
       ]
     },
     {
@@ -46,8 +46,8 @@
       "metric_name": "test_accuracy",
       "status": "proposed",
       "touched_paths": [
-        "projects/templates/template_autoresearch_project/mnist_task.yaml",
-        "projects/templates/template_autoresearch_project/src/ml_task.py"
+        "mnist_task.yaml",
+        "src/ml/task.py"
       ]
     },
     {
@@ -61,8 +61,8 @@
       "metric_name": "test_accuracy",
       "status": "proposed",
       "touched_paths": [
-        "projects/templates/template_autoresearch_project/mnist_task.yaml",
-        "projects/templates/template_autoresearch_project/src/ml_task.py"
+        "mnist_task.yaml",
+        "src/ml/task.py"
       ]
     },
     {
@@ -76,8 +76,8 @@
       "metric_name": "test_accuracy",
       "status": "proposed",
       "touched_paths": [
-        "projects/templates/template_autoresearch_project/mnist_task.yaml",
-        "projects/templates/template_autoresearch_project/src/ml_task.py"
+        "mnist_task.yaml",
+        "src/ml/task.py"
       ]
     },
     {
@@ -91,7 +91,7 @@
       "metric_name": "readiness_valid",
       "status": "deferred",
       "touched_paths": [
-        "projects/templates/template_autoresearch_project/src/loop.py"
+        "src/loop.py"
       ]
     },
     {
@@ -104,11 +104,11 @@
       "metric_name": "benchmark_status",
       "status": "deferred",
       "touched_paths": [
-        "projects/templates/template_autoresearch_project/src/reports.py"
+        "src/reports.py"
       ]
     }
   ],
-  "generated_at": "2026-07-12T02:49:17+00:00",
+  "generated_at": "2026-12-04T07:50:43+00:00",
   "ideas": [
     {
       "evidence_links": [

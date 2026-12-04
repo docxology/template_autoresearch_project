@@ -180,7 +180,7 @@ The project-level next-work roadmap lives in [`TODO.md`](docs/TODO.md).
 - `output/data/autoresearch_evidence_overview.json`
 - `output/data/benchmark_boundary.json`
 - `output/reports/autoresearch_evidence_overview.md`
-- `output/data/publication_ledger.json` — release-stage; written by `write_transmission_bookends()` when `docs/manuscript/config.yaml`'s `publication.transmission_bookends.enabled` is `true` (see [`docs/guides/publishing-guide.md`](https://github.com/docxology/template/blob/main/docs/guides/publishing-guide.md))
+- `output/data/publication_ledger.json` — generated during publication. See the [v0.3.2 archive records](docs/archives/v0.3.2/README.md) for the deposited release.
 - `output/data/transmission_manifest.json` — release-stage; see `publication.transmission_bookends` above
 - `output/figures/autoresearch_stage_matrix.png`
 - `output/figures/ml_candidate_scores.png`

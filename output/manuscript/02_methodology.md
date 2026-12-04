@@ -153,12 +153,12 @@ the threat model and inventory, not manually maintained.
 
 | Security artifact | Path | Summary |
 | --- | --- | --- |
-| profile | [security profile](../data/autoresearch_security_profile.json) | local_deterministic |
-| threat model | [threat model](../data/autoresearch_threat_model.json) | default_offline |
-| inventory | [supply inventory](../data/autoresearch_supply_chain_inventory.json) | 14 inputs |
-| inventory export | [inventory export](../data/autoresearch_inventory_export.json) | local non-SBOM export |
-| attestation | [integrity attestation](../data/autoresearch_integrity_attestation.json) | passed |
-| review | [security review](../reports/autoresearch_security_review.md) | human review input |
+| profile | `autoresearch_security_profile.json` | local_deterministic |
+| threat model | `autoresearch_threat_model.json` | default_offline |
+| inventory | `autoresearch_supply_chain_inventory.json` | 14 inputs |
+| inventory export | `autoresearch_inventory_export.json` | local non-SBOM export |
+| attestation | `autoresearch_integrity_attestation.json` | passed |
+| review | `autoresearch_security_review.md` | human review input |
 
 : Local security artifacts generated for the bounded AutoResearch run. {#tbl:security-artifacts}
 
@@ -238,32 +238,32 @@ maintained manually.
 
 | Figure | Source | Method | Scope |
 | --- | --- | --- | --- |
-| @fig:autoresearch_candidate_lifecycle | [candidate ledger](../data/ml_candidate_ledger.json) | Candidate lifecycle status-count bar chart. | Lifecycle counts describe bounded orchestration, not autonomous approval. |
-| @fig:autoresearch_closure_flow | [loop](../data/autoresearch_loop.json) | File-backed process-flow diagram from final loop state. | The workflow is file-backed and inspectable but not self-approving. |
-| @fig:autoresearch_integrity_chain | [integrity attestation](../data/autoresearch_integrity_attestation.json) | Local checksum attestation chain with checked, missing, and mismatch counts. | Integrity checks are local SHA-256 observations and are not externally signed provenance. |
-| @fig:autoresearch_security_control_matrix | [threat model](../data/autoresearch_threat_model.json) | Structured control matrix from local threat-model controls. | Controls are local research-artifact safeguards, not production security certification. |
-| @fig:autoresearch_stage_matrix | [loop](../data/autoresearch_loop.json) | Horizontal count summary from final loop metrics. | Readiness artifacts summarize local validation only; publication approval is human. |
-| @fig:ml_bootstrap_intervals | [bootstrap intervals](../data/ml_bootstrap_intervals.json) | Horizontal percentile-bootstrap interval plot. | Bootstrap intervals summarize local test-set resampling only. |
-| @fig:ml_calibration_reliability | [calibration report](../data/ml_calibration_report.json) | Reliability curve with confidence-bin support histogram. | Calibration values describe the fixed local split only. |
-| @fig:ml_candidate_rank_stability | [candidate rank stability](../data/ml_candidate_rank_stability.json) | Bootstrap top-rank frequency and mean-rank comparison. | Rank stability describes local resampling behavior, not model-selection certainty. |
-| @fig:ml_candidate_scores | [candidate intervals](../data/ml_candidate_intervals.json) | Lollipop accuracy comparison with Wilson interval error bars and direct labels. | Scores apply only to the fixed local subset and configured candidates. |
-| @fig:ml_classification_metrics_heatmap | [class diagnostics](../data/ml_classification_diagnostics.json) | Per-class precision, recall, and F1 heatmap. | Class metrics diagnose this run only and are not full-dataset estimates. |
-| @fig:ml_complexity_accuracy | [task results](../data/ml_task_results.json) | Log-parameter scatter plot against held-out accuracy. | The plot compares this bounded candidate set and does not infer a scaling law. |
-| @fig:ml_confusion_matrix | [confusion matrix](../data/ml_confusion_matrix.csv) | Row-normalized heatmap with cell counts and row percentages. | Confusion counts diagnose this run only and do not imply full-dataset generalization. |
-| @fig:ml_confusion_pairs | [class diagnostics](../data/ml_classification_diagnostics.json) | Ranked off-diagonal confusion-pair bars with true-class error rates. | Pair counts identify local error cases and are not a general taxonomy. |
-| @fig:ml_generalization_gap | [class diagnostics](../data/ml_classification_diagnostics.json) | Grouped train/test accuracy and loss bars by evaluated candidate. | Gaps are local bounded-loop diagnostics, not convergence guarantees. |
-| @fig:ml_learning_curves | [training history](../data/ml_training_history.csv) | Epoch-level held-out accuracy lines with accepted best-epoch marker. | Learning curves diagnose configured training only, not convergence in general. |
-| @fig:ml_paired_correctness | [paired comparison](../data/ml_paired_comparison.json) | Matched accepted-versus-baseline correctness heatmap. | Matched comparison is limited to the fixed local test split. |
-| @fig:ml_per_class_accuracy | [confusion matrix](../data/ml_confusion_matrix.csv) | Per-class accuracy bars computed from the confusion matrix diagonal. | Per-class values diagnose this local split only and do not certify robustness. |
-| @fig:ml_probability_margin_distribution | [probability diagnostics](../data/ml_probability_diagnostics.json) | Confidence and margin histograms split by correctness. | Distributions are descriptive diagnostics for the fixed local test split. |
-| @fig:ml_probability_quality | [statistical summary](../data/ml_statistical_summary.json) | Brier score and negative-log-likelihood bar comparison. | Probability-quality metrics compare the configured evaluated candidates only. |
-| @fig:ml_robustness_matrix | [robustness report](../data/ml_robustness_report.json) | Candidate-by-transform accuracy heatmap for deterministic perturbations. | Deterministic perturbations are a smoke test and do not certify robustness. |
-| @fig:ml_selective_accuracy | [statistical summary](../data/ml_statistical_summary.json) | Confidence-threshold coverage and selective-accuracy line chart. | Selective accuracy describes thresholded predictions on the fixed local split only. |
-| @fig:ml_training_dynamics | [training diagnostics](../data/ml_training_diagnostics.json) | Final and best-epoch accuracy bars plus train-test gap bars. | Training dynamics diagnose this configured deterministic run only. |
-| @fig:mnist_class_balance | [class balance](../data/ml_class_balance.json) | Grouped train/test class-count bars from the local MNIST fixture. | Class counts describe the local fixed fixture and are not population statistics. |
-| @fig:mnist_error_examples | [error examples](../data/ml_error_examples.json) | Deterministic grid of the first accepted-candidate misclassifications. | Examples are qualitative diagnostics for this run, not an error taxonomy. |
-| @fig:mnist_subset_contact_sheet | [small](../../data/mnist_small.npz) | Class-balanced contact sheet from fixed local MNIST arrays. | The sheet illustrates the local fixed subset and is not a statistical sample claim. |
+| @fig:autoresearch_candidate_lifecycle | `ml_candidate_ledger.json` | Candidate lifecycle status-count bar chart. | Lifecycle counts describe bounded orchestration, not autonomous approval. |
+| @fig:autoresearch_closure_flow | `autoresearch_loop.json` | File-backed process-flow diagram from final loop state. | The workflow is file-backed and inspectable but not self-approving. |
+| @fig:autoresearch_integrity_chain | `autoresearch_integrity_attestation.json` | Local checksum attestation chain with checked, missing, and mismatch counts. | Integrity checks are local SHA-256 observations and are not externally signed provenance. |
+| @fig:autoresearch_security_control_matrix | `autoresearch_threat_model.json` | Structured control matrix from local threat-model controls. | Controls are local research-artifact safeguards, not production security certification. |
+| @fig:autoresearch_stage_matrix | `autoresearch_loop.json` | Horizontal count summary from final loop metrics. | Readiness artifacts summarize local validation only; publication approval is human. |
+| @fig:ml_bootstrap_intervals | `ml_bootstrap_intervals.json` | Horizontal percentile-bootstrap interval plot. | Bootstrap intervals summarize local test-set resampling only. |
+| @fig:ml_calibration_reliability | `ml_calibration_report.json` | Reliability curve with confidence-bin support histogram. | Calibration values describe the fixed local split only. |
+| @fig:ml_candidate_rank_stability | `ml_candidate_rank_stability.json` | Bootstrap top-rank frequency and mean-rank comparison. | Rank stability describes local resampling behavior, not model-selection certainty. |
+| @fig:ml_candidate_scores | `ml_candidate_intervals.json` | Lollipop accuracy comparison with Wilson interval error bars and direct labels. | Scores apply only to the fixed local subset and configured candidates. |
+| @fig:ml_classification_metrics_heatmap | `ml_classification_diagnostics.json` | Per-class precision, recall, and F1 heatmap. | Class metrics diagnose this run only and are not full-dataset estimates. |
+| @fig:ml_complexity_accuracy | `ml_task_results.json` | Log-parameter scatter plot against held-out accuracy. | The plot compares this bounded candidate set and does not infer a scaling law. |
+| @fig:ml_confusion_matrix | `ml_confusion_matrix.csv` | Row-normalized heatmap with cell counts and row percentages. | Confusion counts diagnose this run only and do not imply full-dataset generalization. |
+| @fig:ml_confusion_pairs | `ml_classification_diagnostics.json` | Ranked off-diagonal confusion-pair bars with true-class error rates. | Pair counts identify local error cases and are not a general taxonomy. |
+| @fig:ml_generalization_gap | `ml_classification_diagnostics.json` | Grouped train/test accuracy and loss bars by evaluated candidate. | Gaps are local bounded-loop diagnostics, not convergence guarantees. |
+| @fig:ml_learning_curves | `ml_training_history.csv` | Epoch-level held-out accuracy lines with accepted best-epoch marker. | Learning curves diagnose configured training only, not convergence in general. |
+| @fig:ml_paired_correctness | `ml_paired_comparison.json` | Matched accepted-versus-baseline correctness heatmap. | Matched comparison is limited to the fixed local test split. |
+| @fig:ml_per_class_accuracy | `ml_confusion_matrix.csv` | Per-class accuracy bars computed from the confusion matrix diagonal. | Per-class values diagnose this local split only and do not certify robustness. |
+| @fig:ml_probability_margin_distribution | `ml_probability_diagnostics.json` | Confidence and margin histograms split by correctness. | Distributions are descriptive diagnostics for the fixed local test split. |
+| @fig:ml_probability_quality | `ml_statistical_summary.json` | Brier score and negative-log-likelihood bar comparison. | Probability-quality metrics compare the configured evaluated candidates only. |
+| @fig:ml_robustness_matrix | `ml_robustness_report.json` | Candidate-by-transform accuracy heatmap for deterministic perturbations. | Deterministic perturbations are a smoke test and do not certify robustness. |
+| @fig:ml_selective_accuracy | `ml_statistical_summary.json` | Coverage and selective accuracy by threshold. | Selective accuracy describes thresholded predictions on the fixed local split only. |
+| @fig:ml_training_dynamics | `ml_training_diagnostics.json` | Final and best-epoch accuracy bars plus train-test gap bars. | Training dynamics diagnose this configured deterministic run only. |
+| @fig:mnist_class_balance | `ml_class_balance.json` | Grouped train/test class-count bars from the local MNIST fixture. | Class counts describe the local fixed fixture and are not population statistics. |
+| @fig:mnist_error_examples | `ml_error_examples.json` | Deterministic grid of the first accepted-candidate misclassifications. | Examples are qualitative diagnostics for this run, not an error taxonomy. |
+| @fig:mnist_subset_contact_sheet | `mnist_small.npz` | Class-balanced contact sheet from fixed local MNIST arrays. | The sheet illustrates the local fixed subset and is not a statistical sample claim. |
 
-: Registry-backed figure methods from [`figure_registry.json`](../figures/figure_registry.json); full validation hooks, alt text, and claim boundaries remain in the registry. {#tbl:figure-methods}
+: Registry-backed figure methods from `figure_registry.json`; full validation hooks, alt text, and claim boundaries remain in the registry. {#tbl:figure-methods}
 
 \endgroup

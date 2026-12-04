@@ -411,7 +411,11 @@ def _file_record(
 ) -> dict[str, object]:
     return {
         "id": identifier,
-        "path": _project_relative_path(project_root, path),
+        "path": (
+            f"<repo-root>/{path.name}"
+            if identifier in {"root_pyproject", "root_uv_lock"}
+            else _project_relative_path(project_root, path)
+        ),
         "required": required,
         "exists": path.exists(),
         "size_bytes": path.stat().st_size if path.exists() else 0,

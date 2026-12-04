@@ -81,7 +81,7 @@
       "supported": true
     }
   ],
-  "generated_at": "2026-07-12T02:49:17+00:00",
+  "generated_at": "2026-12-04T07:50:43+00:00",
   "project_name": "template_autoresearch_project",
   "review_state": {
     "approval_boundary": "generated outputs can be ready for review but cannot self-approve publication",
@@ -99,12 +99,12 @@
   },
   "source_ledger": {
     "checked_age_buckets": {
-      "0-180d": 23
+      "181-365d": 23
     },
     "entry_count": 23,
     "issues": [],
     "offline_only": true,
-    "path": "manuscript/source_ledger.yaml",
+    "path": "docs/manuscript/source_ledger.yaml",
     "tier_counts": {
       "conference_proceeding": 2,
       "organizational_announcement": 1,

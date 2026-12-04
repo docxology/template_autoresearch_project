@@ -273,7 +273,7 @@ candidate probability-quality comparison in @fig:ml_probability_quality
 keeps accuracy separate from proper-score behavior, so the selected candidate is
 not treated as automatically best on every diagnostic axis.
 
-![Confidence-threshold trade-off for exp-mlp-tanh-64 from output/data/ml_statistical_summary.json; the plot compares retained coverage, selective accuracy, and the unthresholded accepted-candidate accuracy on the fixed local split. Generation method: Confidence-threshold coverage and selective-accuracy line chart. Registry metadata records the generation method, source artifact, and claim boundary for validation.](../figures/ml_selective_accuracy.png){#fig:ml_selective_accuracy width="0.76\textwidth"}
+![Confidence-threshold trade-off for exp-mlp-tanh-64 from output/data/ml_statistical_summary.json; the plot compares retained coverage, selective accuracy, and the unthresholded accepted-candidate accuracy on the fixed local split. Generation method: Coverage and selective accuracy by threshold. Registry metadata records the generation method, source artifact, and claim boundary for validation.](../figures/ml_selective_accuracy.png){#fig:ml_selective_accuracy width="0.76\textwidth"}
 
 ![Brier score and negative log likelihood for evaluated candidates from output/data/ml_statistical_summary.json; lower values indicate better probability quality within the configured local run, and the accepted candidate is highlighted. Generation method: Brier score and negative-log-likelihood bar comparison. Registry metadata records the generation method, source artifact, and claim boundary for validation.](../figures/ml_probability_quality.png){#fig:ml_probability_quality width="0.82\textwidth"}
 
@@ -341,11 +341,11 @@ surface supports and what it does not support.
 
 | Surface | Source | Method | Supports | Does not support |
 | --- | --- | --- | --- | --- |
-| objective selection | [task results](../data/ml_task_results.json) | rank evaluated candidates by configured held-out metric and deterministic tie... | accepted-candidate selection within this fixed local task | full MNIST state-of-the-art, external benchmark leadership, or universal mode... |
-| descriptive diagnostics | [class diagnostics](../data/ml_classification_diagnostics.json) | per-class metrics, calibration, probability quality, and paired comparison | local error analysis and uncertainty description | population-level certification or deployment readiness |
-| robustness smoke test | [robustness report](../data/ml_robustness_report.json) | deterministic no-retrain transforms applied to the fixed test split | small perturbation smoke-test evidence | adversarial robustness or distribution-shift robustness |
-| artifact integrity | [integrity attestation](../data/autoresearch_integrity_attestation.json) | local SHA-256 checks over declared inputs and generated artifacts | local artifact integrity evidence for the run | external signing, production SLSA compliance, or runtime intrusion detection |
-| review governance | [review decisions](../data/review_decisions.json) | deferred generated review decisions with human review required | readiness for human review | machine self-approval or publication acceptance |
+| objective selection | `ml_task_results.json` | rank evaluated candidates by configured held-out metric and deterministic tie... | accepted-candidate selection within this fixed local task | full MNIST state-of-the-art, external benchmark leadership, or universal mode... |
+| descriptive diagnostics | `ml_classification_diagnostics.json` | per-class metrics, calibration, probability quality, and paired comparison | local error analysis and uncertainty description | population-level certification or deployment readiness |
+| robustness smoke test | `ml_robustness_report.json` | deterministic no-retrain transforms applied to the fixed test split | small perturbation smoke-test evidence | adversarial robustness or distribution-shift robustness |
+| artifact integrity | `autoresearch_integrity_attestation.json` | local SHA-256 checks over declared inputs and generated artifacts | local artifact integrity evidence for the run | external signing, production SLSA compliance, or runtime intrusion detection |
+| review governance | `review_decisions.json` | deferred generated review decisions with human review required | readiness for human review | machine self-approval or publication acceptance |
 
 : Diagnostic claim-boundary table from `output/data/ml_diagnostic_boundary.json`. {#tbl:diagnostic-boundary}
 
@@ -361,7 +361,7 @@ observed artifact record(s) with checksums and approval state
 `false`. The phase ledger records
 `3` settlement pass(es), while the
 figure-quality report covers `25` registered
-figure(s) with validity `false`.
+figure(s) with validity `true`.
 
 ![Validated AutoResearch run with 7 stages, 6 supported claims, and 78 required artifacts from output/data/autoresearch_loop.json; the count summarizes readiness artifacts, not human approval. Generation method: Horizontal count summary from final loop metrics. Registry metadata records the generation method, source artifact, and claim boundary for validation.](../figures/autoresearch_stage_matrix.png){#fig:autoresearch_stage_matrix width="0.8\textwidth"}
 
@@ -370,26 +370,26 @@ figure(s) with validity `false`.
 | Artifact | Role | Bytes |
 | --- | --- | --- |
 | output/data/autoresearch_claims.json | Loop artifact | 1766 |
-| output/data/autoresearch_evidence_overview.json | Evidence registry | 4436 |
-| output/data/autoresearch_integrity_attestation.json | Security evidence | 22755 |
-| output/data/autoresearch_inventory_export.json | Security evidence | 20155 |
-| output/data/autoresearch_loop.json | Loop artifact | 16085 |
+| output/data/autoresearch_evidence_overview.json | Evidence registry | 4443 |
+| output/data/autoresearch_integrity_attestation.json | Security evidence | 22760 |
+| output/data/autoresearch_inventory_export.json | Security evidence | 20160 |
+| output/data/autoresearch_loop.json | Loop artifact | 15943 |
 | output/data/autoresearch_phase_ledger.json | Run or candidate ledger | 3779 |
-| output/data/autoresearch_plan.json | Loop artifact | 19262 |
-| output/data/autoresearch_review_packet.json | Review packet | 16204 |
+| output/data/autoresearch_plan.json | Loop artifact | 20257 |
+| output/data/autoresearch_review_packet.json | Review packet | 16062 |
 | output/data/autoresearch_schema_manifest.json | Loop artifact | 7226 |
 | output/data/autoresearch_security_profile.json | Security evidence | 1537 |
 | output/data/autoresearch_stage_matrix.csv | Loop artifact | 749 |
-| output/data/autoresearch_supply_chain_inventory.json | Security evidence | 21411 |
+| output/data/autoresearch_supply_chain_inventory.json | Security evidence | 21416 |
 | output/data/autoresearch_threat_model.json | Security evidence | 6370 |
 | output/data/benchmark_boundary.json | Benchmark grading | 2363 |
 | output/data/benchmark_scores.json | Benchmark grading | 621 |
-| output/data/figure_quality_report.json | Loop artifact | 16040 |
+| output/data/figure_quality_report.json | Loop artifact | 15965 |
 | output/data/figure_style.json | Loop artifact | 1117 |
-| output/data/idea_ledger.json | Run or candidate ledger | 5233 |
-| output/data/manuscript_figure_blocks.json | Manuscript hydration | 13062 |
+| output/data/idea_ledger.json | Run or candidate ledger | 4645 |
+| output/data/manuscript_figure_blocks.json | Manuscript hydration | 13043 |
 | output/data/manuscript_variable_provenance.json | Manuscript hydration | 30891 |
-| output/data/manuscript_variables.json | Manuscript hydration | 54968 |
+| output/data/manuscript_variables.json | Manuscript hydration | 54229 |
 | output/data/ml_bootstrap_intervals.json | Loop artifact | 615 |
 | output/data/ml_calibration_bin_intervals.json | Loop artifact | 2879 |
 | output/data/ml_calibration_report.json | Loop artifact | 2201 |
@@ -411,81 +411,59 @@ figure(s) with validity `false`.
 | output/data/ml_training_diagnostics.json | Loop artifact | 2968 |
 | output/data/ml_training_history.csv | Loop artifact | 6775 |
 | output/data/mnist_task_config.json | Loop artifact | 3926 |
-| output/data/publication_ledger.json | Run or candidate ledger | 1005 |
-| output/data/research_object_manifest.json | Loop artifact | 20789 |
-| output/data/research_program.json | Loop artifact | 965 |
+| output/data/research_object_manifest.json | Loop artifact | 20591 |
+| output/data/research_program.json | Loop artifact | 823 |
 | output/data/review_decisions.json | Review packet | 669 |
 | output/data/run_ledger.json | Run or candidate ledger | 328 |
-| output/data/transmission_manifest.json | Loop artifact | 503 |
-| output/figures/autoresearch_candidate_lifecycle.png | Generated figure | 28053 |
-| output/figures/autoresearch_closure_flow.png | Generated figure | 40410 |
-| output/figures/autoresearch_integrity_chain.png | Generated figure | 48256 |
-| output/figures/autoresearch_security_control_matrix.png | Generated figure | 86574 |
-| output/figures/autoresearch_stage_matrix.png | Generated figure | 23476 |
-| output/figures/figure_registry.json | Loop artifact | 30674 |
-| output/figures/ml_bootstrap_intervals.png | Generated figure | 21834 |
-| output/figures/ml_calibration_reliability.png | Generated figure | 73889 |
-| output/figures/ml_candidate_rank_stability.png | Generated figure | 43692 |
-| output/figures/ml_candidate_scores.png | Generated figure | 59953 |
-| output/figures/ml_classification_metrics_heatmap.png | Generated figure | 55092 |
-| output/figures/ml_complexity_accuracy.png | Generated figure | 35135 |
-| output/figures/ml_confusion_matrix.png | Generated figure | 65820 |
-| output/figures/ml_confusion_pairs.png | Generated figure | 33982 |
-| output/figures/ml_generalization_gap.png | Generated figure | 48512 |
-| output/figures/ml_learning_curves.png | Generated figure | 59258 |
-| output/figures/ml_paired_correctness.png | Generated figure | 43309 |
-| output/figures/ml_per_class_accuracy.png | Generated figure | 34800 |
-| output/figures/ml_probability_margin_distribution.png | Generated figure | 41754 |
-| output/figures/ml_probability_quality.png | Generated figure | 38071 |
-| output/figures/ml_robustness_matrix.png | Generated figure | 51332 |
-| output/figures/ml_selective_accuracy.png | Generated figure | 48274 |
-| output/figures/ml_training_dynamics.png | Generated figure | 51004 |
-| output/figures/mnist_class_balance.png | Generated figure | 27059 |
-| output/figures/mnist_error_examples.png | Generated figure | 28431 |
-| output/figures/mnist_subset_contact_sheet.png | Generated figure | 23617 |
-| output/figures/transmission_integrity_strip.png | Generated figure | 18348 |
-| output/figures/transmission_pairing.png | Generated figure | 11286 |
-| output/manuscript/00_00_transmission_begin.md | Manuscript hydration | 1554 |
+| output/data/transmission_manifest.json | Loop artifact | 366 |
+| output/figures/autoresearch_candidate_lifecycle.png | Generated figure | 31185 |
+| output/figures/autoresearch_closure_flow.png | Generated figure | 54856 |
+| output/figures/autoresearch_integrity_chain.png | Generated figure | 56228 |
+| output/figures/autoresearch_security_control_matrix.png | Generated figure | 91646 |
+| output/figures/autoresearch_stage_matrix.png | Generated figure | 28114 |
+| output/figures/figure_registry.json | Loop artifact | 30636 |
+| output/figures/ml_bootstrap_intervals.png | Generated figure | 25025 |
+| output/figures/ml_calibration_reliability.png | Generated figure | 77375 |
+| output/figures/ml_candidate_rank_stability.png | Generated figure | 53352 |
+| output/figures/ml_candidate_scores.png | Generated figure | 71111 |
+| output/figures/ml_classification_metrics_heatmap.png | Generated figure | 63338 |
+| output/figures/ml_complexity_accuracy.png | Generated figure | 45854 |
+| output/figures/ml_confusion_matrix.png | Generated figure | 91010 |
+| output/figures/ml_confusion_pairs.png | Generated figure | 39269 |
+| output/figures/ml_generalization_gap.png | Generated figure | 49157 |
+| output/figures/ml_learning_curves.png | Generated figure | 66687 |
+| output/figures/ml_paired_correctness.png | Generated figure | 45890 |
+| output/figures/ml_per_class_accuracy.png | Generated figure | 42623 |
+| output/figures/ml_probability_margin_distribution.png | Generated figure | 47234 |
+| output/figures/ml_probability_quality.png | Generated figure | 51530 |
+| output/figures/ml_robustness_matrix.png | Generated figure | 60709 |
+| output/figures/ml_selective_accuracy.png | Generated figure | 56823 |
+| output/figures/ml_training_dynamics.png | Generated figure | 59676 |
+| output/figures/mnist_class_balance.png | Generated figure | 38561 |
+| output/figures/mnist_error_examples.png | Generated figure | 44348 |
+| output/figures/mnist_subset_contact_sheet.png | Generated figure | 32916 |
+| output/figures/transmission_integrity_strip.png | Generated figure | 17761 |
+| output/figures/transmission_pairing.png | Generated figure | 7476 |
+| output/manuscript/00_00_transmission_begin.md | Manuscript hydration | 1484 |
 | output/manuscript/00_abstract.md | Manuscript hydration | 1451 |
 | output/manuscript/01_introduction.md | Manuscript hydration | 14774 |
-| output/manuscript/02_methodology.md | Manuscript hydration | 21097 |
-| output/manuscript/03_results.md | Manuscript hydration | 39363 |
+| output/manuscript/02_methodology.md | Manuscript hydration | 20240 |
+| output/manuscript/03_results.md | Manuscript hydration | 39461 |
 | output/manuscript/04_conclusion.md | Manuscript hydration | 2642 |
 | output/manuscript/99_references.md | Manuscript hydration | 58 |
-| output/manuscript/99_zz_transmission_end.md | Manuscript hydration | 543 |
+| output/manuscript/99_zz_transmission_end.md | Manuscript hydration | 503 |
 | output/manuscript/config.yaml | Manuscript hydration | 3233 |
-| output/manuscript/preamble.md | Manuscript hydration | 137 |
+| output/manuscript/preamble.md | Manuscript hydration | 151 |
 | output/manuscript/references.bib | Manuscript hydration | 23228 |
-| output/pdf/template_autoresearch_project_combined.pdf | Loop artifact | 1342096 |
-| output/release/swh_repo_url.txt | Loop artifact | 59 |
-| output/release/upload_receipts.json | Loop artifact | 2004 |
-| output/reports/autoresearch_evidence_overview.md | Evidence registry | 1136 |
-| output/reports/autoresearch_loop.json | Loop artifact | 16085 |
+| output/reports/autoresearch_evidence_overview.md | Evidence registry | 1138 |
+| output/reports/autoresearch_loop.json | Loop artifact | 15943 |
 | output/reports/autoresearch_loop.md | Loop artifact | 1982 |
 | output/reports/autoresearch_review_packet.md | Review packet | 912 |
 | output/reports/autoresearch_security_review.md | Review packet | 1104 |
 | output/reports/autoresearch_summary.md | Loop artifact | 255 |
 | output/reports/benchmark_readiness_smoke.json | Benchmark grading | 778 |
-| output/reports/manuscript_composition.json | Manuscript hydration | 2149 |
 | output/reports/ml_benchmark_score.json | Benchmark grading | 382 |
 | output/reports/ml_experiment_report.md | Loop artifact | 1687 |
-| output/reports/test_results.json | Loop artifact | 616 |
-| output/reports/test_results.md | Loop artifact | 293 |
-| output/slides/00_abstract_slides.pdf | Loop artifact | 15419 |
-| output/slides/01_introduction_slides.pdf | Loop artifact | 30739 |
-| output/slides/02_methodology_slides.pdf | Loop artifact | 191202 |
-| output/slides/03_results_slides.pdf | Loop artifact | 1060056 |
-| output/slides/04_conclusion_slides.pdf | Loop artifact | 15939 |
-| output/slides/99_references_slides.pdf | Loop artifact | 7623 |
-| output/web/_combined_manuscript.md | Manuscript hydration | 81389 |
-| output/web/favicon.ico | Loop artifact | 121 |
-| output/web/index.html | Loop artifact | 127633 |
-| output/web/manuscript__00_abstract.html | Manuscript hydration | 5627 |
-| output/web/manuscript__01_introduction.html | Manuscript hydration | 19028 |
-| output/web/manuscript__02_methodology.html | Manuscript hydration | 32746 |
-| output/web/manuscript__03_results.html | Manuscript hydration | 69087 |
-| output/web/manuscript__04_conclusion.html | Manuscript hydration | 6574 |
-| output/web/manuscript__99_references.html | Manuscript hydration | 3942 |
 
 : Generated artifact manifest from `output/reports/artifact_manifest.json`. {#tbl:autoresearch-loop}
 
@@ -496,12 +474,17 @@ figure(s) with validity `false`.
 
 : Review-gate decisions from `output/data/review_decisions.json`. {#tbl:review-gates}
 
-| Benchmark task | Status | Score | Grading output |
-| --- | --- | --- | --- |
-| readiness-smoke | graded | 1 | output/reports/benchmark_readiness_smoke.json |
-| ml-loop-score | graded | 1 | output/reports/ml_benchmark_score.json |
+| Benchmark task | Status | Score |
+| --- | --- | --- |
+| readiness-smoke | graded | 1 |
+| ml-loop-score | graded | 1 |
 
 : Benchmark grading table from `output/data/benchmark_scores.json`. {#tbl:benchmark-scores}
+
+Grading report paths
+
+- `readiness-smoke` — `output/reports/benchmark_readiness_smoke.json`
+- `ml-loop-score` — `output/reports/ml_benchmark_score.json`
 
 | Phase | Order | Group | Observed artifacts | Description |
 | --- | --- | --- | --- | --- |
@@ -527,30 +510,30 @@ figure(s) with validity `false`.
 | Figure | Pixels | Variance | Source exists | Nonblank |
 | --- | --- | --- | --- | --- |
 | fig:autoresearch_candidate_lifecycle | 1184x480 | 0.083 | True | True |
-| fig:autoresearch_closure_flow | 1664x448 | 0.015 | True | True |
-| fig:autoresearch_integrity_chain | 1440x734 | 0.040 | True | True |
-| fig:autoresearch_security_control_matrix | 1470x734 | 0.014 | True | True |
+| fig:autoresearch_closure_flow | 1664x448 | 0.016 | True | True |
+| fig:autoresearch_integrity_chain | 1440x736 | 0.041 | True | True |
+| fig:autoresearch_security_control_matrix | 1472x736 | 0.014 | True | True |
 | fig:autoresearch_stage_matrix | 1120x416 | 0.080 | True | True |
 | fig:ml_bootstrap_intervals | 1152x448 | 0.009 | True | True |
-| fig:ml_calibration_reliability | 1152x832 | 0.015 | True | True |
+| fig:ml_calibration_reliability | 1152x832 | 0.016 | True | True |
 | fig:ml_candidate_rank_stability | 1408x608 | 0.053 | True | True |
-| fig:ml_candidate_scores | 1376x688 | 0.013 | True | True |
+| fig:ml_candidate_scores | 1376x688 | 0.014 | True | True |
 | fig:ml_classification_metrics_heatmap | 928x832 | 0.092 | True | True |
-| fig:ml_complexity_accuracy | 1120x608 | 0.010 | True | True |
-| fig:ml_confusion_matrix | 896x768 | 0.046 | True | True |
+| fig:ml_complexity_accuracy | 1120x608 | 0.012 | True | True |
+| fig:ml_confusion_matrix | 896x768 | 0.045 | True | True |
 | fig:ml_confusion_pairs | 1152x576 | 0.129 | True | True |
 | fig:ml_generalization_gap | 1184x864 | 0.059 | True | True |
 | fig:ml_learning_curves | 1216x608 | 0.018 | True | True |
-| fig:ml_paired_correctness | 768x672 | 0.075 | True | True |
-| fig:ml_per_class_accuracy | 1152x512 | 0.098 | True | True |
+| fig:ml_paired_correctness | 768x672 | 0.074 | True | True |
+| fig:ml_per_class_accuracy | 1152x512 | 0.099 | True | True |
 | fig:ml_probability_margin_distribution | 1184x864 | 0.024 | True | True |
 | fig:ml_probability_quality | 1344x608 | 0.046 | True | True |
-| fig:ml_robustness_matrix | 1280x608 | 0.073 | True | True |
-| fig:ml_selective_accuracy | 1088x608 | 0.016 | True | True |
+| fig:ml_robustness_matrix | 1280x608 | 0.072 | True | True |
+| fig:ml_selective_accuracy | 1088x608 | 0.017 | True | True |
 | fig:ml_training_dynamics | 1408x608 | 0.072 | True | True |
 | fig:mnist_class_balance | 1216x544 | 0.071 | True | True |
-| fig:mnist_error_examples | 1280x734 | 0.234 | True | True |
-| fig:mnist_subset_contact_sheet | 1216x544 | 0.228 | True | True |
+| fig:mnist_error_examples | 1280x736 | 0.234 | True | True |
+| fig:mnist_subset_contact_sheet | 1216x544 | 0.230 | True | True |
 
 : Figure-quality checks from `output/data/figure_quality_report.json`; 25 registered figure(s) were checked. {#tbl:figure-quality}
 
