@@ -1,16 +1,16 @@
 {
-  "algorithm": "web-renderer-combine-v1",
-  "binding_sha256": "2e802f3b618a1c73c966be0d0712ff17bdba153d1ac64946e8ef65308924243b",
+  "algorithm": "web-renderer-source-context-v2",
+  "binding_sha256": "d0867282dac8253b242f577e6e29096b11da8d18cd8b3d4bf119ddf1dc034743",
   "combined_path": "output/web/_combined_manuscript.md",
-  "combined_sha256": "41bceb24b8bfdcf735074c3d4a0057cae8d67f37023d4f43c091a6f9469ed4ea",
-  "combined_size_bytes": 84118,
+  "combined_sha256": "552be5669499eb09459176a0f834c34a39c247dc4a8991925cdb8eaa1bc0c285",
+  "combined_size_bytes": 83504,
   "input_root_kind": "hydrated",
   "ordered_inputs": [
     {
       "ordinal": 1,
       "path": "output/manuscript/00_00_transmission_begin.md",
-      "sha256": "89d1126ba576cbc35c36004927041432f25d8a428661f7af6115abd8871d7ac5",
-      "size_bytes": 1554
+      "sha256": "3ea16a13119a08d0fe3ac95a16e6de69a7031edda9697741b13f561a691327dc",
+      "size_bytes": 1484
     },
     {
       "ordinal": 2,
@@ -27,14 +27,14 @@
     {
       "ordinal": 4,
       "path": "output/manuscript/02_methodology.md",
-      "sha256": "1cb1274a0015c66a38e8fece45cebee7af57d36b54f46a6246e783b29bf3da4c",
-      "size_bytes": 21101
+      "sha256": "444dbcccb4ebdff4005a1e554163a5ab92099e21ba8b8b04a3d5710d868f1c99",
+      "size_bytes": 20240
     },
     {
       "ordinal": 5,
       "path": "output/manuscript/03_results.md",
-      "sha256": "6994f99ffb06837923926cc008b746a3c0edfe49da7766c81add7fc3007a183e",
-      "size_bytes": 42047
+      "sha256": "7593f9ac6ea5d2ac3e7086a1639813a3d65e5c3133a37e63635eeff36f118e7b",
+      "size_bytes": 40440
     },
     {
       "ordinal": 6,
@@ -51,11 +51,11 @@
     {
       "ordinal": 8,
       "path": "output/manuscript/99_zz_transmission_end.md",
-      "sha256": "729c54987b84839234b2e24f269418ef426773c3f1242a27745d86cb40cc419a",
-      "size_bytes": 543
+      "sha256": "322fc2d60fbd4b4c5cf1456ce7e0d2ddc5714b54f6d89f87a9689f8e5ea236ff",
+      "size_bytes": 503
     }
   ],
-  "ordered_inputs_sha256": "b363bc93010d2d53ef9e4280fcce0ac7cc9738cc32ccf032277c4b8b8cca9ae0",
-  "project": "templates/template_autoresearch_project",
+  "ordered_inputs_sha256": "05a3ba0d5e139d7301a5c73b75faa59d8687c1aeb2b77152420ecbbe2789fbe7",
+  "project": "working/template_autoresearch_project",
   "schema_version": "template-manuscript-composition-v1"
 }
