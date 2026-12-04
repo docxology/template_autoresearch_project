@@ -78,12 +78,17 @@ def test_inventory_and_attestation_report_pass_missing_and_mismatch_cases(
     assert inventory["not_slsa_certification"] is True
     assert inventory["not_network_security_assessment"] is True
     assert any(row["id"] == "mnist_fixture" and row["exists"] for row in inventory["inputs"])
+    input_paths = {row["id"]: row["path"] for row in inventory["inputs"]}
+    assert input_paths["root_pyproject"] == "<repo-root>/pyproject.toml"
+    assert input_paths["root_uv_lock"] == "<repo-root>/uv.lock"
     assert inventory["generated_artifacts"]
     export = local_inventory_export_payload(inventory, generated_at="2026-05-26T00:00:00+00:00")
     assert export["schema"] == "template-autoresearch-local-inventory-export-v1"
     assert export["formal_sbom"] is False
     assert export["cyclonedx_complete"] is False
     assert export["component_count"] == len(export["components"])
+    exported_paths = {row["path"] for row in export["components"]}
+    assert {"<repo-root>/pyproject.toml", "<repo-root>/uv.lock"}.issubset(exported_paths)
 
     attestation = integrity_attestation_payload(
         project_root,
