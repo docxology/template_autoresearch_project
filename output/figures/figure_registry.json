@@ -344,7 +344,7 @@
     "width": "0.84\\textwidth"
   },
   "fig:ml_selective_accuracy": {
-    "caption": "Confidence-threshold trade-off for exp-mlp-tanh-64 from output/data/ml_statistical_summary.json; the plot compares retained coverage, selective accuracy, and the unthresholded accepted-candidate accuracy on the fixed local split. Generation method: Confidence-threshold coverage and selective-accuracy line chart. Registry metadata records the generation method, source artifact, and claim boundary for validation.",
+    "caption": "Confidence-threshold trade-off for exp-mlp-tanh-64 from output/data/ml_statistical_summary.json; the plot compares retained coverage, selective accuracy, and the unthresholded accepted-candidate accuracy on the fixed local split. Generation method: Coverage and selective accuracy by threshold. Registry metadata records the generation method, source artifact, and claim boundary for validation.",
     "figure_id": "figure_016",
     "filename": "ml_selective_accuracy.png",
     "generated_by": "src.figures.write_ml_selective_accuracy_figure",
@@ -352,7 +352,7 @@
     "metadata": {
       "alt_text": "Line chart comparing coverage, selective accuracy, and overall accuracy by confidence threshold.",
       "claim_boundary": "Selective accuracy describes thresholded predictions on the fixed local split only.",
-      "method": "Confidence-threshold coverage and selective-accuracy line chart.",
+      "method": "Coverage and selective accuracy by threshold.",
       "source": "output/data/ml_statistical_summary.json",
       "validated_by": "Stage 04 output validation, figure registry validation, and AutoResearch readiness validation."
     },

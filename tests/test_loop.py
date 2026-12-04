@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 import json
 import shutil
 import sys
@@ -10,8 +11,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from infrastructure.autoresearch import build_autoresearch_plan
+
 from src.config import build_loop_config, load_manuscript_loop_settings
-from src.loop import build_claims, run_autoresearch_loop
+from src.loop import _portable_plan, build_claims, run_autoresearch_loop
 from src.models import AutoResearchLoopResult
 
 
@@ -46,6 +49,7 @@ def _run_loop_without_coverage(project: Path, repo: Path) -> AutoResearchLoopRes
 def test_run_autoresearch_loop_writes_artifacts_and_valid_readiness(
     project_root: Path,
     autoresearch_loop_result: AutoResearchLoopResult,
+    repo_root: Path,
 ) -> None:
     assert autoresearch_loop_result.readiness_valid is True
     assert len(autoresearch_loop_result.stage_results) == 7
@@ -56,9 +60,42 @@ def test_run_autoresearch_loop_writes_artifacts_and_valid_readiness(
     for rel_path in autoresearch_loop_result.config.required_artifacts:
         assert (project_root / rel_path).exists()
 
+    plan = json.loads((project_root / "output" / "data" / "autoresearch_plan.json").read_text())
+    discovered_plan = build_autoresearch_plan(repo_root, project_root.name)
+    relative_project = discovered_plan.project_root.relative_to(repo_root).as_posix()
+    assert plan["repo_root"] == "<repo-root>"
+    assert plan["project_root"] == f"<repo-root>/{relative_project}"
+    assert plan["config"]["source_path"] == f"<repo-root>/{relative_project}/autoresearch.yaml"
+
     readiness = json.loads((project_root / "output" / "reports" / "autoresearch_readiness.json").read_text())
     assert readiness["valid"] is True
     assert readiness["summary"]["errors"] == 0
+
+
+
+def test_plan_serialization_keeps_separately_rooted_project_paths_portable(
+    project_root: Path, repo_root: Path, tmp_path: Path,
+) -> None:
+    runner = tmp_path / "runner"
+    working = runner / "projects" / "working"
+    working.mkdir(parents=True)
+    (working / project_root.name).symlink_to(project_root, target_is_directory=True)
+    (runner / "infrastructure").symlink_to(repo_root / "infrastructure", target_is_directory=True)
+    plan = build_autoresearch_plan(runner, project_root.name)
+    assert plan.project_root == project_root.resolve()
+    assert not plan.project_root.is_relative_to(plan.repo_root)
+
+    public = _portable_plan(plan).to_dict()
+    assert public["repo_root"] == "<repo-root>"
+    assert public["project_root"] == "<project-root>"
+    assert public["config"]["source_path"] == "<project-root>/autoresearch.yaml"
+    for original, expected in (
+        ("", ""),
+        ("custom/autoresearch.yaml", "custom/autoresearch.yaml"),
+        (str(tmp_path / "unrelated" / "config.yaml"), "<external-config>"),
+    ):
+        changed = replace(plan, config=replace(plan.config, source_path=original))
+        assert _portable_plan(changed).to_dict()["config"]["source_path"] == expected
 
 
 def test_evidence_registry_report_is_compact_by_default(

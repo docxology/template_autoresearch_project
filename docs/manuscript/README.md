@@ -25,8 +25,7 @@ Use the [pinned runbook](../runbook.md) to build the current source as a PDF
 article, HTML pages, and slide decks. Stage 04 records the new reader's
 validation and source provenance.
 
-The tracked [PDF](../../output/pdf/template_autoresearch_project_combined.pdf)
-and [HTML files](../../output/web/) come from an earlier build. They predate
-the benchmark table and page layout fixes now in the source. The separate
-[v0.3.2 release](https://github.com/docxology/template_autoresearch_project/releases/tag/v0.3.2)
-contains the archived publication PDF.
+Read the tracked [PDF](../../output/pdf/template_autoresearch_project_combined.pdf)
+or browse the [HTML files](../../output/web/) for the repository reader
+snapshot. The [v0.3.2 archive](../archives/v0.3.2/README.md) links to the
+deposited publication PDF and its release records.
