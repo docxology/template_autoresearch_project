@@ -86,9 +86,10 @@ would then be added to `publication.published_artifacts`); **Cloudflare
 Pages** needs a `CLOUDFLARE_ACCOUNT_ID` the configured API token cannot
 auto-discover; **IPFS (Web3.Storage)** has no `WEB3_STORAGE_TOKEN` configured.
 
-The [documentation index](docs/README.md) covers the protocol, configuration,
-and artifacts. Use the [pinned runbook](docs/runbook.md) to build this
-checkout. The tracked [published output](output/) is a reference snapshot.
+The [manuscript guide](docs/manuscript/README.md) links to the current source,
+the tracked reader snapshot, and the v0.3.2 release PDF. The
+[documentation index](docs/README.md) covers the protocol, configuration, and
+artifacts.
 
 ## Configuration
 
