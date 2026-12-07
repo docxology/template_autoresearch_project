@@ -1,5 +1,7 @@
 # template_autoresearch_project
 
+**Publication:** template_autoresearch_project — Daniel Ari Friedman. Archived on Zenodo: [10.5281/zenodo.20417016](https://doi.org/10.5281/zenodo.20417016) · [Cite this work](CITATION.cff)
+
 Public exemplar for a deterministic bounded AutoResearch workflow over a small
 local machine-learning task.
 
