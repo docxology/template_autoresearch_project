@@ -1,52 +1,20 @@
 {
   "algorithm": "sha256",
-  "claim_boundary": "Inventory is local checksum metadata and does not claim SPDX, CycloneDX, or SLSA provenance.",
+  "claim_boundary": "Checksums cover frozen upstream inputs and reviewed leaf outputs only; the primary artifact manifest alone covers all final stable bytes. Not SPDX, CycloneDX, or SLSA provenance.",
   "external_signing": false,
   "formal_sbom": false,
   "generated_artifacts": [
     {
       "exists": true,
       "id": "generated-001",
-      "path": "output/data/autoresearch_claims.json",
+      "path": "output/data/autoresearch_plan.json",
       "required": true,
-      "sha256": "679615e66a8b1d62fbd506c441fd0f058c1067d5dcdc9bb7f826d930c8b738f6",
-      "size_bytes": 1768
+      "sha256": "d9a3ee31c891071a9e9a49eecccb58ccf484129ab1467cd62b426028953a91f0",
+      "size_bytes": 20291
     },
     {
       "exists": true,
       "id": "generated-002",
-      "path": "output/data/autoresearch_evidence_overview.json",
-      "required": true,
-      "sha256": "9437ab9d0c50ae09a4f5c953c283d0e2574504b1ca1265c4f31a1a0ce1a3707a",
-      "size_bytes": 4446
-    },
-    {
-      "exists": true,
-      "id": "generated-003",
-      "path": "output/data/autoresearch_loop.json",
-      "required": true,
-      "sha256": "37c6e967ab51a361cc233bcf15276d07033a0013f51872311dc0e3428f86fda8",
-      "size_bytes": 15046
-    },
-    {
-      "exists": true,
-      "id": "generated-004",
-      "path": "output/data/autoresearch_plan.json",
-      "required": true,
-      "sha256": "a1ab1224057bfe326c087d0804c1bb027ee0e0f61146ef0ab90d912afa64b79c",
-      "size_bytes": 20257
-    },
-    {
-      "exists": true,
-      "id": "generated-005",
-      "path": "output/data/autoresearch_review_packet.json",
-      "required": true,
-      "sha256": "f452731d4b3056a2c3d99c51db1f2eb0eac26ab6ea27cb0b12e5004a91d66ca8",
-      "size_bytes": 15100
-    },
-    {
-      "exists": true,
-      "id": "generated-006",
       "path": "output/data/autoresearch_stage_matrix.csv",
       "required": true,
       "sha256": "b2b5edc34ab9120064659c083b2dd6001cb215cec0f542007536b07e75fe967b",
@@ -54,7 +22,7 @@
     },
     {
       "exists": true,
-      "id": "generated-007",
+      "id": "generated-003",
       "path": "output/data/benchmark_boundary.json",
       "required": true,
       "sha256": "254e4899219c95d52766497cd31283526f7a3884b28083b4184e5d864ebeb109",
@@ -62,47 +30,23 @@
     },
     {
       "exists": true,
-      "id": "generated-008",
+      "id": "generated-004",
       "path": "output/data/benchmark_scores.json",
       "required": true,
-      "sha256": "20166dae0ccdc203db52117dca2749e8f6b744c13530a867c6084de469324b85",
+      "sha256": "9519217c813158cef13bc48e2b5214a52c4014df013bd90c4a5b30ba35dd825e",
       "size_bytes": 621
     },
     {
       "exists": true,
-      "id": "generated-009",
-      "path": "output/data/figure_quality_report.json",
-      "required": true,
-      "sha256": "c4e97355754881985024c9290c7ed8a87d90bc8ac9a7c5a05dc4315da426ee86",
-      "size_bytes": 13989
-    },
-    {
-      "exists": true,
-      "id": "generated-010",
-      "path": "output/data/figure_style.json",
-      "required": true,
-      "sha256": "e10a9d30ac64abe0f085ba7052cc5d93579238cfdd28a2e5605d5e555532d310",
-      "size_bytes": 1117
-    },
-    {
-      "exists": true,
-      "id": "generated-011",
+      "id": "generated-005",
       "path": "output/data/idea_ledger.json",
       "required": true,
-      "sha256": "24be1877dffd67a97ffe37a2fb8bd8f6768b868d53e8b42264bdacc838a4a84e",
-      "size_bytes": 4645
+      "sha256": "fcd306a7347ba60ed9ceb7624d389a6bf45593e140777eead8483c2b2bb73c62",
+      "size_bytes": 4868
     },
     {
       "exists": true,
-      "id": "generated-012",
-      "path": "output/data/manuscript_variables.json",
-      "required": true,
-      "sha256": "dc763842031fb4f503b2d24ce39f441a27abf094fa1480947326f5997e279748",
-      "size_bytes": 808
-    },
-    {
-      "exists": true,
-      "id": "generated-013",
+      "id": "generated-006",
       "path": "output/data/ml_bootstrap_intervals.json",
       "required": true,
       "sha256": "c2f064d5b9fcbeacf22161e0f5d71e55d1c62336110f9056ce5d44eaa79034ca",
@@ -110,7 +54,7 @@
     },
     {
       "exists": true,
-      "id": "generated-014",
+      "id": "generated-007",
       "path": "output/data/ml_calibration_bin_intervals.json",
       "required": true,
       "sha256": "3c4bfd9647d4ef142a91f4b02dc0f2588e6c0d513dbd457fb1c73d0964aaa046",
@@ -118,7 +62,7 @@
     },
     {
       "exists": true,
-      "id": "generated-015",
+      "id": "generated-008",
       "path": "output/data/ml_calibration_report.json",
       "required": true,
       "sha256": "66688f17c65f73a241c546a9c6088b0f9e3104d80671b257ce2b3639d001a729",
@@ -126,7 +70,7 @@
     },
     {
       "exists": true,
-      "id": "generated-016",
+      "id": "generated-009",
       "path": "output/data/ml_candidate_intervals.json",
       "required": true,
       "sha256": "4a9a962e02ede0683c331008d3af6ccd1b13f5603a8bb3df356b5b7ca1829b8d",
@@ -134,15 +78,15 @@
     },
     {
       "exists": true,
-      "id": "generated-017",
+      "id": "generated-010",
       "path": "output/data/ml_candidate_ledger.json",
       "required": true,
-      "sha256": "b887226941f9adfaefa8c1cd0f1e2862d26c238091cc3b588cd33100ae33b5d4",
+      "sha256": "2212a15f77bb2466531ca39cbabc9b269bb29438464ecd4f4cc0c43bced066ce",
       "size_bytes": 570872
     },
     {
       "exists": true,
-      "id": "generated-018",
+      "id": "generated-011",
       "path": "output/data/ml_candidate_rank_stability.json",
       "required": true,
       "sha256": "0ec9b7d69a77b3b34a0c260b6bf17cac4ef9a961b10f7c3c28202fd62bd3d6c2",
@@ -150,7 +94,7 @@
     },
     {
       "exists": true,
-      "id": "generated-019",
+      "id": "generated-012",
       "path": "output/data/ml_candidate_selection_audit.json",
       "required": true,
       "sha256": "403b4c03b19df06aa578adced842ae730afa36983907c84ba9cb3a584422c912",
@@ -158,7 +102,7 @@
     },
     {
       "exists": true,
-      "id": "generated-020",
+      "id": "generated-013",
       "path": "output/data/ml_class_balance.json",
       "required": true,
       "sha256": "f963ea4157257905e8fced1ff25c3020ad6c02a939dcf1fc14fb03e357b3908d",
@@ -166,7 +110,7 @@
     },
     {
       "exists": true,
-      "id": "generated-021",
+      "id": "generated-014",
       "path": "output/data/ml_classification_diagnostics.json",
       "required": true,
       "sha256": "18c47e9219b48feb1f3fe4f968e1dc96356eb5096ee4b83741f6ab1c7078c784",
@@ -174,7 +118,7 @@
     },
     {
       "exists": true,
-      "id": "generated-022",
+      "id": "generated-015",
       "path": "output/data/ml_confusion_matrix.csv",
       "required": true,
       "sha256": "1fb05684e12e2e7b822e19112b9c372aeda465cd5bed276e7bcafe7b3ac88acc",
@@ -182,7 +126,7 @@
     },
     {
       "exists": true,
-      "id": "generated-023",
+      "id": "generated-016",
       "path": "output/data/ml_diagnostic_boundary.json",
       "required": true,
       "sha256": "7e8a24d59f69fa81862740053cbb9a49db2b8ff604359108bc9c6ed32a723a2b",
@@ -190,7 +134,7 @@
     },
     {
       "exists": true,
-      "id": "generated-024",
+      "id": "generated-017",
       "path": "output/data/ml_error_examples.json",
       "required": true,
       "sha256": "661c834edecaff3e4ee048e92732d4be452d97399353500cb3c2aef3df3a6e7b",
@@ -198,7 +142,7 @@
     },
     {
       "exists": true,
-      "id": "generated-025",
+      "id": "generated-018",
       "path": "output/data/ml_paired_comparison.json",
       "required": true,
       "sha256": "5b653f3b4ab801faec1f654f23a4ca0dd73348f87f344724076f8e9abe6f706a",
@@ -206,7 +150,7 @@
     },
     {
       "exists": true,
-      "id": "generated-026",
+      "id": "generated-019",
       "path": "output/data/ml_prediction_records.json",
       "required": true,
       "sha256": "776042f500647b929d3813dea6f7b372656c6adca3f27bdf074061eb3cf619fc",
@@ -214,7 +158,7 @@
     },
     {
       "exists": true,
-      "id": "generated-027",
+      "id": "generated-020",
       "path": "output/data/ml_probability_diagnostics.json",
       "required": true,
       "sha256": "586e106d87a8acac55f4867796b724fd44e14fd9a8cea81f8869017d0b149373",
@@ -222,7 +166,7 @@
     },
     {
       "exists": true,
-      "id": "generated-028",
+      "id": "generated-021",
       "path": "output/data/ml_robustness_report.json",
       "required": true,
       "sha256": "6c352cc10bf38e1b0e28589f27272192a7f73f70895ba930cb013b682541a366",
@@ -230,7 +174,7 @@
     },
     {
       "exists": true,
-      "id": "generated-029",
+      "id": "generated-022",
       "path": "output/data/ml_statistical_summary.json",
       "required": true,
       "sha256": "8be7a0af61d556c49b283ee1e5c5c6d513c8e51906ed10415d63cf8e449d997b",
@@ -238,7 +182,7 @@
     },
     {
       "exists": true,
-      "id": "generated-030",
+      "id": "generated-023",
       "path": "output/data/ml_task_results.json",
       "required": true,
       "sha256": "5a282269047ca90cce1176551807971eee71115025fc1f82369305d42825da7e",
@@ -246,7 +190,7 @@
     },
     {
       "exists": true,
-      "id": "generated-031",
+      "id": "generated-024",
       "path": "output/data/ml_training_diagnostics.json",
       "required": true,
       "sha256": "93f0a3fa095bcfc1dcaa0bd5b1450cde4ddc6f1162ef85a2af990df11534a74b",
@@ -254,7 +198,7 @@
     },
     {
       "exists": true,
-      "id": "generated-032",
+      "id": "generated-025",
       "path": "output/data/ml_training_history.csv",
       "required": true,
       "sha256": "54d2600b742fd9a651da220944460d8d14d8b5cbfa79a6d3288e4f6818f5c1ad",
@@ -262,7 +206,7 @@
     },
     {
       "exists": true,
-      "id": "generated-033",
+      "id": "generated-026",
       "path": "output/data/mnist_task_config.json",
       "required": true,
       "sha256": "087ea62556a9315b8be8e53b12e5f569cf5116fa83e981a5e63ea69206d3ad13",
@@ -270,23 +214,23 @@
     },
     {
       "exists": true,
-      "id": "generated-034",
+      "id": "generated-027",
       "path": "output/data/research_program.json",
       "required": true,
-      "sha256": "f83230f14a71410202ef72cbf2adcd18efcd04091eb0eb9311fafca50ae5f55e",
-      "size_bytes": 823
+      "sha256": "c0059a22ccf95907f8569797113cdfc9409f3440c449bf32e499209f383212a7",
+      "size_bytes": 853
     },
     {
       "exists": true,
-      "id": "generated-035",
+      "id": "generated-028",
       "path": "output/data/review_decisions.json",
       "required": true,
-      "sha256": "70f71ee9a05f8ea10abcf6bbadae1ed61e463baab5f058b6e509705bbd553bc7",
+      "sha256": "cec8ac80161189499beb7ef787d63ee3908c6161493dd11abbd4c0ddfcda39ef",
       "size_bytes": 669
     },
     {
       "exists": true,
-      "id": "generated-036",
+      "id": "generated-029",
       "path": "output/data/run_ledger.json",
       "required": true,
       "sha256": "617db1e431fbaa53ccd97199f28a444716f6af4e0ab00b3212724d62e6defbd9",
@@ -294,239 +238,7 @@
     },
     {
       "exists": true,
-      "id": "generated-037",
-      "path": "output/figures/autoresearch_candidate_lifecycle.png",
-      "required": true,
-      "sha256": "0932e632d0035a4fb6a87cb2ad8258838e47271d9e967f8842aaeeade80b18c6",
-      "size_bytes": 31185
-    },
-    {
-      "exists": true,
-      "id": "generated-038",
-      "path": "output/figures/autoresearch_closure_flow.png",
-      "required": true,
-      "sha256": "a877c48450554652a64e3b0c8b57be170aa19ac32fa9d8dc7bb268b55292f29c",
-      "size_bytes": 54771
-    },
-    {
-      "exists": true,
-      "id": "generated-039",
-      "path": "output/figures/autoresearch_stage_matrix.png",
-      "required": true,
-      "sha256": "4caadbfbe506d41f196957f288ac7006693e316f5c069040533985a797a5242f",
-      "size_bytes": 28123
-    },
-    {
-      "exists": true,
-      "id": "generated-040",
-      "path": "output/figures/figure_registry.json",
-      "required": true,
-      "sha256": "f4cc382310bb8c57aa71671cd6146108a24f38528b17d9233e6571ed175e018d",
-      "size_bytes": 30652
-    },
-    {
-      "exists": true,
-      "id": "generated-041",
-      "path": "output/figures/ml_bootstrap_intervals.png",
-      "required": true,
-      "sha256": "5a0f742e1466d91e4eab55d9659dfb77bf618735582b6fb6e96e045c4a23f2ed",
-      "size_bytes": 25025
-    },
-    {
-      "exists": true,
-      "id": "generated-042",
-      "path": "output/figures/ml_calibration_reliability.png",
-      "required": true,
-      "sha256": "a6fddbe6e384b39fe67f4795fc7c42b1701af520751ec801ec36a480f0465d77",
-      "size_bytes": 77375
-    },
-    {
-      "exists": true,
-      "id": "generated-043",
-      "path": "output/figures/ml_candidate_rank_stability.png",
-      "required": true,
-      "sha256": "41a7942095e982f22e0f98ad47dcafaea5e4b2a337bb1883f1ac7141efc1b49f",
-      "size_bytes": 53352
-    },
-    {
-      "exists": true,
-      "id": "generated-044",
-      "path": "output/figures/ml_candidate_scores.png",
-      "required": true,
-      "sha256": "e5078f3e4b4b206429b592821e09816944ebd4c62f0de54ad4a61daa1031f3c4",
-      "size_bytes": 71111
-    },
-    {
-      "exists": true,
-      "id": "generated-045",
-      "path": "output/figures/ml_classification_metrics_heatmap.png",
-      "required": true,
-      "sha256": "ad110e46092d2a891d63402a5d8c61b4c0f669d114ced5656ea38621778f0a94",
-      "size_bytes": 63338
-    },
-    {
-      "exists": true,
-      "id": "generated-046",
-      "path": "output/figures/ml_complexity_accuracy.png",
-      "required": true,
-      "sha256": "452265f5fbc59591b2b7fc5f389c5b129efcbb3c9fc20a9617d47beeef78fb99",
-      "size_bytes": 45854
-    },
-    {
-      "exists": true,
-      "id": "generated-047",
-      "path": "output/figures/ml_confusion_matrix.png",
-      "required": true,
-      "sha256": "cf66fe7f6ed9999afef916ec4def00b8e95646e2db5f57b25ec4bd2c0701f3f2",
-      "size_bytes": 91010
-    },
-    {
-      "exists": true,
-      "id": "generated-048",
-      "path": "output/figures/ml_confusion_pairs.png",
-      "required": true,
-      "sha256": "15c49ba36c09753d77b0ebad39204a60cbaeea16215d6a7e2e7834cc4e92afb3",
-      "size_bytes": 39269
-    },
-    {
-      "exists": true,
-      "id": "generated-049",
-      "path": "output/figures/ml_generalization_gap.png",
-      "required": true,
-      "sha256": "559eed69c2376017833770851f7d6a51327b55d7a71c435d40f818038781f382",
-      "size_bytes": 49157
-    },
-    {
-      "exists": true,
-      "id": "generated-050",
-      "path": "output/figures/ml_learning_curves.png",
-      "required": true,
-      "sha256": "499292ea0704c0f4a1f2e6fd9a03715c9da90f2b8071efbf2ae4e566c10e82c8",
-      "size_bytes": 66687
-    },
-    {
-      "exists": true,
-      "id": "generated-051",
-      "path": "output/figures/ml_paired_correctness.png",
-      "required": true,
-      "sha256": "bb8491a660276dba43a3423dd5566c18524135e71beaaa273b468b0349558c0d",
-      "size_bytes": 45890
-    },
-    {
-      "exists": true,
-      "id": "generated-052",
-      "path": "output/figures/ml_per_class_accuracy.png",
-      "required": true,
-      "sha256": "bd1c56daf19e4c952b5e5a9c5c053ffc1fe013bd6e7d5611cf0bb4a1a9a3cc99",
-      "size_bytes": 42623
-    },
-    {
-      "exists": true,
-      "id": "generated-053",
-      "path": "output/figures/ml_probability_margin_distribution.png",
-      "required": true,
-      "sha256": "3a30393dc2701ba619a237b01ad8b1d03777a3310a14b47ac96301a2e48577ca",
-      "size_bytes": 47234
-    },
-    {
-      "exists": true,
-      "id": "generated-054",
-      "path": "output/figures/ml_probability_quality.png",
-      "required": true,
-      "sha256": "a9d2ad0ea9bf99e7a1d7b35e75c228461805bac0f742d87992716d6885eae892",
-      "size_bytes": 51530
-    },
-    {
-      "exists": true,
-      "id": "generated-055",
-      "path": "output/figures/ml_robustness_matrix.png",
-      "required": true,
-      "sha256": "3555054a3c68cee62b1414a96ab29680164c973010f530d0e5c9915a60af32cc",
-      "size_bytes": 60709
-    },
-    {
-      "exists": true,
-      "id": "generated-056",
-      "path": "output/figures/ml_selective_accuracy.png",
-      "required": true,
-      "sha256": "b309b20f9accb50e835a6309ed694d818636e775c119fd28d2a1c6d7d5b31bcb",
-      "size_bytes": 56823
-    },
-    {
-      "exists": true,
-      "id": "generated-057",
-      "path": "output/figures/ml_training_dynamics.png",
-      "required": true,
-      "sha256": "964995e9d168bab3f4f576691c7274b5e5da844ba8c57bec4267ba0aafdc69ef",
-      "size_bytes": 59676
-    },
-    {
-      "exists": true,
-      "id": "generated-058",
-      "path": "output/figures/mnist_class_balance.png",
-      "required": true,
-      "sha256": "d61d7d8eaca3d6be5ea289714ebbe4f4037cc8bee70efbd844422a1d01386840",
-      "size_bytes": 38561
-    },
-    {
-      "exists": true,
-      "id": "generated-059",
-      "path": "output/figures/mnist_error_examples.png",
-      "required": true,
-      "sha256": "d12c27caf287bfcfcef6748efae481631fe5b88183f069bf425f95680ca0115f",
-      "size_bytes": 44348
-    },
-    {
-      "exists": true,
-      "id": "generated-060",
-      "path": "output/figures/mnist_subset_contact_sheet.png",
-      "required": true,
-      "sha256": "d83ceef9f561f0c82b26845aade63302c9d29471947420c22431a7ed09633b3d",
-      "size_bytes": 32916
-    },
-    {
-      "exists": true,
-      "id": "generated-061",
-      "path": "output/reports/autoresearch_evidence_overview.md",
-      "required": true,
-      "sha256": "364c43b60ad8bde4f0de4e4bc4bf2b8431bd1490efcd8a6e5ce74aa59e4b1130",
-      "size_bytes": 1143
-    },
-    {
-      "exists": true,
-      "id": "generated-062",
-      "path": "output/reports/autoresearch_loop.json",
-      "required": true,
-      "sha256": "37c6e967ab51a361cc233bcf15276d07033a0013f51872311dc0e3428f86fda8",
-      "size_bytes": 15046
-    },
-    {
-      "exists": true,
-      "id": "generated-063",
-      "path": "output/reports/autoresearch_loop.md",
-      "required": true,
-      "sha256": "86b2f1362030854f88e082a81de6fa8e35a3aaf87359c00003cf3b883e0e1731",
-      "size_bytes": 1987
-    },
-    {
-      "exists": true,
-      "id": "generated-064",
-      "path": "output/reports/autoresearch_review_packet.md",
-      "required": true,
-      "sha256": "1662c7aaf44630e135075ca8952600854cc591f15b4d9bc47ff55e2be4ba4cad",
-      "size_bytes": 851
-    },
-    {
-      "exists": true,
-      "id": "generated-065",
-      "path": "output/reports/autoresearch_summary.md",
-      "required": true,
-      "sha256": "cbd6986916ad2785fb2396a20ba0d8e2878ff1ef110939d88f5358e7b62876eb",
-      "size_bytes": 256
-    },
-    {
-      "exists": true,
-      "id": "generated-066",
+      "id": "generated-030",
       "path": "output/reports/benchmark_readiness_smoke.json",
       "required": true,
       "sha256": "a3e8b2cd314a9f669ea1cd13a90e6baff1441921eac7583e7578945e39cbb7f2",
@@ -534,15 +246,7 @@
     },
     {
       "exists": true,
-      "id": "generated-067",
-      "path": "output/reports/evidence_registry.json",
-      "required": true,
-      "sha256": "ee8e961f6734666dde3d6a724d9bbc1b8af1b8b635d2dcd43e95a910a4073cc6",
-      "size_bytes": 74246
-    },
-    {
-      "exists": true,
-      "id": "generated-068",
+      "id": "generated-031",
       "path": "output/reports/ml_benchmark_score.json",
       "required": true,
       "sha256": "228e3d3db32e7dbf547b7c6ded6e32ba103cd2d1a3f406b71e1f6a3551a4c003",
@@ -550,54 +254,54 @@
     },
     {
       "exists": true,
-      "id": "generated-069",
+      "id": "generated-032",
       "path": "output/reports/ml_experiment_report.md",
       "required": true,
       "sha256": "9f13a07f6bf2d6051722f6548305e52889a7b45c08e93536dfeb9e6506018d7e",
       "size_bytes": 1687
     }
   ],
-  "generated_at": "2026-12-04T07:50:43+00:00",
+  "generated_at": "2026-12-24T04:15:39+00:00",
   "inputs": [
     {
       "exists": true,
       "id": "root_pyproject",
       "path": "<repo-root>/pyproject.toml",
       "required": false,
-      "sha256": "b87c003d233af7667e1a47c6fdaa2ac78ecdb419f72325d598b3a9003c97894f",
-      "size_bytes": 24348
+      "sha256": "f057e5cf085a997b0fb395f36ef8049fe82ae8970d83aa8479e7a639d3acf6cb",
+      "size_bytes": 90
     },
     {
       "exists": true,
       "id": "root_uv_lock",
       "path": "<repo-root>/uv.lock",
       "required": false,
-      "sha256": "cc2ab3d6a4a8bfc1755d8b17d243a2dc8e5be129b860079fc12a1981660cb35c",
-      "size_bytes": 703922
+      "sha256": "718475cd179c5fce5f3cbaf68fb45b15017015ebeec359c040cf704e3f1c86b6",
+      "size_bytes": 7
     },
     {
       "exists": true,
       "id": "project_pyproject",
       "path": "pyproject.toml",
       "required": false,
-      "sha256": "eb1d90200e2e2a208e08e5097a528144bbbc1db22488b0b05829ae1dad29e63f",
-      "size_bytes": 1419
+      "sha256": "ba8c9bdc05e2f1df3e5da1373e734d7bac882e57e90c05968b31b0d8a82dcfa6",
+      "size_bytes": 2986
     },
     {
       "exists": true,
       "id": "project_uv_lock",
       "path": "uv.lock",
       "required": false,
-      "sha256": "3099d04484dfc07083407384eeba61bea6440455bf8ddf2a9d4ac3975364c6d1",
-      "size_bytes": 208115
+      "sha256": "0d422ed16be9df908cc2aae3363a5f01e92d6db133d252f9a9c5a86d14344cb9",
+      "size_bytes": 138606
     },
     {
       "exists": true,
       "id": "autoresearch_config",
       "path": "autoresearch.yaml",
       "required": true,
-      "sha256": "c3874a25d18a510bb741b9571593b1bb2a86158722334eb24775971e51d6188c",
-      "size_bytes": 5731
+      "sha256": "2386cf035c000371c567cf93ebe06712418f07961a2134e67c97e9f1eee0aba3",
+      "size_bytes": 5767
     },
     {
       "exists": true,
@@ -636,8 +340,8 @@
       "id": "seed_ideas",
       "path": "seed_ideas.yaml",
       "required": true,
-      "sha256": "0107f21af9e4e91a3bd9601ba3066a82baa593e5c206e270018c7fbacb9af646",
-      "size_bytes": 4011
+      "sha256": "1ebc5d588ea482bfa4a69e83e78c4824f6d58866add21379a976440ff2e95f3c",
+      "size_bytes": 4234
     },
     {
       "exists": true,
@@ -668,8 +372,8 @@
       "id": "manuscript_config",
       "path": "docs/manuscript/config.yaml",
       "required": true,
-      "sha256": "e3f203b53ac0f50ed5a4319ab173df1771eb72e0a1f0459c86f1d7803cdb1731",
-      "size_bytes": 3233
+      "sha256": "1744795b5fdc0d580ca664e22d5ee855505c812710ef5a48aa98cdb946f3fa31",
+      "size_bytes": 3354
     }
   ],
   "inventory_type": "SBOM-style local dependency and artifact inventory",

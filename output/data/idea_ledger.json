@@ -13,7 +13,7 @@
       "status": "proposed",
       "touched_paths": [
         "mnist_task.yaml",
-        "src/ml/task.py"
+        "src/template_autoresearch_project/ml/task.py"
       ]
     },
     {
@@ -29,7 +29,7 @@
       "status": "proposed",
       "touched_paths": [
         "mnist_task.yaml",
-        "src/ml/task.py"
+        "src/template_autoresearch_project/ml/task.py"
       ]
     },
     {
@@ -47,7 +47,7 @@
       "status": "proposed",
       "touched_paths": [
         "mnist_task.yaml",
-        "src/ml/task.py"
+        "src/template_autoresearch_project/ml/task.py"
       ]
     },
     {
@@ -62,7 +62,7 @@
       "status": "proposed",
       "touched_paths": [
         "mnist_task.yaml",
-        "src/ml/task.py"
+        "src/template_autoresearch_project/ml/task.py"
       ]
     },
     {
@@ -77,7 +77,7 @@
       "status": "proposed",
       "touched_paths": [
         "mnist_task.yaml",
-        "src/ml/task.py"
+        "src/template_autoresearch_project/ml/task.py"
       ]
     },
     {
@@ -91,7 +91,7 @@
       "metric_name": "readiness_valid",
       "status": "deferred",
       "touched_paths": [
-        "src/loop.py"
+        "src/template_autoresearch_project/loop/loop.py"
       ]
     },
     {
@@ -104,11 +104,11 @@
       "metric_name": "benchmark_status",
       "status": "deferred",
       "touched_paths": [
-        "src/reports.py"
+        "src/template_autoresearch_project/writers/reports.py"
       ]
     }
   ],
-  "generated_at": "2026-12-04T07:50:43+00:00",
+  "generated_at": "2026-12-24T04:15:39+00:00",
   "ideas": [
     {
       "evidence_links": [

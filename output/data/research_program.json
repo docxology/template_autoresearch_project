@@ -8,7 +8,7 @@
   },
   "edit_allowlist": [
     "mnist_task.yaml",
-    "src/",
+    "src/template_autoresearch_project/",
     "docs/manuscript/"
   ],
   "path": "program.md",

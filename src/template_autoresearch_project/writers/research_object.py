@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from infrastructure.core.pipeline.artifacts import compute_sha256
+from infrastructure.core.project_paths import resolve_source_manuscript_dir
 from .integrity_boundary import derivative_reference, is_upstream_output
 
 RESEARCH_OBJECT_SCHEMA = "template-autoresearch-research-object-manifest-v2"
@@ -20,6 +21,7 @@ def research_object_manifest_payload(
 ) -> dict[str, object]:
     """Catalog declared paths, with byte claims only for frozen upstream evidence."""
     review_decisions = _load_json_mapping(project_root / "output" / "data" / "review_decisions.json")
+    source_ledger = resolve_source_manuscript_dir(project_root) / "source_ledger.yaml"
     artifacts = [
         _file_record(project_root, path)
         if is_upstream_output(project_root, path)
@@ -42,7 +44,10 @@ def research_object_manifest_payload(
             derivative_reference("output/manuscript/00_abstract.md"),
         ],
         "evidence_registry": derivative_reference("output/reports/evidence_registry.json"),
-        "source_ledger": _expected_file_record(project_root, "manuscript/source_ledger.yaml"),
+        "source_ledger": _expected_file_record(
+            project_root,
+            source_ledger.relative_to(project_root).as_posix(),
+        ),
         "schema_manifest": derivative_reference("output/data/autoresearch_schema_manifest.json"),
         "approval_state": {
             "publication_approved": bool(review_decisions.get("publication_approved", False)),

@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from infrastructure.core.pipeline.artifacts import compute_sha256
+from infrastructure.core.project_paths import resolve_source_manuscript_dir
 
 from ..loop.config import AutoResearchLoopConfig
 from ..loop.json_coerce import mapping_list
@@ -195,7 +196,7 @@ def supply_chain_inventory_payload(
         ("mnist_task", project_root / "mnist_task.yaml", True),
         ("mnist_fixture", project_root / "data" / "mnist_small.npz", True),
         ("mnist_provenance", project_root / "data" / "mnist_small_provenance.json", True),
-        ("manuscript_config", project_root / "manuscript" / "config.yaml", True),
+        ("manuscript_config", resolve_source_manuscript_dir(project_root) / "config.yaml", True),
     )
     generated_paths = [
         path
@@ -412,7 +413,11 @@ def _file_record(
 ) -> dict[str, object]:
     return {
         "id": identifier,
-        "path": _project_relative_path(project_root, path),
+        "path": (
+            f"<repo-root>/{path.name}"
+            if identifier in {"root_pyproject", "root_uv_lock"}
+            else _project_relative_path(project_root, path)
+        ),
         "required": required,
         "exists": path.exists(),
         "size_bytes": path.stat().st_size if path.exists() else 0,

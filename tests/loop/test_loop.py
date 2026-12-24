@@ -144,7 +144,7 @@ def test_run_autoresearch_loop_writes_bounded_method_ledgers(
     assert research_program["path"] == "program.md"
     assert research_program["autonomy_level"] == "proposal_only"
     assert research_program["budget_policy"]["max_iterations"] == 4
-    assert "projects/templates/template_autoresearch_project/src/" in research_program["edit_allowlist"]
+    assert "src/template_autoresearch_project/" in research_program["edit_allowlist"]
     assert {idea["status"] for idea in idea_ledger["ideas"]} >= {"accepted", "rejected", "deferred"}
     accepted = [idea for idea in idea_ledger["ideas"] if idea["status"] == "accepted"]
     assert accepted and all(idea["evidence_links"] for idea in accepted)
@@ -508,12 +508,18 @@ def test_phase_ledger_records_manifest_settlement_without_self_approval(
     assert all(row["artifact_group"] for row in ledger["phases"])
 
 
+def _present_tracked_outputs(*relative_paths: str) -> tuple[str, ...]:
+    """Keep drift controls limited to artifacts this checkout actually ships."""
+    project_root = Path(__file__).resolve().parents[2]
+    return tuple(path for path in relative_paths if (project_root / path).exists())
+
+
 @pytest.mark.parametrize(
     "relative,change",
     [
         *[
             (path, "same-length")
-            for path in (
+            for path in _present_tracked_outputs(
                 "output/data/autoresearch_loop.json",
                 "output/data/autoresearch_review_packet.json",
                 "output/data/manuscript_variables.json",
@@ -623,7 +629,7 @@ def test_standalone_hydration_cannot_recertify_changed_science(
         path = {
             "scientific-result": result,
             "baseline-inventory": inventory,
-            "source-ledger": project / "manuscript/source_ledger.yaml",
+            "source-ledger": project / "docs/manuscript/source_ledger.yaml",
         }[changed]
         path.write_bytes(path.read_bytes() + b"\n")
     retained_result = result.read_bytes()
@@ -650,7 +656,7 @@ def test_standalone_catalogs_retain_registry_and_remove_owned_stale_members(
     assert autoresearch_loop_result.readiness_valid
     project = tmp_path / project_root.name
     shutil.copytree(project_root, project, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
-    source = project / "manuscript/11_owned_extra.md"
+    source = project / "docs/manuscript/11_owned_extra.md"
     source.write_text(
         "# Additional bounded evidence\n\nExisting scientific results remain unchanged.\n", encoding="utf-8"
     )

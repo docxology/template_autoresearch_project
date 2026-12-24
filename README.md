@@ -93,9 +93,9 @@ infrastructure, pipeline stages, or cross-template validation.
 
 ## Configuration
 
-Use [`manuscript/config.yaml`](manuscript/config.yaml) as the live metadata,
+Use [`docs/manuscript/config.yaml`](docs/manuscript/config.yaml) as the live metadata,
 render, analysis, project-config, approval-boundary, and publication surface.
-Keep [`manuscript/config.yaml.example`](manuscript/config.yaml.example) in
+Keep [`docs/manuscript/config.yaml.example`](docs/manuscript/config.yaml.example) in
 top-level parity with placeholder-safe values so a fork can start without
 project-specific secrets or release metadata. The bounded ML task, source
 ledger, human-review boundary, and generated artifact contracts remain
@@ -103,14 +103,27 @@ offline-first and deterministic.
 
 ## Quick start
 
+From this standalone checkout, with an environment that provides the declared
+`research-project-template` dependency (see [`STANDALONE.md`](STANDALONE.md)):
+
 ```bash
-./run.sh --pipeline --project templates/template_autoresearch_project --mode core --skip-infra
+python scripts/run_autoresearch_loop.py
+python scripts/z_generate_manuscript_variables.py
+python scripts/check_source_ledger.py
 ```
 
 The per-project test/coverage gate (≥90% on `src/`, enforced by
 `pyproject.toml` `fail_under = 90`):
 
 ```bash
+python -m pytest tests/ --cov=src --cov-fail-under=90
+```
+
+To run the same pipeline from the full [`docxology/template`](https://github.com/docxology/template)
+monorepo checkout:
+
+```bash
+./run.sh --pipeline --project templates/template_autoresearch_project --mode core --skip-infra
 uv run pytest projects/templates/template_autoresearch_project/tests/ \
   --cov=projects/templates/template_autoresearch_project/src --cov-fail-under=90
 ```
@@ -121,16 +134,18 @@ The analysis stage runs two thin scripts:
   stage matrix, review packet, method ledgers, benchmark scores, final figures,
   evidence registry snapshot, schema manifest, local research-object manifest,
   phase ledger, figure-quality report, artifact manifest, readiness report, and
-  manuscript-hydration sidecars through `src.loop.loop.run_autoresearch_loop`.
+  manuscript-hydration sidecars through
+  `template_autoresearch_project.loop.loop.run_autoresearch_loop`.
 - `scripts/z_generate_manuscript_variables.py` hydrates manuscript variables
   into `output/manuscript/` for rendering and fails when strict run-derived
   manuscript values are not tokenized.
 
-Reusable behavior lives under `src/` in typed packages (`loop.config`, `loop.loop`,
-`loop.loop_phases`, `loop.models`, `loop.phase_ledger`, `ml.data`, `ml.models`,
-`ml.training`, `ml.selection`, `ml.task`, `diagnostics.records`, `diagnostics.metrics`,
-`diagnostics.intervals`, `diagnostics.reports`, `diagnostics.source_ledger`,
-`writers`, `figures`, `manuscript`, `security`).
+Reusable behavior lives in the canonical package
+`src/template_autoresearch_project/` (typed packages such as `loop.config`,
+`loop.loop`, `loop.loop_phases`, `loop.models`, `loop.phase_ledger`, `ml.data`,
+`ml.models`, `ml.training`, `ml.selection`, `ml.task`, `diagnostics.records`,
+`diagnostics.metrics`, `diagnostics.intervals`, `diagnostics.reports`,
+`diagnostics.source_ledger`, `writers`, `figures`, `manuscript`, `security`).
 No network calls, LLM calls, runtime dataset downloads, generated-code
 execution, or autonomous approval loops are used.
 
@@ -344,5 +359,5 @@ Navigation links to in-tree documents (keeps them discoverable):
 
 Default CI builds this template's wheel and runs focused behavioral tests. Further
 hardening can add rollback, offline hydration and detached subprocess cleanup under interruption. The complete suites and native/provider acceptance remain opt-in;
-see [functional CI and hardening](../../../docs/development/ci.md) for commands
+see [functional CI and hardening](https://github.com/docxology/template/blob/main/docs/development/ci.md) for commands
 and the evidence each lane establishes.

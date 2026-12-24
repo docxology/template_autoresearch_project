@@ -16,11 +16,12 @@ from template_autoresearch_project.diagnostics.source_ledger import (  # noqa: E
     source_tier_counts,
     validate_source_ledger_contract,
 )
+from infrastructure.core.project_paths import resolve_source_manuscript_dir  # noqa: E402
 
 
 def main() -> int:
     """Validate the manuscript source ledger and print tier counts."""
-    entries = load_source_ledger(PROJECT_ROOT / "manuscript" / "source_ledger.yaml")
+    entries = load_source_ledger(resolve_source_manuscript_dir(PROJECT_ROOT) / "source_ledger.yaml")
     print(f"source ledger entries: {len(entries)}")
     for tier, count in sorted(source_tier_counts(entries).items()):
         print(f"{tier}: {count}")

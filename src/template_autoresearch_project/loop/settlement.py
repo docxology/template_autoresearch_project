@@ -15,6 +15,7 @@ from infrastructure.autoresearch import (
 )
 from infrastructure.autoresearch.models import AutoResearchIssue
 from infrastructure.core.files.portability import sanitize_machine_local_paths
+from infrastructure.core.project_paths import resolve_source_manuscript_dir
 from infrastructure.core.pipeline.artifacts import (
     artifact_manifest_from_payload,
     collect_stable_output_inventory,
@@ -123,7 +124,10 @@ def _verify_frozen_upstream(project_root: Path, frozen: tuple[dict, dict | None]
     if len(rows) != len(expected) or {row["path"] for row in rows} != expected:
         raise ValueError("Frozen upstream result membership changed")
     ledger = research["source_ledger"]
-    if ledger.get("record_kind") != "upstream_checksum" or ledger.get("path") != "manuscript/source_ledger.yaml":
+    expected_ledger_path = (
+        resolve_source_manuscript_dir(project_root) / "source_ledger.yaml"
+    ).relative_to(project_root).as_posix()
+    if ledger.get("record_kind") != "upstream_checksum" or ledger.get("path") != expected_ledger_path:
         raise ValueError("Frozen source-ledger checksum binding is invalid")
     rows.append(ledger)
     for row in rows:
@@ -166,7 +170,7 @@ def settle_standalone_hydration(project_root: Path, repo_root: Path) -> list[Pat
     paths = set(inventory.files).difference(stale_hydration_paths(project_root))
     paths.update(
         project_root / "output/manuscript" / path.name
-        for path in (project_root / "manuscript").iterdir()
+        for path in resolve_source_manuscript_dir(project_root).iterdir()
         if path.is_file() and _hydration_member(path.name)
     )
     paths.update(

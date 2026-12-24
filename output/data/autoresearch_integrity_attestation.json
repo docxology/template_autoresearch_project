@@ -1,10 +1,10 @@
 {
   "algorithm": "sha256",
-  "checked_count": 80,
+  "checked_count": 43,
   "checks": [
     {
-      "actual_sha256": "c3874a25d18a510bb741b9571593b1bb2a86158722334eb24775971e51d6188c",
-      "expected_sha256": "c3874a25d18a510bb741b9571593b1bb2a86158722334eb24775971e51d6188c",
+      "actual_sha256": "2386cf035c000371c567cf93ebe06712418f07961a2134e67c97e9f1eee0aba3",
+      "expected_sha256": "2386cf035c000371c567cf93ebe06712418f07961a2134e67c97e9f1eee0aba3",
       "path": "autoresearch.yaml",
       "status": "passed"
     },
@@ -33,8 +33,8 @@
       "status": "passed"
     },
     {
-      "actual_sha256": "0107f21af9e4e91a3bd9601ba3066a82baa593e5c206e270018c7fbacb9af646",
-      "expected_sha256": "0107f21af9e4e91a3bd9601ba3066a82baa593e5c206e270018c7fbacb9af646",
+      "actual_sha256": "1ebc5d588ea482bfa4a69e83e78c4824f6d58866add21379a976440ff2e95f3c",
+      "expected_sha256": "1ebc5d588ea482bfa4a69e83e78c4824f6d58866add21379a976440ff2e95f3c",
       "path": "seed_ideas.yaml",
       "status": "passed"
     },
@@ -57,39 +57,15 @@
       "status": "passed"
     },
     {
-      "actual_sha256": "e3f203b53ac0f50ed5a4319ab173df1771eb72e0a1f0459c86f1d7803cdb1731",
-      "expected_sha256": "e3f203b53ac0f50ed5a4319ab173df1771eb72e0a1f0459c86f1d7803cdb1731",
+      "actual_sha256": "1744795b5fdc0d580ca664e22d5ee855505c812710ef5a48aa98cdb946f3fa31",
+      "expected_sha256": "1744795b5fdc0d580ca664e22d5ee855505c812710ef5a48aa98cdb946f3fa31",
       "path": "docs/manuscript/config.yaml",
       "status": "passed"
     },
     {
-      "actual_sha256": "679615e66a8b1d62fbd506c441fd0f058c1067d5dcdc9bb7f826d930c8b738f6",
-      "expected_sha256": "679615e66a8b1d62fbd506c441fd0f058c1067d5dcdc9bb7f826d930c8b738f6",
-      "path": "output/data/autoresearch_claims.json",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "9437ab9d0c50ae09a4f5c953c283d0e2574504b1ca1265c4f31a1a0ce1a3707a",
-      "expected_sha256": "9437ab9d0c50ae09a4f5c953c283d0e2574504b1ca1265c4f31a1a0ce1a3707a",
-      "path": "output/data/autoresearch_evidence_overview.json",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "37c6e967ab51a361cc233bcf15276d07033a0013f51872311dc0e3428f86fda8",
-      "expected_sha256": "37c6e967ab51a361cc233bcf15276d07033a0013f51872311dc0e3428f86fda8",
-      "path": "output/data/autoresearch_loop.json",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "a1ab1224057bfe326c087d0804c1bb027ee0e0f61146ef0ab90d912afa64b79c",
-      "expected_sha256": "a1ab1224057bfe326c087d0804c1bb027ee0e0f61146ef0ab90d912afa64b79c",
+      "actual_sha256": "d9a3ee31c891071a9e9a49eecccb58ccf484129ab1467cd62b426028953a91f0",
+      "expected_sha256": "d9a3ee31c891071a9e9a49eecccb58ccf484129ab1467cd62b426028953a91f0",
       "path": "output/data/autoresearch_plan.json",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "f452731d4b3056a2c3d99c51db1f2eb0eac26ab6ea27cb0b12e5004a91d66ca8",
-      "expected_sha256": "f452731d4b3056a2c3d99c51db1f2eb0eac26ab6ea27cb0b12e5004a91d66ca8",
-      "path": "output/data/autoresearch_review_packet.json",
       "status": "passed"
     },
     {
@@ -105,33 +81,15 @@
       "status": "passed"
     },
     {
-      "actual_sha256": "20166dae0ccdc203db52117dca2749e8f6b744c13530a867c6084de469324b85",
-      "expected_sha256": "20166dae0ccdc203db52117dca2749e8f6b744c13530a867c6084de469324b85",
+      "actual_sha256": "9519217c813158cef13bc48e2b5214a52c4014df013bd90c4a5b30ba35dd825e",
+      "expected_sha256": "9519217c813158cef13bc48e2b5214a52c4014df013bd90c4a5b30ba35dd825e",
       "path": "output/data/benchmark_scores.json",
       "status": "passed"
     },
     {
-      "actual_sha256": "c4e97355754881985024c9290c7ed8a87d90bc8ac9a7c5a05dc4315da426ee86",
-      "expected_sha256": "c4e97355754881985024c9290c7ed8a87d90bc8ac9a7c5a05dc4315da426ee86",
-      "path": "output/data/figure_quality_report.json",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "e10a9d30ac64abe0f085ba7052cc5d93579238cfdd28a2e5605d5e555532d310",
-      "expected_sha256": "e10a9d30ac64abe0f085ba7052cc5d93579238cfdd28a2e5605d5e555532d310",
-      "path": "output/data/figure_style.json",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "24be1877dffd67a97ffe37a2fb8bd8f6768b868d53e8b42264bdacc838a4a84e",
-      "expected_sha256": "24be1877dffd67a97ffe37a2fb8bd8f6768b868d53e8b42264bdacc838a4a84e",
+      "actual_sha256": "fcd306a7347ba60ed9ceb7624d389a6bf45593e140777eead8483c2b2bb73c62",
+      "expected_sha256": "fcd306a7347ba60ed9ceb7624d389a6bf45593e140777eead8483c2b2bb73c62",
       "path": "output/data/idea_ledger.json",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "dc763842031fb4f503b2d24ce39f441a27abf094fa1480947326f5997e279748",
-      "expected_sha256": "dc763842031fb4f503b2d24ce39f441a27abf094fa1480947326f5997e279748",
-      "path": "output/data/manuscript_variables.json",
       "status": "passed"
     },
     {
@@ -159,8 +117,8 @@
       "status": "passed"
     },
     {
-      "actual_sha256": "b887226941f9adfaefa8c1cd0f1e2862d26c238091cc3b588cd33100ae33b5d4",
-      "expected_sha256": "b887226941f9adfaefa8c1cd0f1e2862d26c238091cc3b588cd33100ae33b5d4",
+      "actual_sha256": "2212a15f77bb2466531ca39cbabc9b269bb29438464ecd4f4cc0c43bced066ce",
+      "expected_sha256": "2212a15f77bb2466531ca39cbabc9b269bb29438464ecd4f4cc0c43bced066ce",
       "path": "output/data/ml_candidate_ledger.json",
       "status": "passed"
     },
@@ -261,14 +219,14 @@
       "status": "passed"
     },
     {
-      "actual_sha256": "f83230f14a71410202ef72cbf2adcd18efcd04091eb0eb9311fafca50ae5f55e",
-      "expected_sha256": "f83230f14a71410202ef72cbf2adcd18efcd04091eb0eb9311fafca50ae5f55e",
+      "actual_sha256": "c0059a22ccf95907f8569797113cdfc9409f3440c449bf32e499209f383212a7",
+      "expected_sha256": "c0059a22ccf95907f8569797113cdfc9409f3440c449bf32e499209f383212a7",
       "path": "output/data/research_program.json",
       "status": "passed"
     },
     {
-      "actual_sha256": "70f71ee9a05f8ea10abcf6bbadae1ed61e463baab5f058b6e509705bbd553bc7",
-      "expected_sha256": "70f71ee9a05f8ea10abcf6bbadae1ed61e463baab5f058b6e509705bbd553bc7",
+      "actual_sha256": "cec8ac80161189499beb7ef787d63ee3908c6161493dd11abbd4c0ddfcda39ef",
+      "expected_sha256": "cec8ac80161189499beb7ef787d63ee3908c6161493dd11abbd4c0ddfcda39ef",
       "path": "output/data/review_decisions.json",
       "status": "passed"
     },
@@ -279,189 +237,9 @@
       "status": "passed"
     },
     {
-      "actual_sha256": "0932e632d0035a4fb6a87cb2ad8258838e47271d9e967f8842aaeeade80b18c6",
-      "expected_sha256": "0932e632d0035a4fb6a87cb2ad8258838e47271d9e967f8842aaeeade80b18c6",
-      "path": "output/figures/autoresearch_candidate_lifecycle.png",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "a877c48450554652a64e3b0c8b57be170aa19ac32fa9d8dc7bb268b55292f29c",
-      "expected_sha256": "a877c48450554652a64e3b0c8b57be170aa19ac32fa9d8dc7bb268b55292f29c",
-      "path": "output/figures/autoresearch_closure_flow.png",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "4caadbfbe506d41f196957f288ac7006693e316f5c069040533985a797a5242f",
-      "expected_sha256": "4caadbfbe506d41f196957f288ac7006693e316f5c069040533985a797a5242f",
-      "path": "output/figures/autoresearch_stage_matrix.png",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "f4cc382310bb8c57aa71671cd6146108a24f38528b17d9233e6571ed175e018d",
-      "expected_sha256": "f4cc382310bb8c57aa71671cd6146108a24f38528b17d9233e6571ed175e018d",
-      "path": "output/figures/figure_registry.json",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "5a0f742e1466d91e4eab55d9659dfb77bf618735582b6fb6e96e045c4a23f2ed",
-      "expected_sha256": "5a0f742e1466d91e4eab55d9659dfb77bf618735582b6fb6e96e045c4a23f2ed",
-      "path": "output/figures/ml_bootstrap_intervals.png",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "a6fddbe6e384b39fe67f4795fc7c42b1701af520751ec801ec36a480f0465d77",
-      "expected_sha256": "a6fddbe6e384b39fe67f4795fc7c42b1701af520751ec801ec36a480f0465d77",
-      "path": "output/figures/ml_calibration_reliability.png",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "41a7942095e982f22e0f98ad47dcafaea5e4b2a337bb1883f1ac7141efc1b49f",
-      "expected_sha256": "41a7942095e982f22e0f98ad47dcafaea5e4b2a337bb1883f1ac7141efc1b49f",
-      "path": "output/figures/ml_candidate_rank_stability.png",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "e5078f3e4b4b206429b592821e09816944ebd4c62f0de54ad4a61daa1031f3c4",
-      "expected_sha256": "e5078f3e4b4b206429b592821e09816944ebd4c62f0de54ad4a61daa1031f3c4",
-      "path": "output/figures/ml_candidate_scores.png",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "ad110e46092d2a891d63402a5d8c61b4c0f669d114ced5656ea38621778f0a94",
-      "expected_sha256": "ad110e46092d2a891d63402a5d8c61b4c0f669d114ced5656ea38621778f0a94",
-      "path": "output/figures/ml_classification_metrics_heatmap.png",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "452265f5fbc59591b2b7fc5f389c5b129efcbb3c9fc20a9617d47beeef78fb99",
-      "expected_sha256": "452265f5fbc59591b2b7fc5f389c5b129efcbb3c9fc20a9617d47beeef78fb99",
-      "path": "output/figures/ml_complexity_accuracy.png",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "cf66fe7f6ed9999afef916ec4def00b8e95646e2db5f57b25ec4bd2c0701f3f2",
-      "expected_sha256": "cf66fe7f6ed9999afef916ec4def00b8e95646e2db5f57b25ec4bd2c0701f3f2",
-      "path": "output/figures/ml_confusion_matrix.png",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "15c49ba36c09753d77b0ebad39204a60cbaeea16215d6a7e2e7834cc4e92afb3",
-      "expected_sha256": "15c49ba36c09753d77b0ebad39204a60cbaeea16215d6a7e2e7834cc4e92afb3",
-      "path": "output/figures/ml_confusion_pairs.png",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "559eed69c2376017833770851f7d6a51327b55d7a71c435d40f818038781f382",
-      "expected_sha256": "559eed69c2376017833770851f7d6a51327b55d7a71c435d40f818038781f382",
-      "path": "output/figures/ml_generalization_gap.png",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "499292ea0704c0f4a1f2e6fd9a03715c9da90f2b8071efbf2ae4e566c10e82c8",
-      "expected_sha256": "499292ea0704c0f4a1f2e6fd9a03715c9da90f2b8071efbf2ae4e566c10e82c8",
-      "path": "output/figures/ml_learning_curves.png",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "bb8491a660276dba43a3423dd5566c18524135e71beaaa273b468b0349558c0d",
-      "expected_sha256": "bb8491a660276dba43a3423dd5566c18524135e71beaaa273b468b0349558c0d",
-      "path": "output/figures/ml_paired_correctness.png",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "bd1c56daf19e4c952b5e5a9c5c053ffc1fe013bd6e7d5611cf0bb4a1a9a3cc99",
-      "expected_sha256": "bd1c56daf19e4c952b5e5a9c5c053ffc1fe013bd6e7d5611cf0bb4a1a9a3cc99",
-      "path": "output/figures/ml_per_class_accuracy.png",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "3a30393dc2701ba619a237b01ad8b1d03777a3310a14b47ac96301a2e48577ca",
-      "expected_sha256": "3a30393dc2701ba619a237b01ad8b1d03777a3310a14b47ac96301a2e48577ca",
-      "path": "output/figures/ml_probability_margin_distribution.png",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "a9d2ad0ea9bf99e7a1d7b35e75c228461805bac0f742d87992716d6885eae892",
-      "expected_sha256": "a9d2ad0ea9bf99e7a1d7b35e75c228461805bac0f742d87992716d6885eae892",
-      "path": "output/figures/ml_probability_quality.png",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "3555054a3c68cee62b1414a96ab29680164c973010f530d0e5c9915a60af32cc",
-      "expected_sha256": "3555054a3c68cee62b1414a96ab29680164c973010f530d0e5c9915a60af32cc",
-      "path": "output/figures/ml_robustness_matrix.png",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "b309b20f9accb50e835a6309ed694d818636e775c119fd28d2a1c6d7d5b31bcb",
-      "expected_sha256": "b309b20f9accb50e835a6309ed694d818636e775c119fd28d2a1c6d7d5b31bcb",
-      "path": "output/figures/ml_selective_accuracy.png",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "964995e9d168bab3f4f576691c7274b5e5da844ba8c57bec4267ba0aafdc69ef",
-      "expected_sha256": "964995e9d168bab3f4f576691c7274b5e5da844ba8c57bec4267ba0aafdc69ef",
-      "path": "output/figures/ml_training_dynamics.png",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "d61d7d8eaca3d6be5ea289714ebbe4f4037cc8bee70efbd844422a1d01386840",
-      "expected_sha256": "d61d7d8eaca3d6be5ea289714ebbe4f4037cc8bee70efbd844422a1d01386840",
-      "path": "output/figures/mnist_class_balance.png",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "d12c27caf287bfcfcef6748efae481631fe5b88183f069bf425f95680ca0115f",
-      "expected_sha256": "d12c27caf287bfcfcef6748efae481631fe5b88183f069bf425f95680ca0115f",
-      "path": "output/figures/mnist_error_examples.png",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "d83ceef9f561f0c82b26845aade63302c9d29471947420c22431a7ed09633b3d",
-      "expected_sha256": "d83ceef9f561f0c82b26845aade63302c9d29471947420c22431a7ed09633b3d",
-      "path": "output/figures/mnist_subset_contact_sheet.png",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "364c43b60ad8bde4f0de4e4bc4bf2b8431bd1490efcd8a6e5ce74aa59e4b1130",
-      "expected_sha256": "364c43b60ad8bde4f0de4e4bc4bf2b8431bd1490efcd8a6e5ce74aa59e4b1130",
-      "path": "output/reports/autoresearch_evidence_overview.md",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "37c6e967ab51a361cc233bcf15276d07033a0013f51872311dc0e3428f86fda8",
-      "expected_sha256": "37c6e967ab51a361cc233bcf15276d07033a0013f51872311dc0e3428f86fda8",
-      "path": "output/reports/autoresearch_loop.json",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "86b2f1362030854f88e082a81de6fa8e35a3aaf87359c00003cf3b883e0e1731",
-      "expected_sha256": "86b2f1362030854f88e082a81de6fa8e35a3aaf87359c00003cf3b883e0e1731",
-      "path": "output/reports/autoresearch_loop.md",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "1662c7aaf44630e135075ca8952600854cc591f15b4d9bc47ff55e2be4ba4cad",
-      "expected_sha256": "1662c7aaf44630e135075ca8952600854cc591f15b4d9bc47ff55e2be4ba4cad",
-      "path": "output/reports/autoresearch_review_packet.md",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "cbd6986916ad2785fb2396a20ba0d8e2878ff1ef110939d88f5358e7b62876eb",
-      "expected_sha256": "cbd6986916ad2785fb2396a20ba0d8e2878ff1ef110939d88f5358e7b62876eb",
-      "path": "output/reports/autoresearch_summary.md",
-      "status": "passed"
-    },
-    {
       "actual_sha256": "a3e8b2cd314a9f669ea1cd13a90e6baff1441921eac7583e7578945e39cbb7f2",
       "expected_sha256": "a3e8b2cd314a9f669ea1cd13a90e6baff1441921eac7583e7578945e39cbb7f2",
       "path": "output/reports/benchmark_readiness_smoke.json",
-      "status": "passed"
-    },
-    {
-      "actual_sha256": "ee8e961f6734666dde3d6a724d9bbc1b8af1b8b635d2dcd43e95a910a4073cc6",
-      "expected_sha256": "ee8e961f6734666dde3d6a724d9bbc1b8af1b8b635d2dcd43e95a910a4073cc6",
-      "path": "output/reports/evidence_registry.json",
       "status": "passed"
     },
     {
@@ -486,7 +264,7 @@
   ],
   "claim_boundary": "Checksums attest local files observed by this run; they are not externally signed provenance.",
   "external_signature": false,
-  "generated_at": "2026-12-04T07:50:43+00:00",
+  "generated_at": "2026-12-24T04:15:39+00:00",
   "local_attestation": true,
   "mismatch_count": 0,
   "missing_count": 0,

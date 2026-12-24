@@ -9,6 +9,7 @@ from typing import Any
 import yaml
 
 from infrastructure.autoresearch.models import AutoResearchIssue, AutoResearchPlan
+from infrastructure.core.project_paths import resolve_source_manuscript_dir
 from infrastructure.core.pipeline.artifacts import (
     ArtifactManifest,
     artifact_manifest_from_payload,
@@ -472,7 +473,10 @@ def _validate_ai_disclosure(
     disclosure = plan.config.disclosure_text.strip()
     if not disclosure:
         return
-    manuscript_dirs = (project_root / "manuscript", project_root / "output" / "manuscript")
+    manuscript_dirs = (
+        resolve_source_manuscript_dir(project_root),
+        project_root / "output" / "manuscript",
+    )
     for directory in manuscript_dirs:
         if not directory.exists():
             continue
@@ -494,7 +498,7 @@ def _validate_ai_disclosure(
             _strict_severity(plan),
             "AUTORESEARCH.AI_DISCLOSURE_MISSING",
             f"configured disclosure text was not found: {disclosure}",
-            str(project_root / "manuscript"),
+            str(resolve_source_manuscript_dir(project_root)),
             "Add the configured disclosure to the manuscript source or generated manuscript.",
         )
     )
