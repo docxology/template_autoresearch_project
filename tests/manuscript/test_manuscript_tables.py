@@ -449,6 +449,6 @@ def test_current_artifact_manifest_has_exact_reviewed_upstream_rows(
     table = artifact_manifest_table(manifest)
     rows = [line for line in table.splitlines() if line.startswith("| output/")]
 
-    assert len(rows) == 80
+    assert len(rows) == 78
     assert "| output/data/research_object_manifest.json | Loop artifact |" in rows
     assert all(line.count("|") == 3 for line in rows)

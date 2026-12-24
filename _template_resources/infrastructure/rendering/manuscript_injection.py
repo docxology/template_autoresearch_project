@@ -225,7 +225,7 @@ def validate_project_selection(project_root: Path, supplied: str) -> Path:
 def validate_hydration_paths(project_root: Path, *, retain_variables: bool = False) -> None:
     """Refuse linked input/output directories before project variable computation."""
     root = validate_project_selection(project_root, project_root.name)
-    source = root / "manuscript"
+    source = resolve_source_manuscript_dir(root)
     if not source.is_dir() or source.is_symlink():
         raise ValueError("hydration requires a regular source manuscript directory")
     entries = list(source.iterdir())
@@ -247,7 +247,7 @@ def validate_hydration_paths(project_root: Path, *, retain_variables: bool = Fal
 
 def _hydration_source_bytes(root: Path) -> dict[str, bytes]:
     """Read the same bounded, Source-admitted members for planning and writing."""
-    entries = sorted((root / "manuscript").iterdir())
+    entries = sorted(resolve_source_manuscript_dir(root).iterdir())
     if len(entries) > 512:
         raise ValueError("hydration source exceeds its file-count budget")
     originals: dict[str, bytes] = {}
@@ -350,7 +350,7 @@ def stale_hydration_paths(project_root: Path) -> tuple[Path, ...]:
     """
     validate_hydration_paths(project_root)
     root = project_root.absolute()
-    source = root / "manuscript"
+    source = resolve_source_manuscript_dir(root)
     originals = _hydration_source_bytes(root)
     stale = _stale_hydration_members(root, source, root / "output" / "manuscript", originals)
     _verify_hydration_sources(root, source, originals)
@@ -386,7 +386,7 @@ def hydrate_manuscript_tree(
         )
         if len(variable_bytes) > _HYDRATION_FILE_BYTES:
             raise ValueError("manuscript variables exceed the native reader's 8 MiB limit")
-    source = root / "manuscript"
+    source = resolve_source_manuscript_dir(root)
     destination = root / "output" / "manuscript"
     originals = _hydration_source_bytes(root)
     prepared: dict[str, bytes] = {}

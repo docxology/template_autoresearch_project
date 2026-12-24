@@ -4,103 +4,85 @@
     "decision_source_exists": true,
     "publication_approved": false
   },
-  "artifact_count": 84,
+  "artifact_count": 115,
+  "artifact_count_semantics": "unique declared paths in artifacts; dedicated role records are not counted",
   "artifacts": [
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/data/autoresearch_claims.json",
-      "sha256": "471b9b4711e81f5092ee5cbbeb709e2f83ef6e88759d5d786c5f3024fe8b5665",
-      "size_bytes": 1766
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/data/autoresearch_evidence_overview.json",
-      "sha256": "9072729fa452856796d0c2137c28d48049839f0d7d890511ef317570b5612922",
-      "size_bytes": 4443
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/data/autoresearch_integrity_attestation.json",
-      "sha256": "9b550a8f80343d0b4ff7767e000dafd9b4f06322904f6abb0e53537248b8b576",
-      "size_bytes": 22760
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/data/autoresearch_inventory_export.json",
-      "sha256": "054198f8ad719ad3cc50a190067edb19ac7f659987a694000afb5c9964e163e1",
-      "size_bytes": 20160
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/data/autoresearch_loop.json",
-      "sha256": "e4cd2246a3ab5f67d9d7f9c39e4464bfecf90c6758e7f21d181eb0230c15968a",
-      "size_bytes": 15943
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/data/autoresearch_phase_ledger.json",
-      "sha256": "4ed521bd251c381de9f2609cd0bb9bc7108b7c03d29e81efe34d573c284b7351",
-      "size_bytes": 3779
+      "record_kind": "derivative_reference"
     },
     {
       "empty": false,
       "exists": true,
       "path": "output/data/autoresearch_plan.json",
-      "sha256": "a1ab1224057bfe326c087d0804c1bb027ee0e0f61146ef0ab90d912afa64b79c",
-      "size_bytes": 20257
+      "record_kind": "upstream_checksum",
+      "sha256": "d9a3ee31c891071a9e9a49eecccb58ccf484129ab1467cd62b426028953a91f0",
+      "size_bytes": 20291
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/data/autoresearch_review_packet.json",
-      "sha256": "064a1f3ecbd2ef901b70e7b3b627be8b1d06eaefdbc8e4b7dc4a795f047f33ea",
-      "size_bytes": 16062
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/data/autoresearch_schema_manifest.json",
-      "sha256": "de1fa97968e47567dd7a99ad9940ea66c25923861bb05405b302b972366c47b5",
-      "size_bytes": 7226
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/data/autoresearch_security_profile.json",
-      "sha256": "968a2c39f4ccd193d9b84aafd870f684e56c01e9520a39a732027a4da0b8ff0d",
-      "size_bytes": 1537
+      "record_kind": "derivative_reference"
     },
     {
       "empty": false,
       "exists": true,
       "path": "output/data/autoresearch_stage_matrix.csv",
+      "record_kind": "upstream_checksum",
       "sha256": "b2b5edc34ab9120064659c083b2dd6001cb215cec0f542007536b07e75fe967b",
       "size_bytes": 749
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/data/autoresearch_supply_chain_inventory.json",
-      "sha256": "60b3adf55e8564e9a88f0b8bf0fc7fee3c0d979c3fc161be8ed782c9f06b24a2",
-      "size_bytes": 21416
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/data/autoresearch_threat_model.json",
-      "sha256": "dd184ac86ffd43a1324ad45bdb3d9784dda7c1272923b5db2d3123fb0179671b",
-      "size_bytes": 6370
+      "record_kind": "derivative_reference"
     },
     {
       "empty": false,
       "exists": true,
       "path": "output/data/benchmark_boundary.json",
+      "record_kind": "upstream_checksum",
       "sha256": "254e4899219c95d52766497cd31283526f7a3884b28083b4184e5d864ebeb109",
       "size_bytes": 2363
     },
@@ -108,55 +90,48 @@
       "empty": false,
       "exists": true,
       "path": "output/data/benchmark_scores.json",
-      "sha256": "20166dae0ccdc203db52117dca2749e8f6b744c13530a867c6084de469324b85",
+      "record_kind": "upstream_checksum",
+      "sha256": "9519217c813158cef13bc48e2b5214a52c4014df013bd90c4a5b30ba35dd825e",
       "size_bytes": 621
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/data/figure_quality_report.json",
-      "sha256": "8a773e5529e839c3b26ef0405b9b458d0966d93af45ea82ceed67f7ce84dc6a2",
-      "size_bytes": 15965
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/data/figure_style.json",
-      "sha256": "e10a9d30ac64abe0f085ba7052cc5d93579238cfdd28a2e5605d5e555532d310",
-      "size_bytes": 1117
+      "record_kind": "derivative_reference"
     },
     {
       "empty": false,
       "exists": true,
       "path": "output/data/idea_ledger.json",
-      "sha256": "24be1877dffd67a97ffe37a2fb8bd8f6768b868d53e8b42264bdacc838a4a84e",
-      "size_bytes": 4645
+      "record_kind": "upstream_checksum",
+      "sha256": "fcd306a7347ba60ed9ceb7624d389a6bf45593e140777eead8483c2b2bb73c62",
+      "size_bytes": 4868
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/data/manuscript_figure_blocks.json",
-      "sha256": "936ad032f39c9efefff96b2a29bc3a8251c33eb22e6aaf4ebbba7629fa19a218",
-      "size_bytes": 13043
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/data/manuscript_variable_provenance.json",
-      "sha256": "67fe80c82bfb3723faee6b6a0d734bc2a10e6c7219e49cadcf20d7d80cfa60b6",
-      "size_bytes": 30891
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/data/manuscript_variables.json",
-      "sha256": "2ee299d3d0a1a97f321bf942afbd867ba1399fbda8e0a22d76e8e4c6fa7e8d31",
-      "size_bytes": 54225
+      "record_kind": "derivative_reference"
     },
     {
       "empty": false,
       "exists": true,
       "path": "output/data/ml_bootstrap_intervals.json",
+      "record_kind": "upstream_checksum",
       "sha256": "c2f064d5b9fcbeacf22161e0f5d71e55d1c62336110f9056ce5d44eaa79034ca",
       "size_bytes": 615
     },
@@ -164,6 +139,7 @@
       "empty": false,
       "exists": true,
       "path": "output/data/ml_calibration_bin_intervals.json",
+      "record_kind": "upstream_checksum",
       "sha256": "3c4bfd9647d4ef142a91f4b02dc0f2588e6c0d513dbd457fb1c73d0964aaa046",
       "size_bytes": 2879
     },
@@ -171,6 +147,7 @@
       "empty": false,
       "exists": true,
       "path": "output/data/ml_calibration_report.json",
+      "record_kind": "upstream_checksum",
       "sha256": "66688f17c65f73a241c546a9c6088b0f9e3104d80671b257ce2b3639d001a729",
       "size_bytes": 2201
     },
@@ -178,6 +155,7 @@
       "empty": false,
       "exists": true,
       "path": "output/data/ml_candidate_intervals.json",
+      "record_kind": "upstream_checksum",
       "sha256": "4a9a962e02ede0683c331008d3af6ccd1b13f5603a8bb3df356b5b7ca1829b8d",
       "size_bytes": 1577
     },
@@ -185,13 +163,15 @@
       "empty": false,
       "exists": true,
       "path": "output/data/ml_candidate_ledger.json",
-      "sha256": "b887226941f9adfaefa8c1cd0f1e2862d26c238091cc3b588cd33100ae33b5d4",
+      "record_kind": "upstream_checksum",
+      "sha256": "2212a15f77bb2466531ca39cbabc9b269bb29438464ecd4f4cc0c43bced066ce",
       "size_bytes": 570872
     },
     {
       "empty": false,
       "exists": true,
       "path": "output/data/ml_candidate_rank_stability.json",
+      "record_kind": "upstream_checksum",
       "sha256": "0ec9b7d69a77b3b34a0c260b6bf17cac4ef9a961b10f7c3c28202fd62bd3d6c2",
       "size_bytes": 3135
     },
@@ -199,6 +179,7 @@
       "empty": false,
       "exists": true,
       "path": "output/data/ml_candidate_selection_audit.json",
+      "record_kind": "upstream_checksum",
       "sha256": "403b4c03b19df06aa578adced842ae730afa36983907c84ba9cb3a584422c912",
       "size_bytes": 2145
     },
@@ -206,6 +187,7 @@
       "empty": false,
       "exists": true,
       "path": "output/data/ml_class_balance.json",
+      "record_kind": "upstream_checksum",
       "sha256": "f963ea4157257905e8fced1ff25c3020ad6c02a939dcf1fc14fb03e357b3908d",
       "size_bytes": 2393
     },
@@ -213,6 +195,7 @@
       "empty": false,
       "exists": true,
       "path": "output/data/ml_classification_diagnostics.json",
+      "record_kind": "upstream_checksum",
       "sha256": "18c47e9219b48feb1f3fe4f968e1dc96356eb5096ee4b83741f6ab1c7078c784",
       "size_bytes": 4246
     },
@@ -220,6 +203,7 @@
       "empty": false,
       "exists": true,
       "path": "output/data/ml_confusion_matrix.csv",
+      "record_kind": "upstream_checksum",
       "sha256": "1fb05684e12e2e7b822e19112b9c372aeda465cd5bed276e7bcafe7b3ac88acc",
       "size_bytes": 271
     },
@@ -227,6 +211,7 @@
       "empty": false,
       "exists": true,
       "path": "output/data/ml_diagnostic_boundary.json",
+      "record_kind": "upstream_checksum",
       "sha256": "7e8a24d59f69fa81862740053cbb9a49db2b8ff604359108bc9c6ed32a723a2b",
       "size_bytes": 2064
     },
@@ -234,6 +219,7 @@
       "empty": false,
       "exists": true,
       "path": "output/data/ml_error_examples.json",
+      "record_kind": "upstream_checksum",
       "sha256": "661c834edecaff3e4ee048e92732d4be452d97399353500cb3c2aef3df3a6e7b",
       "size_bytes": 989
     },
@@ -241,6 +227,7 @@
       "empty": false,
       "exists": true,
       "path": "output/data/ml_paired_comparison.json",
+      "record_kind": "upstream_checksum",
       "sha256": "5b653f3b4ab801faec1f654f23a4ca0dd73348f87f344724076f8e9abe6f706a",
       "size_bytes": 470
     },
@@ -248,6 +235,7 @@
       "empty": false,
       "exists": true,
       "path": "output/data/ml_prediction_records.json",
+      "record_kind": "upstream_checksum",
       "sha256": "776042f500647b929d3813dea6f7b372656c6adca3f27bdf074061eb3cf619fc",
       "size_bytes": 989913
     },
@@ -255,6 +243,7 @@
       "empty": false,
       "exists": true,
       "path": "output/data/ml_probability_diagnostics.json",
+      "record_kind": "upstream_checksum",
       "sha256": "586e106d87a8acac55f4867796b724fd44e14fd9a8cea81f8869017d0b149373",
       "size_bytes": 3045
     },
@@ -262,6 +251,7 @@
       "empty": false,
       "exists": true,
       "path": "output/data/ml_robustness_report.json",
+      "record_kind": "upstream_checksum",
       "sha256": "6c352cc10bf38e1b0e28589f27272192a7f73f70895ba930cb013b682541a366",
       "size_bytes": 3758
     },
@@ -269,6 +259,7 @@
       "empty": false,
       "exists": true,
       "path": "output/data/ml_statistical_summary.json",
+      "record_kind": "upstream_checksum",
       "sha256": "8be7a0af61d556c49b283ee1e5c5c6d513c8e51906ed10415d63cf8e449d997b",
       "size_bytes": 3032
     },
@@ -276,6 +267,7 @@
       "empty": false,
       "exists": true,
       "path": "output/data/ml_task_results.json",
+      "record_kind": "upstream_checksum",
       "sha256": "5a282269047ca90cce1176551807971eee71115025fc1f82369305d42825da7e",
       "size_bytes": 703566
     },
@@ -283,6 +275,7 @@
       "empty": false,
       "exists": true,
       "path": "output/data/ml_training_diagnostics.json",
+      "record_kind": "upstream_checksum",
       "sha256": "93f0a3fa095bcfc1dcaa0bd5b1450cde4ddc6f1162ef85a2af990df11534a74b",
       "size_bytes": 2968
     },
@@ -290,6 +283,7 @@
       "empty": false,
       "exists": true,
       "path": "output/data/ml_training_history.csv",
+      "record_kind": "upstream_checksum",
       "sha256": "54d2600b742fd9a651da220944460d8d14d8b5cbfa79a6d3288e4f6818f5c1ad",
       "size_bytes": 6775
     },
@@ -297,6 +291,7 @@
       "empty": false,
       "exists": true,
       "path": "output/data/mnist_task_config.json",
+      "record_kind": "upstream_checksum",
       "sha256": "087ea62556a9315b8be8e53b12e5f569cf5116fa83e981a5e63ea69206d3ad13",
       "size_bytes": 3926
     },
@@ -304,286 +299,294 @@
       "empty": false,
       "exists": true,
       "path": "output/data/research_program.json",
-      "sha256": "f83230f14a71410202ef72cbf2adcd18efcd04091eb0eb9311fafca50ae5f55e",
-      "size_bytes": 823
+      "record_kind": "upstream_checksum",
+      "sha256": "c0059a22ccf95907f8569797113cdfc9409f3440c449bf32e499209f383212a7",
+      "size_bytes": 853
     },
     {
       "empty": false,
       "exists": true,
       "path": "output/data/review_decisions.json",
-      "sha256": "70f71ee9a05f8ea10abcf6bbadae1ed61e463baab5f058b6e509705bbd553bc7",
+      "record_kind": "upstream_checksum",
+      "sha256": "cec8ac80161189499beb7ef787d63ee3908c6161493dd11abbd4c0ddfcda39ef",
       "size_bytes": 669
     },
     {
       "empty": false,
       "exists": true,
       "path": "output/data/run_ledger.json",
+      "record_kind": "upstream_checksum",
       "sha256": "617db1e431fbaa53ccd97199f28a444716f6af4e0ab00b3212724d62e6defbd9",
       "size_bytes": 328
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/data/transmission_manifest.json",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/figures/autoresearch_candidate_lifecycle.png",
-      "sha256": "0932e632d0035a4fb6a87cb2ad8258838e47271d9e967f8842aaeeade80b18c6",
-      "size_bytes": 31185
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/figures/autoresearch_closure_flow.png",
-      "sha256": "f3040a25ffe842b64580c0e1493b8529829eb7cc0db29c10cbcad9662a29159e",
-      "size_bytes": 54856
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/figures/autoresearch_integrity_chain.png",
-      "sha256": "d0b3000bb55f0bfe39d8a09696b2e6782acc69329dfd26d44c7c83f225ec10b9",
-      "size_bytes": 56228
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/figures/autoresearch_security_control_matrix.png",
-      "sha256": "a3c212a6b769e15ae909299ec0230327a988e88b67e8478ad697bc24c77772db",
-      "size_bytes": 91646
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/figures/autoresearch_stage_matrix.png",
-      "sha256": "92967d97c8397e9b68507d2a7c12e903e3c98bfed8acef9bac57c7f943e766d4",
-      "size_bytes": 28114
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/figures/figure_registry.json",
-      "sha256": "a40c2cee069ac6b1ef19523ac5b378d2e7a7ec5cd75bafd2a6b1bb5aaa1d0426",
-      "size_bytes": 30636
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/figures/ml_bootstrap_intervals.png",
-      "sha256": "5a0f742e1466d91e4eab55d9659dfb77bf618735582b6fb6e96e045c4a23f2ed",
-      "size_bytes": 25025
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/figures/ml_calibration_reliability.png",
-      "sha256": "a6fddbe6e384b39fe67f4795fc7c42b1701af520751ec801ec36a480f0465d77",
-      "size_bytes": 77375
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/figures/ml_candidate_rank_stability.png",
-      "sha256": "41a7942095e982f22e0f98ad47dcafaea5e4b2a337bb1883f1ac7141efc1b49f",
-      "size_bytes": 53352
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/figures/ml_candidate_scores.png",
-      "sha256": "e5078f3e4b4b206429b592821e09816944ebd4c62f0de54ad4a61daa1031f3c4",
-      "size_bytes": 71111
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/figures/ml_classification_metrics_heatmap.png",
-      "sha256": "ad110e46092d2a891d63402a5d8c61b4c0f669d114ced5656ea38621778f0a94",
-      "size_bytes": 63338
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/figures/ml_complexity_accuracy.png",
-      "sha256": "452265f5fbc59591b2b7fc5f389c5b129efcbb3c9fc20a9617d47beeef78fb99",
-      "size_bytes": 45854
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/figures/ml_confusion_matrix.png",
-      "sha256": "cf66fe7f6ed9999afef916ec4def00b8e95646e2db5f57b25ec4bd2c0701f3f2",
-      "size_bytes": 91010
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/figures/ml_confusion_pairs.png",
-      "sha256": "15c49ba36c09753d77b0ebad39204a60cbaeea16215d6a7e2e7834cc4e92afb3",
-      "size_bytes": 39269
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/figures/ml_generalization_gap.png",
-      "sha256": "559eed69c2376017833770851f7d6a51327b55d7a71c435d40f818038781f382",
-      "size_bytes": 49157
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/figures/ml_learning_curves.png",
-      "sha256": "499292ea0704c0f4a1f2e6fd9a03715c9da90f2b8071efbf2ae4e566c10e82c8",
-      "size_bytes": 66687
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/figures/ml_paired_correctness.png",
-      "sha256": "bb8491a660276dba43a3423dd5566c18524135e71beaaa273b468b0349558c0d",
-      "size_bytes": 45890
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/figures/ml_per_class_accuracy.png",
-      "sha256": "bd1c56daf19e4c952b5e5a9c5c053ffc1fe013bd6e7d5611cf0bb4a1a9a3cc99",
-      "size_bytes": 42623
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/figures/ml_probability_margin_distribution.png",
-      "sha256": "3a30393dc2701ba619a237b01ad8b1d03777a3310a14b47ac96301a2e48577ca",
-      "size_bytes": 47234
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/figures/ml_probability_quality.png",
-      "sha256": "a9d2ad0ea9bf99e7a1d7b35e75c228461805bac0f742d87992716d6885eae892",
-      "size_bytes": 51530
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/figures/ml_robustness_matrix.png",
-      "sha256": "3555054a3c68cee62b1414a96ab29680164c973010f530d0e5c9915a60af32cc",
-      "size_bytes": 60709
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/figures/ml_selective_accuracy.png",
-      "sha256": "b309b20f9accb50e835a6309ed694d818636e775c119fd28d2a1c6d7d5b31bcb",
-      "size_bytes": 56823
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/figures/ml_training_dynamics.png",
-      "sha256": "964995e9d168bab3f4f576691c7274b5e5da844ba8c57bec4267ba0aafdc69ef",
-      "size_bytes": 59676
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/figures/mnist_class_balance.png",
-      "sha256": "d61d7d8eaca3d6be5ea289714ebbe4f4037cc8bee70efbd844422a1d01386840",
-      "size_bytes": 38561
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/figures/mnist_error_examples.png",
-      "sha256": "d12c27caf287bfcfcef6748efae481631fe5b88183f069bf425f95680ca0115f",
-      "size_bytes": 44348
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/figures/mnist_subset_contact_sheet.png",
-      "sha256": "d83ceef9f561f0c82b26845aade63302c9d29471947420c22431a7ed09633b3d",
-      "size_bytes": 32916
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/figures/transmission_integrity_strip.png",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/figures/transmission_pairing.png",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/manuscript/00_00_transmission_begin.md",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/manuscript/00_abstract.md",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/manuscript/01_introduction.md",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/manuscript/02_methodology.md",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/manuscript/03_results.md",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/manuscript/04_conclusion.md",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/manuscript/99_references.md",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/manuscript/99_zz_transmission_end.md",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/manuscript/config.yaml",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/manuscript/hydration_manifest.json",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/manuscript/preamble.md",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/manuscript/references.bib",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/pdf/template_autoresearch_project_combined.pdf",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/reports/artifact_manifest.json",
-      "sha256": "b056c87304fdc0cb650bb93d266d64ddb08b0ff2bc601f87baec7098f007b3b7",
-      "size_bytes": 26625
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/reports/autoresearch_evidence_overview.md",
-      "sha256": "ce5ca624a26f23a45303d9b7851504f291dd5ca840353ba23f79ccaa9f12c630",
-      "size_bytes": 1138
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/reports/autoresearch_loop.json",
-      "sha256": "e4cd2246a3ab5f67d9d7f9c39e4464bfecf90c6758e7f21d181eb0230c15968a",
-      "size_bytes": 15943
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/reports/autoresearch_loop.md",
-      "sha256": "8971a6ce10daf219349f2794e2d143a1567d60a8bcbd1dcc66883a5a37eca113",
-      "size_bytes": 1982
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
-      "path": "output/reports/autoresearch_readiness.json",
-      "sha256": "9357c415af0c06e8f44a5b199ff6a5e46fc36ff7f086c1a649c251a002a38729",
-      "size_bytes": 21500
-    },
-    {
-      "empty": false,
-      "exists": true,
-      "path": "output/reports/autoresearch_readiness.md",
-      "sha256": "c2606af01b5ead9ac06cbf358a4c1bf375a5f737f470ea6af68970eca2901ad6",
-      "size_bytes": 500
-    },
-    {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/reports/autoresearch_review_packet.md",
-      "sha256": "f8469b3bee2826ba8084fb2ebb8451e5e891e031c3babc78260afe80e6472b2b",
-      "size_bytes": 912
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/reports/autoresearch_security_review.md",
-      "sha256": "5058b90295cfba21f61bc68c15b570b419f7130c5e350fc9874f495a4e1f08d9",
-      "size_bytes": 1104
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/reports/autoresearch_summary.md",
-      "sha256": "d0d47636e27fed27f9ed7825ea040944fb5904d85626bba26ab3790b8fe182b3",
-      "size_bytes": 255
+      "record_kind": "derivative_reference"
     },
     {
       "empty": false,
       "exists": true,
       "path": "output/reports/benchmark_readiness_smoke.json",
+      "record_kind": "upstream_checksum",
       "sha256": "a3e8b2cd314a9f669ea1cd13a90e6baff1441921eac7583e7578945e39cbb7f2",
       "size_bytes": 778
     },
     {
-      "empty": false,
-      "exists": true,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/reports/evidence_registry.json",
-      "sha256": "626326f85f7c5633948de3fab98bc67b82d49c886dab2c1772ffa8ee903b30c4",
-      "size_bytes": 86039
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/reports/manuscript_composition.json",
+      "record_kind": "derivative_reference"
     },
     {
       "empty": false,
       "exists": true,
       "path": "output/reports/ml_benchmark_score.json",
+      "record_kind": "upstream_checksum",
       "sha256": "228e3d3db32e7dbf547b7c6ded6e32ba103cd2d1a3f406b71e1f6a3551a4c003",
       "size_bytes": 382
     },
@@ -591,56 +594,130 @@
       "empty": false,
       "exists": true,
       "path": "output/reports/ml_experiment_report.md",
+      "record_kind": "upstream_checksum",
       "sha256": "9f13a07f6bf2d6051722f6548305e52889a7b45c08e93536dfeb9e6506018d7e",
       "size_bytes": 1687
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/slides/00_abstract_slides.pdf",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/slides/01_introduction_slides.pdf",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/slides/02_methodology_slides.pdf",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/slides/03_results_slides.pdf",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/slides/04_conclusion_slides.pdf",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/slides/99_references_slides.pdf",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/web/_combined_manuscript.md",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/web/assets/source-web-fonts.js",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/web/favicon.ico",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/web/index.html",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/web/manuscript__00_abstract.html",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/web/manuscript__01_introduction.html",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/web/manuscript__02_methodology.html",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/web/manuscript__03_results.html",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/web/manuscript__04_conclusion.html",
+      "record_kind": "derivative_reference"
+    },
+    {
+      "integrity_authority": "output/reports/artifact_manifest.json",
+      "path": "output/web/manuscript__99_references.html",
+      "record_kind": "derivative_reference"
     }
   ],
-  "claim_boundary": "Local research-object manifest for paths and checksums only; it does not claim RO-Crate, SLSA, external signing, or runtime monitoring compliance.",
-  "empty_artifact_count": 0,
+  "checksum_artifact_count": 32,
+  "claim_boundary": "Local research-object catalog: frozen upstream checksums and downstream derivative references; artifact_count counts paths, not checksums. It does not claim RO-Crate, SLSA, external signing, or runtime monitoring compliance. The primary artifact manifest alone attests all stable bytes.",
+  "derivative_reference_count": 83,
+  "empty_checksum_artifact_count": 0,
   "evidence_registry": {
-    "empty": false,
-    "exists": true,
+    "integrity_authority": "output/reports/artifact_manifest.json",
     "path": "output/reports/evidence_registry.json",
-    "sha256": "626326f85f7c5633948de3fab98bc67b82d49c886dab2c1772ffa8ee903b30c4",
-    "size_bytes": 86039
+    "record_kind": "derivative_reference"
   },
-  "generated_at": "2026-12-04T07:50:43+00:00",
+  "generated_at": "2026-12-24T04:15:39+00:00",
   "manuscript_outputs": [
     {
-      "empty": false,
-      "exists": false,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/pdf/template_autoresearch_project_combined.pdf",
-      "sha256": "",
-      "size_bytes": 0
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": false,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/web/index.html",
-      "sha256": "",
-      "size_bytes": 0
+      "record_kind": "derivative_reference"
     },
     {
-      "empty": false,
-      "exists": false,
+      "integrity_authority": "output/reports/artifact_manifest.json",
       "path": "output/manuscript/00_abstract.md",
-      "sha256": "",
-      "size_bytes": 0
+      "record_kind": "derivative_reference"
     }
   ],
   "project_name": "template_autoresearch_project",
-  "schema": "template-autoresearch-research-object-manifest-v1",
+  "schema": "template-autoresearch-research-object-manifest-v2",
   "schema_manifest": {
-    "empty": false,
-    "exists": true,
+    "integrity_authority": "output/reports/artifact_manifest.json",
     "path": "output/data/autoresearch_schema_manifest.json",
-    "sha256": "de1fa97968e47567dd7a99ad9940ea66c25923861bb05405b302b972366c47b5",
-    "size_bytes": 7226
+    "record_kind": "derivative_reference"
   },
   "source_ledger": {
     "empty": false,
     "exists": true,
     "path": "docs/manuscript/source_ledger.yaml",
+    "record_kind": "upstream_checksum",
     "sha256": "9b14cbdb58118bdec9d96af20f41597addd50a9d2e7a81d80a53ef58a2792a2c",
     "size_bytes": 4090
   }

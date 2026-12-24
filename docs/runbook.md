@@ -1,7 +1,17 @@
 # Runbook
 
-Run the full deterministic AutoResearch exemplar through the main template
-orchestrator:
+From this standalone checkout, run the deterministic AutoResearch loop and
+manuscript hydration directly (the environment must provide the declared
+`research-project-template` dependency; see [`../STANDALONE.md`](../STANDALONE.md)):
+
+```bash
+python scripts/run_autoresearch_loop.py
+python scripts/z_generate_manuscript_variables.py
+python scripts/check_source_ledger.py
+```
+
+From a full [`docxology/template`](https://github.com/docxology/template) checkout,
+the same project runs through the main template orchestrator:
 
 ```bash
 ./run.sh --pipeline --project template_autoresearch_project --mode core --skip-infra
@@ -20,7 +30,7 @@ The command executes the standard project stages:
 5. Copy outputs moves final deliverables into the repository-level `output/`
    tree.
 
-## Loop sequence (`src.loop.loop.run_autoresearch_loop`)
+## Loop sequence (`template_autoresearch_project.loop.loop.run_autoresearch_loop`)
 
 1. Compose plan via `build_autoresearch_plan()` and merge manuscript settings
    via `build_loop_config()`.
@@ -72,7 +82,21 @@ locally, run the loop with `TEMPLATE_EVIDENCE_REGISTRY_FULL=1`; this additionall
 writes `output/reports/evidence_registry_full.json`, which is not part of the
 required artifact contract.
 
-Targeted checks:
+Targeted checks (standalone checkout):
+
+```bash
+python scripts/run_autoresearch_loop.py
+python scripts/z_generate_manuscript_variables.py
+python scripts/check_source_ledger.py
+python -m pytest tests/ --ignore=tests/loop/test_standalone_hydration.py \
+  --cov=src --cov-fail-under=90
+```
+
+The installed-wheel acceptance module `tests/loop/test_standalone_hydration.py`
+needs a prepared platform checkout and locked build tools; see
+[`../STANDALONE.md`](../STANDALONE.md#full-suite-source-integration).
+
+From the full `docxology/template` monorepo checkout:
 
 ```bash
 uv run python scripts/pipeline/stage_01_test.py --project template_autoresearch_project --project-only --quiet
@@ -98,9 +122,31 @@ not download MNIST. To intentionally rebuild that fixture, run the manual
 maintenance utility:
 
 ```bash
-uv run python projects/templates/template_autoresearch_project/scripts/regenerate_mnist_fixture.py
+python scripts/regenerate_mnist_fixture.py
 ```
 
 Do not wire this script into project tests, analysis, rendering, validation, or
 CI. The maintenance path verifies the fixed HTTPS source URL, file sizes, and
 SHA-256 hashes before rewriting the fixture and provenance files.
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on pushes to `main` and on every pull request.
+The workflow installs the project runtime and dev dependencies, assembles an
+offline platform source provider from the vendored
+`_template_resources/infrastructure` snapshot (matching the `5.3.0` platform
+version declared in `pyproject.toml`), and then runs:
+
+```bash
+python -m pytest tests/ \
+  --ignore=tests/loop/test_standalone_hydration.py \
+  --cov=src --cov-fail-under=90
+python scripts/check_source_ledger.py
+python -m pytest tests/test_repository_layout.py -q
+```
+
+`tests/test_repository_layout.py` verifies that the committed
+`output/data/research_object_manifest.json` checksum rows match the checkout,
+and that no duplicate legacy modules or `src.*` test imports remain. The
+installed-wheel acceptance test stays opt-in because it needs a full platform
+checkout with locked build tools.

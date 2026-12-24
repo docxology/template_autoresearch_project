@@ -57,8 +57,13 @@ the matching source subpackage (SUBMODULAR-2).
 ## Commands
 
 ```bash
+python -m pytest tests/ -q
+```
+
+Pipeline parity is available from the full `docxology/template` monorepo checkout:
+
+```bash
 uv run python scripts/pipeline/stage_01_test.py --project template_autoresearch_project --project-only
-uv run pytest projects/templates/template_autoresearch_project/tests/ -q
 ```
 
 ## Editing Rules

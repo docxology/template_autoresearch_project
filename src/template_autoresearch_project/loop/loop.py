@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
 from dataclasses import replace
+from datetime import datetime, timezone
 from pathlib import Path
 
 from infrastructure.autoresearch import (
+    AutoResearchPlan,
     build_autoresearch_plan,
     validate_autoresearch_plan,
     write_autoresearch_report,
@@ -54,6 +55,28 @@ __all__ = [
 ]
 
 
+def _portable_plan(plan: AutoResearchPlan) -> AutoResearchPlan:
+    """Replace machine-local repository paths with stable publication labels."""
+    public_repo = Path("<repo-root>")
+    public_project = Path("<project-root>")
+    if plan.project_root.is_relative_to(plan.repo_root):
+        public_project = public_repo / plan.project_root.relative_to(plan.repo_root)
+    source_path = plan.config.source_path
+    if source_path and (source := Path(source_path)).is_absolute():
+        if source.is_relative_to(plan.repo_root):
+            source_path = (public_repo / source.relative_to(plan.repo_root)).as_posix()
+        elif source.is_relative_to(plan.project_root):
+            source_path = (public_project / source.relative_to(plan.project_root)).as_posix()
+        else:
+            source_path = "<external-config>"
+    return replace(
+        plan,
+        repo_root=public_repo,
+        project_root=public_project,
+        config=replace(plan.config, source_path=source_path),
+    )
+
+
 def run_autoresearch_loop(project_root: Path, repo_root: Path | None = None) -> AutoResearchLoopResult:
     """Run the full deterministic AutoResearch loop for this exemplar.
 
@@ -85,7 +108,7 @@ def run_autoresearch_loop(project_root: Path, repo_root: Path | None = None) -> 
     output_paths.extend(
         write_core_loop_artifacts(
             project_root,
-            plan.to_dict(),
+            _portable_plan(plan).to_dict(),
             config,
             stage_results,
             generated_at,

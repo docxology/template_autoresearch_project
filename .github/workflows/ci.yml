@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  project-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install \
+            numpy pyyaml matplotlib pillow pypdf pytest pytest-cov
+
+      - name: Prepare offline platform source provider
+        run: |
+          set -euo pipefail
+          ROOT="${RUNNER_TEMP}/ci-platform"
+          mkdir -p "$ROOT/projects/templates" "$ROOT/scripts/pipeline"
+          cp -R _template_resources/infrastructure "$ROOT/infrastructure"
+          printf 'print("stage placeholder")\n' > "$ROOT/scripts/pipeline/stage_01_test.py"
+          mkdir -p "$ROOT/projects/templates/template_autoresearch_project"
+          rsync -a \
+            --exclude '.git' \
+            --exclude '.venv' \
+            --exclude '_template_resources' \
+            --exclude 'output' \
+            --exclude '__pycache__' \
+            --exclude '.pytest_cache' \
+            ./ "$ROOT/projects/templates/template_autoresearch_project/"
+          cat > "$ROOT/pyproject.toml" <<'EOF'
+          [project]
+          name = "research-project-template"
+          version = "5.3.0"
+          requires-python = ">=3.14"
+          EOF
+          printf '3.14\n' > "$ROOT/.python-version"
+          printf 'CI platform source provider\n' > "$ROOT/README.md"
+          printf 'MIT\n' > "$ROOT/LICENSE"
+          printf '# lock\n' > "$ROOT/uv.lock"
+          printf '__pycache__/\n*.pyc\n' > "$ROOT/.gitignore"
+          git -C "$ROOT" init --quiet
+          git -C "$ROOT" add -A
+          git -C "$ROOT" -c user.email=ci@example.com -c user.name=ci commit --quiet -m "CI platform source"
+          echo "TEMPLATE_AUTORESEARCH_SOURCE_ROOT=$ROOT" >> "$GITHUB_ENV"
+          echo "TEMPLATE_AUTORESEARCH_SOURCE_COMMIT=$(git -C "$ROOT" rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Run project tests with coverage
+        env:
+          PYTHONPATH: ${{ runner.temp }}/ci-platform:${{ github.workspace }}/src:${{ github.workspace }}
+        run: |
+          python -m pytest tests/ \
+            --ignore=tests/loop/test_standalone_hydration.py \
+            --cov=src --cov-fail-under=90
+
+      - name: Validate source ledger
+        env:
+          PYTHONPATH: ${{ runner.temp }}/ci-platform:${{ github.workspace }}/src:${{ github.workspace }}
+        run: python scripts/check_source_ledger.py
+
+      - name: Verify tracked research-object manifest
+        run: python -m pytest tests/test_repository_layout.py -q
