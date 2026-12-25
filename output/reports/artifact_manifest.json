@@ -12,8 +12,8 @@
     {
       "contract_match": true,
       "path": "output/data/autoresearch_evidence_overview.json",
-      "sha256": "d5ba328de923f4f844031c535dc54c73e9a32846d2c50524a034fbc579c0075b",
-      "size_bytes": 4438,
+      "sha256": "9cfbbae74f1c2ed28c43138e58bf55fad158a997557d0bf3188903e7056b3ab2",
+      "size_bytes": 4443,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
       "timestamp": ""
@@ -21,7 +21,7 @@
     {
       "contract_match": true,
       "path": "output/data/autoresearch_integrity_attestation.json",
-      "sha256": "2f317d46943171c7609584f5aae514587bd68a66692d287d21fae33bc73309cc",
+      "sha256": "93748941a018b1c67dfa62bea3560e5a55948f7d110f5ae85ac82e26bf3d161d",
       "size_bytes": 12374,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
@@ -30,8 +30,8 @@
     {
       "contract_match": true,
       "path": "output/data/autoresearch_inventory_export.json",
-      "sha256": "d57df7517c0bfc225c2ed2023f5462f887de224942a4eb5886676bb6f9d926a4",
-      "size_bytes": 11143,
+      "sha256": "e10c4dbef69a4688cfb5e06a6f3f5bd39bb8488878aff738e36205f48cee3518",
+      "size_bytes": 11015,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
       "timestamp": ""
@@ -39,7 +39,7 @@
     {
       "contract_match": true,
       "path": "output/data/autoresearch_loop.json",
-      "sha256": "56bf74d3fb442774c5e460ae8c406466e2d4ce946504f6d064f627dbf0542ed8",
+      "sha256": "ef946452bed9504629c4e020160f9dcfefccab91636f2c4a1b20eee9a95006f2",
       "size_bytes": 17363,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
@@ -48,7 +48,7 @@
     {
       "contract_match": true,
       "path": "output/data/autoresearch_phase_ledger.json",
-      "sha256": "3cb394ff9acf85e8f50054e71444f32cab1004837ea8d89ddd53b1c9c4670823",
+      "sha256": "24c4e46c530b8c0c751d9944f9a57df3bb4bb5588e8284561758319ce7f07318",
       "size_bytes": 9537,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
@@ -66,7 +66,7 @@
     {
       "contract_match": true,
       "path": "output/data/autoresearch_review_packet.json",
-      "sha256": "ba813e0c1ca895dfa07b113d593576c8f87b5f7256f0200cd79a608a34c52ae9",
+      "sha256": "8120a336f468818b756b408854a1ad48a4aec631ba6339c62b53a2b3e0793dc0",
       "size_bytes": 17482,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
@@ -75,7 +75,7 @@
     {
       "contract_match": true,
       "path": "output/data/autoresearch_schema_manifest.json",
-      "sha256": "efdd834be87dd941fa49af126bc39f18ea0f3e82ec1553eb61b5aeffc27378e6",
+      "sha256": "c02448c0cbbe47154c8e8a51109421d85e166dbf08d5a7392d49014c1808beef",
       "size_bytes": 7583,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
@@ -84,7 +84,7 @@
     {
       "contract_match": true,
       "path": "output/data/autoresearch_security_profile.json",
-      "sha256": "fbb232aa1dfcd4901ef9f2ebd2d0867d90f70e55193beabf4303f18d5d754a3b",
+      "sha256": "238a53267aaf42a2004033b43830576c0ae243b17b4a4e8d2f20dd3c23be64c9",
       "size_bytes": 1537,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
@@ -102,8 +102,8 @@
     {
       "contract_match": true,
       "path": "output/data/autoresearch_supply_chain_inventory.json",
-      "sha256": "3702040702e7546acced13750e14aca66a2a3835fe0a9a6071e58d0308beef20",
-      "size_bytes": 12007,
+      "sha256": "b18817f38f3785bf79702c77f7e7bb9dfe8d6b514a84daebada27dc8cdb14028",
+      "size_bytes": 11880,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
       "timestamp": ""
@@ -111,7 +111,7 @@
     {
       "contract_match": true,
       "path": "output/data/autoresearch_threat_model.json",
-      "sha256": "787c19b9bf720800440b594ac36e8d102b6fd3e4476f0d28c3220929baa5c0ed",
+      "sha256": "6dfbf586820732297eeb480079827b495b59baa5000e2754e9e03d2d6f42060c",
       "size_bytes": 6370,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
@@ -129,7 +129,7 @@
     {
       "contract_match": true,
       "path": "output/data/benchmark_scores.json",
-      "sha256": "9519217c813158cef13bc48e2b5214a52c4014df013bd90c4a5b30ba35dd825e",
+      "sha256": "bf09a71ce4a1a9820f540af9f1435140096792e2382d68bbf2ed1ad677ee7567",
       "size_bytes": 621,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
@@ -138,8 +138,8 @@
     {
       "contract_match": true,
       "path": "output/data/figure_quality_report.json",
-      "sha256": "b97d88a7cac7537c05356a2440cb0d5418447d854b0111ac555292044b74feac",
-      "size_bytes": 16041,
+      "sha256": "97ac66bb92c7e01469634c3b1fba290fe143a789e820cca98344d3a02db2b837",
+      "size_bytes": 16292,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
       "timestamp": ""
@@ -147,7 +147,7 @@
     {
       "contract_match": true,
       "path": "output/data/figure_style.json",
-      "sha256": "a28118e805b770dbec9efb0b209413f70a69ace33a9fa7cedb8a452a53a2f127",
+      "sha256": "957ccc8fbaa4706c91657e9fb5272852fb94678b89c5d9f500ec2bda44df0926",
       "size_bytes": 1117,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
@@ -156,7 +156,7 @@
     {
       "contract_match": true,
       "path": "output/data/idea_ledger.json",
-      "sha256": "fcd306a7347ba60ed9ceb7624d389a6bf45593e140777eead8483c2b2bb73c62",
+      "sha256": "d97c8a884b51f4bd8de6487869a009b9bfc74544de7c735c212b46e304cda981",
       "size_bytes": 4868,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
@@ -183,8 +183,8 @@
     {
       "contract_match": true,
       "path": "output/data/manuscript_variables.json",
-      "sha256": "0383ddf7e7d5ec2e0015a143acfae924f392e2449002107a21ed403b27482c08",
-      "size_bytes": 54643,
+      "sha256": "a3a140e29128e5299f924145c3c37c1b989a1fdd6178354f46359666d0875b5b",
+      "size_bytes": 54642,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
       "timestamp": ""
@@ -228,7 +228,7 @@
     {
       "contract_match": true,
       "path": "output/data/ml_candidate_ledger.json",
-      "sha256": "2212a15f77bb2466531ca39cbabc9b269bb29438464ecd4f4cc0c43bced066ce",
+      "sha256": "da15a8e338cca11efd7d76e1be0a9678bddf8c63489be7428a9899650ba812c0",
       "size_bytes": 570872,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
@@ -381,7 +381,7 @@
     {
       "contract_match": true,
       "path": "output/data/research_object_manifest.json",
-      "sha256": "360a27ad7bd419b723792b5e0b6b6465bf9aeaf215463bee6a95ea2451332599",
+      "sha256": "d3219ca19cbdef3f3826365c5bd1f5aa51998836a05e9963e17a5374817aedb1",
       "size_bytes": 25885,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
@@ -399,7 +399,7 @@
     {
       "contract_match": true,
       "path": "output/data/review_decisions.json",
-      "sha256": "cec8ac80161189499beb7ef787d63ee3908c6161493dd11abbd4c0ddfcda39ef",
+      "sha256": "32a11f46ff12d9ab8a499ea3c24230d78926b6605b750857d41897cfe4883c0b",
       "size_bytes": 669,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
@@ -714,8 +714,8 @@
     {
       "contract_match": true,
       "path": "output/manuscript/03_results.md",
-      "sha256": "8e132b190ff3205f998fdb6a126e27c34e22fbca53a170fc12ecc0ae1ea1d1e8",
-      "size_bytes": 39188,
+      "sha256": "dad813877e51bc26a94836a197c571a71254df384b627cc79755c953cbae4f1c",
+      "size_bytes": 39187,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
       "timestamp": ""
@@ -759,7 +759,7 @@
     {
       "contract_match": true,
       "path": "output/manuscript/hydration_manifest.json",
-      "sha256": "aa4adc8fd6834e3f6ce3bdb4f8d488a4702618fef38c125feea64e9bb2a41faa",
+      "sha256": "c1b159ab426fb84f5a0967a021cc963d06a50cb37cf5adecc5a4921aac24caf4",
       "size_bytes": 843,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
@@ -804,7 +804,7 @@
     {
       "contract_match": true,
       "path": "output/reports/autoresearch_loop.json",
-      "sha256": "56bf74d3fb442774c5e460ae8c406466e2d4ce946504f6d064f627dbf0542ed8",
+      "sha256": "ef946452bed9504629c4e020160f9dcfefccab91636f2c4a1b20eee9a95006f2",
       "size_bytes": 17363,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
@@ -1027,6 +1027,6 @@
       "timestamp": ""
     }
   ],
-  "inventory_mode": "stable-shippable-output-v1",
+  "inventory_mode": "stable-local-output-v1",
   "issues": []
 }

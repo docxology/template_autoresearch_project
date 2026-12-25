@@ -66,3 +66,94 @@ def test_ci_workflow_runs_tests_and_manifest_check() -> None:
     assert "test_repository_layout.py" in workflow
 
 
+def test_ci_pytest_steps_receive_the_offline_platform_provider() -> None:
+    import yaml
+
+    workflow = yaml.safe_load((PROJECT_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8"))
+    job = workflow["jobs"]["project-tests"]
+    job_env = job.get("env") or {}
+    pytest_steps = [step for step in job["steps"] if "pytest" in str(step.get("run", ""))]
+    assert pytest_steps
+    for step in pytest_steps:
+        merged = {**job_env, **(step.get("env") or {})}
+        pythonpath = str(merged.get("PYTHONPATH", ""))
+        assert "${{ runner.temp }}/ci-platform" in pythonpath, step.get("name")
+        assert "${{ github.workspace }}/src" in pythonpath, step.get("name")
+
+
+_MANUSCRIPT_PATH_RE = re.compile(
+    r"(?<!docs/)(?<!output/)(?<!projects/templates/template_autoresearch_project/)(?<!\{project\}/)"
+    r"manuscript/(?:config\.yaml(?:\.example)?|source_ledger\.yaml)"
+)
+
+_STANDALONE_DOC_PATHS = (
+    "README.md",
+    "AGENTS.md",
+    "STANDALONE.md",
+    "TODO.md",
+    "docs/TODO.md",
+    "docs/configuration.md",
+    "docs/outputs.md",
+    "docs/standalone.md",
+    "docs/AGENTS.md",
+    "scripts/README.md",
+    "src/AGENTS.md",
+    "src/template_autoresearch_project/AGENTS.md",
+)
+
+
+def test_standalone_docs_do_not_reference_removed_top_level_manuscript() -> None:
+    offenders = []
+    for relative in _STANDALONE_DOC_PATHS:
+        text = (PROJECT_ROOT / relative).read_text(encoding="utf-8")
+        for match in _MANUSCRIPT_PATH_RE.finditer(text):
+            offenders.append(f"{relative}: {match.group(0)}")
+    assert offenders == []
+
+
+def test_generated_outputs_do_not_reference_removed_top_level_manuscript() -> None:
+    overview = json.loads(
+        (PROJECT_ROOT / "output" / "data" / "autoresearch_evidence_overview.json").read_text(encoding="utf-8")
+    )
+    assert overview["source_ledger"]["path"] == "docs/manuscript/source_ledger.yaml"
+    offenders = []
+    for path in sorted((PROJECT_ROOT / "output").rglob("*.json")):
+        text = path.read_text(encoding="utf-8")
+        for match in _MANUSCRIPT_PATH_RE.finditer(text):
+            offenders.append(f"{path.relative_to(PROJECT_ROOT).as_posix()}: {match.group(0)}")
+    assert offenders == []
+
+
+def test_claim_ledger_values_match_referenced_artifacts() -> None:
+    import yaml
+
+    ledger = yaml.safe_load((PROJECT_ROOT / "data" / "claim_ledger.yaml").read_text(encoding="utf-8"))
+    claims = {row["claim_id"]: row for row in ledger["claims"]}
+    for claim_id, row in claims.items():
+        assert (PROJECT_ROOT / row["artifact_path"]).is_file(), f"{claim_id}: missing artifact_path"
+        source_path = str(row["source"]).split()[0]
+        assert (PROJECT_ROOT / source_path).is_file(), f"{claim_id}: missing source path"
+
+    mnist = yaml.safe_load((PROJECT_ROOT / "mnist_task.yaml").read_text(encoding="utf-8"))
+    results = json.loads((PROJECT_ROOT / "output" / "data" / "ml_task_results.json").read_text(encoding="utf-8"))
+    seed_ideas = yaml.safe_load((PROJECT_ROOT / "seed_ideas.yaml").read_text(encoding="utf-8"))
+    expected = {
+        "ml-candidate-budget": mnist["task"]["max_candidates"],
+        "baseline-accuracy": results["baseline_accuracy"],
+        "best-reported-accuracy": results["best_accuracy"],
+        "accepted-candidate-epochs": results["accepted_candidate"]["epochs"],
+        "accepted-seed-ideas": sum(1 for idea in seed_ideas["ideas"] if idea.get("status") == "accepted"),
+    }
+    assert set(claims) == set(expected)
+    for claim_id, value in expected.items():
+        assert claims[claim_id]["value"] == value, claim_id
+
+
+def test_committed_figure_quality_report_is_valid() -> None:
+    report = json.loads(
+        (PROJECT_ROOT / "output" / "data" / "figure_quality_report.json").read_text(encoding="utf-8")
+    )
+    assert report["valid"] is True
+    assert report["unregistered_pngs"] == []
+
+

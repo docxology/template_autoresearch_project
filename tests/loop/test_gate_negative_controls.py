@@ -180,6 +180,25 @@ def test_figure_valid_when_source_substantive(tmp_path: Path) -> None:
     assert report["figures"][0]["source_nontrivial"] is True
 
 
+def test_release_stage_figures_are_allowlisted_but_stray_pngs_are_not(tmp_path: Path) -> None:
+    (tmp_path / "output" / "data").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "output" / "data" / "src.json").write_text('{"series": [1, 2, 3]}', encoding="utf-8")
+    registry = _figure_registry(tmp_path, "output/data/src.json")
+    figures_dir = tmp_path / "output" / "figures"
+    _png_with_content(figures_dir / "transmission_integrity_strip.png")
+    _png_with_content(figures_dir / "transmission_pairing.png")
+
+    report = figure_quality_report_payload(tmp_path, registry, generated_at="t", require_all_registered=True)
+    assert report["valid"] is True
+    assert report["unregistered_pngs"] == []
+    assert report["allowlisted_pngs"] == ["transmission_integrity_strip.png", "transmission_pairing.png"]
+
+    _png_with_content(figures_dir / "stray.png")
+    report = figure_quality_report_payload(tmp_path, registry, generated_at="t", require_all_registered=True)
+    assert report["valid"] is False
+    assert report["unregistered_pngs"] == ["stray.png"]
+
+
 # --------------------------------------------------------------------------- #
 # Benchmark grading — must measure emitted evidence, not self-grade 1.0        #
 # --------------------------------------------------------------------------- #

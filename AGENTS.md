@@ -112,5 +112,5 @@ quick reference commands, and pitfalls.
 # Publishing
 
 - [Publishing guide](https://github.com/docxology/template/blob/main/docs/guides/publishing-guide.md) · [Publishing module reference](https://github.com/docxology/template/blob/main/infrastructure/publishing/README.md) · [Zenodo DOI strategy](https://github.com/docxology/template/blob/main/docs/guides/zenodo-doi-strategy.md) · [Archival targets](https://github.com/docxology/template/blob/main/docs/maintenance/archival-targets.md)
-- `manuscript/config.yaml` uses split DOIs: `publication.doi` (concept), `version_doi`, `version_record`
+- `docs/manuscript/config.yaml` uses split DOIs: `publication.doi` (concept), `version_doi`, `version_record`
 - Current release/DOI records are generated in the monorepo's [`docs/_generated/publication_records.md`](https://github.com/docxology/template/blob/main/docs/_generated/publication_records.md); the monorepo-only release command is `uv run python scripts/publish/publish_project_release.py --project template_autoresearch_project --tag <vX.Y.Z> --repo docxology/template_autoresearch_project`. Choose the intended tag from `paper.version`; metadata alone does not prove that release was published.
