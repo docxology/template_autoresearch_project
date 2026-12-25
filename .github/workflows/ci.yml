@@ -12,6 +12,8 @@ jobs:
   project-tests:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      PYTHONPATH: ${{ runner.temp }}/ci-platform:${{ github.workspace }}/src:${{ github.workspace }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -61,16 +63,12 @@ jobs:
           echo "TEMPLATE_AUTORESEARCH_SOURCE_COMMIT=$(git -C "$ROOT" rev-parse HEAD)" >> "$GITHUB_ENV"
 
       - name: Run project tests with coverage
-        env:
-          PYTHONPATH: ${{ runner.temp }}/ci-platform:${{ github.workspace }}/src:${{ github.workspace }}
         run: |
           python -m pytest tests/ \
             --ignore=tests/loop/test_standalone_hydration.py \
             --cov=src --cov-fail-under=90
 
       - name: Validate source ledger
-        env:
-          PYTHONPATH: ${{ runner.temp }}/ci-platform:${{ github.workspace }}/src:${{ github.workspace }}
         run: python scripts/check_source_ledger.py
 
       - name: Verify tracked research-object manifest

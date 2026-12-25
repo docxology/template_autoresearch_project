@@ -129,7 +129,7 @@ def load_manuscript_loop_settings(project_root: Path) -> ManuscriptLoopSettings:
     manuscript_config = _load_yaml(resolve_source_manuscript_dir(project_root) / "config.yaml")
     project_config = manuscript_config.get("project_config", {})
     if not isinstance(project_config, dict):
-        raise ValueError("manuscript/config.yaml project_config must be a mapping")
+        raise ValueError("docs/manuscript/config.yaml project_config must be a mapping")
 
     questions = _parse_questions(project_config.get("research_questions", []))
     loop_stages = parse_string_sequence(

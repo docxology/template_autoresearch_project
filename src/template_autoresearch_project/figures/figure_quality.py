@@ -13,6 +13,17 @@ from ..loop.json_coerce import mapping
 
 FIGURE_QUALITY_SCHEMA = "template-autoresearch-figure-quality-report-v1"
 
+# Release-stage transmission-bookends figures are documented in README.md and
+# docs/outputs.md but intentionally live outside the loop figure registry. WHY:
+# the loop rewrites the registry on every run, so an explicit allowlist keeps
+# those tracked release artifacts from turning a healthy run's report invalid.
+RELEASE_STAGE_FIGURE_ALLOWLIST = frozenset(
+    {
+        "transmission_integrity_strip.png",
+        "transmission_pairing.png",
+    }
+)
+
 
 def figure_quality_report_payload(
     project_root: Path,
@@ -51,8 +62,12 @@ def figure_quality_report_payload(
                 "claim_boundary": str(metadata.get("claim_boundary", "")),
             }
         )
+    present_pngs = sorted(path.name for path in figures_dir.glob("*.png") if path.is_file())
+    allowlisted_pngs = sorted(
+        name for name in present_pngs if name not in registered_filenames and name in RELEASE_STAGE_FIGURE_ALLOWLIST
+    )
     unregistered_pngs = sorted(
-        path.name for path in figures_dir.glob("*.png") if path.is_file() and path.name not in registered_filenames
+        name for name in present_pngs if name not in registered_filenames and name not in RELEASE_STAGE_FIGURE_ALLOWLIST
     )
     valid = (
         bool(rows)
@@ -74,10 +89,14 @@ def figure_quality_report_payload(
         "valid": valid,
         "require_all_registered": require_all_registered,
         "unregistered_pngs": unregistered_pngs,
+        "release_stage_allowlist": sorted(RELEASE_STAGE_FIGURE_ALLOWLIST),
+        "allowlisted_pngs": allowlisted_pngs,
         "figures": rows,
         "claim_boundary": (
             "Figure-quality checks validate local files, registry bindings, nonblank pixels, "
-            "and substantive (non-empty, parseable) source data artifacts."
+            "and substantive (non-empty, parseable) source data artifacts. "
+            "Documented release-stage transmission figures are allowlisted; this local report "
+            "does not gate AutoResearch readiness."
         ),
     }
 

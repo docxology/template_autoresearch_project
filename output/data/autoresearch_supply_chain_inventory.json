@@ -33,7 +33,7 @@
       "id": "generated-004",
       "path": "output/data/benchmark_scores.json",
       "required": true,
-      "sha256": "9519217c813158cef13bc48e2b5214a52c4014df013bd90c4a5b30ba35dd825e",
+      "sha256": "bf09a71ce4a1a9820f540af9f1435140096792e2382d68bbf2ed1ad677ee7567",
       "size_bytes": 621
     },
     {
@@ -41,7 +41,7 @@
       "id": "generated-005",
       "path": "output/data/idea_ledger.json",
       "required": true,
-      "sha256": "fcd306a7347ba60ed9ceb7624d389a6bf45593e140777eead8483c2b2bb73c62",
+      "sha256": "d97c8a884b51f4bd8de6487869a009b9bfc74544de7c735c212b46e304cda981",
       "size_bytes": 4868
     },
     {
@@ -81,7 +81,7 @@
       "id": "generated-010",
       "path": "output/data/ml_candidate_ledger.json",
       "required": true,
-      "sha256": "2212a15f77bb2466531ca39cbabc9b269bb29438464ecd4f4cc0c43bced066ce",
+      "sha256": "da15a8e338cca11efd7d76e1be0a9678bddf8c63489be7428a9899650ba812c0",
       "size_bytes": 570872
     },
     {
@@ -225,7 +225,7 @@
       "id": "generated-028",
       "path": "output/data/review_decisions.json",
       "required": true,
-      "sha256": "cec8ac80161189499beb7ef787d63ee3908c6161493dd11abbd4c0ddfcda39ef",
+      "sha256": "32a11f46ff12d9ab8a499ea3c24230d78926b6605b750857d41897cfe4883c0b",
       "size_bytes": 669
     },
     {
@@ -261,23 +261,23 @@
       "size_bytes": 1687
     }
   ],
-  "generated_at": "2026-12-24T04:15:39+00:00",
+  "generated_at": "2026-12-25T02:14:57+00:00",
   "inputs": [
     {
-      "exists": true,
+      "exists": false,
       "id": "root_pyproject",
       "path": "<repo-root>/pyproject.toml",
       "required": false,
-      "sha256": "f057e5cf085a997b0fb395f36ef8049fe82ae8970d83aa8479e7a639d3acf6cb",
-      "size_bytes": 90
+      "sha256": "",
+      "size_bytes": 0
     },
     {
-      "exists": true,
+      "exists": false,
       "id": "root_uv_lock",
       "path": "<repo-root>/uv.lock",
       "required": false,
-      "sha256": "718475cd179c5fce5f3cbaf68fb45b15017015ebeec359c040cf704e3f1c86b6",
-      "size_bytes": 7
+      "sha256": "",
+      "size_bytes": 0
     },
     {
       "exists": true,

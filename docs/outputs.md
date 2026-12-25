@@ -93,7 +93,7 @@ Core data:
 | `output/data/ml_candidate_selection_audit.json` | Candidate ranking audit with objective metric, Wilson interval, probability quality, parameters, and tie-break context |
 | `output/data/ml_diagnostic_boundary.json` | Generated claim-boundary table separating objective selection, diagnostics, robustness, integrity, and review governance |
 | `output/data/autoresearch_phase_ledger.json` | Ordered loop-settlement ledger for intrinsic checks, artifact writes, readiness settlement, and final manifests |
-| `output/data/figure_quality_report.json` | Local checks for generated figures: registry binding, source-data substance (non-empty/parseable), nonblank pixels, alt text, and dimensions |
+| `output/data/figure_quality_report.json` | Local checks for generated figures: registry binding, source-data substance (non-empty/parseable), nonblank pixels, alt text, and dimensions. Documented release-stage transmission figures are allowlisted, and this report is informational rather than a readiness gate |
 | `output/data/figure_style.json` | Style provenance for the run — dpi, colormaps, fonts, and resolved colour palette used to render every figure (schema `template-autoresearch-figure-style-v1`; configured via `figures.yaml`) |
 | `output/data/autoresearch_security_profile.json` | Local deterministic security profile, network policy, integrity algorithm, framework labels, and explicit non-claims |
 | `output/data/autoresearch_threat_model.json` | STRIDE and ATT&CK-scoped local artifact threat model with assets, threats, controls, and residual risks |
@@ -105,7 +105,7 @@ Core data:
 | `output/data/manuscript_variables.json` | Variables injected into the manuscript |
 | `output/data/manuscript_variable_provenance.json` | Source artifact and JSON-pointer mapping for injected variables and fragments |
 | `output/data/manuscript_figure_blocks.json` | Registry-backed Pandoc figure blocks inserted into the hydrated manuscript |
-| `output/data/publication_ledger.json` | Release-stage ledger of prior releases; written by `write_transmission_bookends()` when `manuscript/config.yaml`'s `publication.transmission_bookends.enabled` is `true` — see [`docs/guides/publishing-guide.md`](https://github.com/docxology/template/blob/main/docs/guides/publishing-guide.md) |
+| `output/data/publication_ledger.json` | Release-stage ledger of prior releases; written by `write_transmission_bookends()` when `docs/manuscript/config.yaml`'s `publication.transmission_bookends.enabled` is `true` — see [`docs/guides/publishing-guide.md`](https://github.com/docxology/template/blob/main/docs/guides/publishing-guide.md) |
 | `output/data/transmission_manifest.json` | Release-stage transmission manifest paired with the publication ledger above |
 
 Figures:

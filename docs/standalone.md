@@ -4,7 +4,7 @@ Fork this repository and register the checkout in the pinned template runner
 using the [runbook](runbook.md). The shared runner provides the AutoResearch
 planner, artifact hashing, evidence registry, rendering, and validation.
 
-- Update [the manuscript config](manuscript/config.yaml), project metadata,
+- Update [the manuscript config](../docs/manuscript/config.yaml), project metadata,
   source ledger, and human-authored research program.
 - Define the new task, candidate budget, evidence requirements, and review
   decisions in the [project configuration](configuration.md).

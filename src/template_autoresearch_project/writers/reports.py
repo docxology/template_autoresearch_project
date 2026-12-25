@@ -231,7 +231,7 @@ def build_evidence_overview(project_root: Path, result: AutoResearchLoopResult) 
             for claim in result.claims
         ],
         "source_ledger": {
-            "path": "manuscript/source_ledger.yaml",
+            "path": ledger_path.relative_to(project_root).as_posix(),
             "entry_count": len(entries),
             "tier_counts": source_tier_counts(entries),
             "checked_age_buckets": source_age_summary(entries),

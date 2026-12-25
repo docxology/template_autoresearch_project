@@ -364,7 +364,7 @@ into frozen upstream checksum records and downstream references, with approval
 state `false`. The phase ledger records
 `2` bounded materialization pass(es), while the
 figure-quality report covers `25` registered
-figure(s) with validity `false`.
+figure(s) with validity `true`.
 
 ![Validated AutoResearch run with 7 stages, 6 supported claims, and 78 required artifacts from output/data/autoresearch_loop.json; the count summarizes readiness artifacts, not human approval. Generation method: Horizontal count summary from final loop metrics. Registry metadata records the generation method, source artifact, and claim boundary for validation.](../figures/autoresearch_stage_matrix.png){#fig:autoresearch_stage_matrix width="0.8\textwidth"}
 
