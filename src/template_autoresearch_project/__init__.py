@@ -30,3 +30,5 @@ __all__ = [
     "run_autoresearch_loop",
     "save_variables",
 ]
+
+__version__ = "0.4.0"
