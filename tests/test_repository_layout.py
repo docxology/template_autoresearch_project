@@ -66,19 +66,31 @@ def test_ci_workflow_runs_tests_and_manifest_check() -> None:
     assert "test_repository_layout.py" in workflow
 
 
-def test_ci_pytest_steps_receive_the_offline_platform_provider() -> None:
+def test_ci_only_provider_consumers_receive_pythonpath() -> None:
     import yaml
 
-    workflow = yaml.safe_load((PROJECT_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8"))
-    job = workflow["jobs"]["project-tests"]
-    job_env = job.get("env") or {}
-    pytest_steps = [step for step in job["steps"] if "pytest" in str(step.get("run", ""))]
-    assert pytest_steps
-    for step in pytest_steps:
-        merged = {**job_env, **(step.get("env") or {})}
-        pythonpath = str(merged.get("PYTHONPATH", ""))
-        assert "${{ runner.temp }}/ci-platform" in pythonpath, step.get("name")
-        assert "${{ github.workspace }}/src" in pythonpath, step.get("name")
+    workflow = PROJECT_ROOT / ".github" / "workflows" / "ci.yml"
+    job = yaml.safe_load(workflow.read_text(encoding="utf-8"))["jobs"]["project-tests"]
+    assert "PYTHONPATH" not in (job.get("env") or {})
+    expected_path = (
+        "${{ runner.temp }}/ci-platform:${{ github.workspace }}/src:${{ github.workspace }}"
+    )
+    consumers = set()
+    for step in job["steps"]:
+        command = step.get("run", "")
+        assert "PYTHONPATH=" not in command, step.get("name")
+        env = step.get("env") or {}
+        # Installing pytest with pip does not execute the test suite.
+        if "python -m pytest" in command or "python scripts/check_source_ledger.py" in command:
+            assert env.get("PYTHONPATH") == expected_path, step.get("name")
+            consumers.add(step["name"])
+        else:
+            assert "PYTHONPATH" not in env, step.get("name")
+    assert consumers == {
+        "Run project tests with coverage",
+        "Validate source ledger",
+        "Verify tracked research-object manifest",
+    }
 
 
 _MANUSCRIPT_PATH_RE = re.compile(
