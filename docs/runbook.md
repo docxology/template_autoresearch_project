@@ -34,11 +34,9 @@ The command executes the standard project stages:
 
 1. Compose plan via `build_autoresearch_plan()` and merge manuscript settings
    via `build_loop_config()`.
-2. Run intrinsic readiness checks (domain profile, experiment plan, pipeline
-   contracts, thin orchestrators).
-3. Write core artifacts (plan JSON, loop markdown, stage matrix CSV, figure).
-4. Write the first evidence registry snapshot from on-disk artifacts.
-5. Run the bounded local MNIST neural-network task and write resolved config,
+2. Write core artifacts (plan JSON, loop markdown, stage matrix CSV, figure).
+3. Write the first evidence registry snapshot from on-disk artifacts.
+4. Run the bounded local MNIST neural-network task and write resolved config,
    results, candidate ledger, confusion matrix, training history, error
    examples, probability records, classification diagnostics, calibration
    report, calibration-bin intervals, candidate accuracy intervals,
@@ -47,33 +45,37 @@ The command executes the standard project stages:
    diagnostics, candidate rank-stability diagnostics, report, benchmark score,
    candidate-selection audit, diagnostic-boundary report, candidate-score
    figure, rank-stability figure, and figure-quality report.
-6. Build file-backed claims and finalize loop JSON, review packet, summary, and
-   manuscript variables.
-7. Write method-contract artifacts: research program, idea ledger, run ledger,
+5. Build file-backed claims, write provisional loop payloads, and write
+   method-contract artifacts: research program, idea ledger, run ledger,
    deferred review decisions, benchmark grading report, and benchmark scores.
-8. Refresh loop payloads provisionally (`readiness_valid=False`) and write the
-   first local security artifacts, schema manifest, local research-object
-   manifest, phase ledger, and artifact manifest.
-9. Run extrinsic readiness checks (evidence registry, artifact manifest,
+6. Run pre-extrinsic phases: refresh loop payloads provisionally
+   (`readiness_valid=False`), write the first local security artifacts and the
+   manuscript variable/provenance/figure-block sidecars, and close membership
+   with the schema manifest, local research-object manifest, phase ledger, and
+   artifact manifest.
+7. Run intrinsic readiness checks (domain profile, experiment plan, pipeline
+   contracts, thin orchestrators, and AI disclosure via the manuscript variable
+   sidecar available in both `docs/manuscript` and `manuscript` layouts).
+8. Run extrinsic readiness checks (evidence registry, artifact manifest,
    required artifacts, method ledgers, review gates, benchmark outputs, and
-   enabled security artifacts).
-10. Write the combined intrinsic + extrinsic readiness report.
-11. Rebuild claims after readiness reports exist and refresh loop payloads with
+   enabled security artifacts) and write the combined intrinsic + extrinsic
+   readiness report.
+9. Rebuild claims after readiness reports exist and refresh loop payloads with
    final `readiness_valid` and output paths.
-12. Regenerate final figures and figure registry captions from the final loop
-   state, including candidate scores, confusion matrix, per-class accuracy,
-   learning curves, complexity/accuracy, error examples, calibration,
-   classification metrics, confusion pairs, generalization gaps, robustness
-   matrix, probability and margin distributions, bootstrap intervals, paired
-   correctness, selective accuracy, probability quality, training dynamics,
-   candidate rank stability, candidate lifecycle, local class balance, local
-   data contact sheet, readiness matrix, closure flow, security-control matrix,
-   and integrity chain.
-13. Write manuscript variables, registry-backed figure blocks, and variable
-   provenance sidecars.
-14. Rewrite the compact evidence-registry report, security artifacts, phase
-   ledger, schema manifest, local research-object manifest, figure-quality
-   report, and artifact manifest.
+10. Regenerate final figures and figure registry captions from the final loop
+    state, including candidate scores, confusion matrix, per-class accuracy,
+    learning curves, complexity/accuracy, error examples, calibration,
+    classification metrics, confusion pairs, generalization gaps, robustness
+    matrix, probability and margin distributions, bootstrap intervals, paired
+    correctness, selective accuracy, probability quality, training dynamics,
+    candidate rank stability, candidate lifecycle, local class balance, local
+    data contact sheet, readiness matrix, closure flow, security-control matrix,
+    and integrity chain.
+11. Write manuscript variables, registry-backed figure blocks, and variable
+    provenance sidecars.
+12. Rewrite the compact evidence-registry report, security artifacts, phase
+    ledger, schema manifest, local research-object manifest, figure-quality
+    report, and artifact manifest.
 
 The evidence registry is validated in memory. By default,
 `output/reports/evidence_registry.json` is a compact reviewer-facing summary
@@ -150,3 +152,13 @@ python -m pytest tests/test_repository_layout.py -q
 and that no duplicate legacy modules or `src.*` test imports remain. The
 installed-wheel acceptance test stays opt-in because it needs a full platform
 checkout with locked build tools.
+
+The vendored `_template_resources/infrastructure/docker/` assets are a
+reference snapshot of the platform 5.3.0 container definition. Their Compose
+build context is `_template_resources/`, which carries only `infrastructure/`
+and omits the platform root files (`pyproject.toml`, `uv.lock`,
+`.python-version`, `README.md`, and `LICENSE`) required by the Dockerfile.
+Before invoking Compose, materialize a complete platform context as described
+in
+[`_template_resources/infrastructure/docker/README.md`](../_template_resources/infrastructure/docker/README.md#materializing-a-standalone-build);
+`test_repository_layout.py` checks that these inputs stay documented.

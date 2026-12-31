@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
 
 from infrastructure.autoresearch import BudgetPolicy
 
-from template_autoresearch_project.loop.config import AutoResearchLoopConfig, HumanReviewState
+from template_autoresearch_project.loop.config import AutoResearchLoopConfig, HumanReviewState, load_loop_config
 from template_autoresearch_project.ml.task import run_bounded_ml_task
 from template_autoresearch_project.loop.models import AutoResearchLoopResult, LoopStageResult
 from template_autoresearch_project.writers.reports import (
@@ -189,6 +190,16 @@ def test_render_ml_experiment_report_includes_candidate_ledger(project_root: Pat
     assert "LLM calls used: 0" in markdown
 
 
+def test_benchmark_boundary_uses_the_task_dataset_path(project_root: Path) -> None:
+    config = load_loop_config(project_root)
+    result = run_bounded_ml_task(project_root, BudgetPolicy(max_iterations=1))
+    task = replace(result.task_config, dataset_path="data/custom-fixture.npz")
+    boundary = build_benchmark_boundary(project_root, config, ml_result=replace(result, task_config=task))
+
+    assert boundary["fixture_scope"]["dataset"] == task.dataset_path
+    assert boundary["fixture_scope"]["task_name"] == task.name
+
+
 def test_benchmark_boundary_declares_scope_and_non_claims(project_root: Path) -> None:
     config = AutoResearchLoopConfig(
         topic="Demo",
@@ -204,6 +215,7 @@ def test_benchmark_boundary_declares_scope_and_non_claims(project_root: Path) ->
 
     assert boundary["schema"] == "template-autoresearch-benchmark-boundary-v1"
     assert boundary["fixture_scope"]["offline_only"] is True
+    assert boundary["fixture_scope"]["dataset"] == "local fixture"
     assert boundary["metric"]["direction"] == "maximize"
     assert boundary["statistical_methods"]
     assert "not publication approval" in boundary["non_claims"]

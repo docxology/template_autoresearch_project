@@ -8,15 +8,7 @@ from pathlib import Path
 from _bootstrap import ensure_project_paths
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-REPO_ROOT = next(
-    (
-        candidate
-        for candidate in (PROJECT_ROOT, *PROJECT_ROOT.parents)
-        if (candidate / "infrastructure").is_dir() and (candidate / "pyproject.toml").is_file()
-    ),
-    PROJECT_ROOT,
-)
-ensure_project_paths(PROJECT_ROOT, repo_root=REPO_ROOT)
+REPO_ROOT = ensure_project_paths(PROJECT_ROOT)
 
 from template_autoresearch_project.loop.settlement import settle_standalone_hydration  # noqa: E402
 

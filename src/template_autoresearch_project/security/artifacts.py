@@ -26,6 +26,7 @@ def write_security_artifacts(
     *,
     generated_at: str,
     ml_result: MLTaskResult,
+    repo_root: Path | None = None,
 ) -> list[Path]:
     """Write local security profile, threat model, inventory, attestation, report, and figures."""
     output = project_root / "output"
@@ -37,7 +38,9 @@ def write_security_artifacts(
 
     profile = security_profile_payload(config, generated_at=generated_at)
     threat_model = threat_model_payload(config, generated_at=generated_at)
-    inventory = supply_chain_inventory_payload(project_root, output_paths, generated_at=generated_at)
+    inventory = supply_chain_inventory_payload(
+        project_root, output_paths, generated_at=generated_at, repo_root=repo_root
+    )
     inventory_export = local_inventory_export_payload(inventory, generated_at=generated_at)
     attestation = integrity_attestation_payload(project_root, inventory, generated_at=generated_at)
     review_markdown = render_security_review_markdown(profile, threat_model, inventory, attestation)

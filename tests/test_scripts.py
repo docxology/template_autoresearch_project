@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import os
 import py_compile
+import runpy
 import subprocess
 import sys
 from pathlib import Path
+
+from template_autoresearch_project.loop.models import AutoResearchLoopResult
 
 SCRIPT_NAMES = (
     "run_autoresearch_loop.py",
@@ -25,6 +28,29 @@ def test_project_scripts_use_shared_bootstrap(project_root: Path) -> None:
         source = _script_source(project_root, name)
         assert "from _bootstrap import ensure_project_paths" in source
         assert "sys.path.insert" not in source
+
+
+def test_bootstrap_uses_only_project_or_platform_roots(tmp_path: Path) -> None:
+    from template_autoresearch_project.loop.config import _repository_root
+
+    script = Path(__file__).resolve().parents[1] / "scripts" / "_bootstrap.py"
+    ensure_paths = runpy.run_path(str(script))["ensure_project_paths"]
+    platform = tmp_path / "platform"
+    (platform / "infrastructure").mkdir(parents=True)
+    (platform / "pyproject.toml").write_text("[project]\n", encoding="utf-8")
+    standalone = platform / "unrelated" / "nested" / "standalone"
+    standalone.mkdir(parents=True)
+    original = sys.path[:]
+    try:
+        assert ensure_paths(standalone) == _repository_root(standalone) == standalone.resolve()
+        assert str(platform) not in sys.path
+        for location in ("projects", "projects/templates", "projects/active"):
+            project = platform / location / "example"
+            project.mkdir(parents=True)
+            assert ensure_paths(project) == _repository_root(project) == platform.resolve()
+        assert ensure_paths(standalone, repo_root=platform) == platform.resolve()
+    finally:
+        sys.path[:] = original
 
 
 def test_run_autoresearch_loop_script_is_thin_orchestrator(project_root: Path) -> None:
@@ -54,7 +80,10 @@ def test_regenerate_mnist_fixture_script_is_thin_orchestrator(project_root: Path
     assert "regenerate_mnist_fixture(PROJECT_ROOT)" in source
 
 
-def test_manuscript_variable_script_writes_resolved_sources(project_root: Path) -> None:
+def test_manuscript_variable_script_writes_resolved_sources(
+    project_root: Path, autoresearch_loop_result: AutoResearchLoopResult
+) -> None:
+    assert autoresearch_loop_result.readiness_valid
     script = project_root / "scripts" / "z_generate_manuscript_variables.py"
     env = {
         key: value

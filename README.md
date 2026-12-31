@@ -112,6 +112,13 @@ python scripts/z_generate_manuscript_variables.py
 python scripts/check_source_ledger.py
 ```
 
+The standalone loop reads this checkout's `autoresearch.yaml`, including the
+candidate budget, benchmark tasks, required artifacts, and security profile.
+A fork uses its own project directory even if the platform has a project with
+the same name. The benchmark boundary records the task's configured
+`dataset_path`. See the [manuscript checks](docs/manuscript/README.md) for a
+local Markdown render after hydration.
+
 The per-project test/coverage gate (≥90% on `src/`, enforced by
 `pyproject.toml` `fail_under = 90`):
 

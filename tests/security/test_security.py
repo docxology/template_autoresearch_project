@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+import hashlib
 import shutil
 from pathlib import Path
 
@@ -56,6 +57,26 @@ def test_security_profile_and_threat_model_payloads_are_bounded() -> None:
     assert threat_model["summary"]["threat_count"] == 7
     assert threat_model["summary"]["control_count"] == 7
     assert {row["id"] for row in threat_model["controls"]} >= {"ctrl-offline", "ctrl-review", "ctrl-hashes"}
+
+
+def test_inventory_hashes_the_selected_repository_metadata(tmp_path: Path) -> None:
+    platform = tmp_path / "platform"
+    project = platform / "unrelated" / "nested" / "standalone"
+    project.mkdir(parents=True)
+    for root in (project, platform):
+        for name in ("pyproject.toml", "uv.lock"):
+            (root / name).write_text(f"{root.name} {name}", encoding="utf-8")
+
+    for explicit in (None, platform):
+        inventory = supply_chain_inventory_payload(
+            project, [], generated_at="2026-05-26T00:00:00+00:00", repo_root=explicit
+        )
+        inputs = {row["id"]: row for row in inventory["inputs"]}
+        for identifier, filename in (("pyproject", "pyproject.toml"), ("uv_lock", "uv.lock")):
+            for scope, location in (("root", explicit or project), ("project", project)):
+                row = inputs[f"{scope}_{identifier}"]
+                assert row["sha256"] == hashlib.sha256((location / filename).read_bytes()).hexdigest()
+                assert row["path"] == (f"<repo-root>/{filename}" if scope == "root" else filename)
 
 
 def test_inventory_and_attestation_report_pass_missing_and_mismatch_cases(

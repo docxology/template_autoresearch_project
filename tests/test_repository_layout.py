@@ -5,10 +5,25 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import tomllib
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 _LEGACY_IMPORT_RE = re.compile(r"^\s*(?:from|import)\s+src\.", re.MULTILINE)
+
+
+def test_catalog_versions_match_the_package() -> None:
+    import yaml
+    from template_autoresearch_project import __version__
+
+    metadata = tomllib.loads((PROJECT_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    version = metadata["project"]["version"]
+    assert __version__ == version
+    paper = yaml.safe_load((PROJECT_ROOT / "docs/manuscript/config.yaml").read_text(encoding="utf-8"))
+    assert paper["paper"]["version"] == paper["publication"]["intended_version"] == version
+    assert yaml.safe_load((PROJECT_ROOT / "CITATION.cff").read_text(encoding="utf-8"))["version"] == version
+    for name in ("codemeta.json", ".zenodo.json"):
+        assert json.loads((PROJECT_ROOT / name).read_text(encoding="utf-8"))["version"] == version, name
 
 
 def test_src_top_level_contains_only_the_package() -> None:
@@ -28,6 +43,44 @@ def test_tests_do_not_import_the_removed_legacy_src_tree() -> None:
         if _LEGACY_IMPORT_RE.search(text):
             offenders.append(path.relative_to(PROJECT_ROOT).as_posix())
     assert offenders == []
+
+
+def test_vendored_compose_build_inputs_are_present_or_documented() -> None:
+    import yaml
+
+    docker_dir = PROJECT_ROOT / "_template_resources/infrastructure/docker"
+    compose = yaml.safe_load((docker_dir / "docker-compose.yml").read_text(encoding="utf-8"))
+    build = compose["services"]["research-template"]["build"]
+    context = (docker_dir / build["context"]).resolve()
+    dockerfile = (context / build["dockerfile"]).resolve()
+    assert context == (PROJECT_ROOT / "_template_resources").resolve()
+    assert dockerfile == (docker_dir / "Dockerfile").resolve()
+    assert dockerfile.is_file()
+
+    dockerfile_text = dockerfile.read_text(encoding="utf-8")
+    copy_line = re.search(
+        r"^COPY\s+[^\n]*\bpyproject\.toml\s+uv\.lock\s+\.python-version\b",
+        dockerfile_text,
+        re.MULTILINE,
+    )
+    assert copy_line, "Dockerfile dependency COPY inputs changed; update this check"
+    inputs = ("pyproject.toml", "uv.lock", ".python-version")
+    missing = [name for name in inputs if not (context / name).is_file()]
+    readme = (docker_dir / "README.md").read_text(encoding="utf-8")
+    if missing:
+        # Reference-only snapshot: the materialization prerequisite must be explicit.
+        assert "reference" in readme.lower()
+        assert "materializ" in readme.lower()
+        for name in (*missing, "README.md", "LICENSE"):
+            assert f"`{name}`" in readme, name
+        assert "docker compose" in readme
+    else:
+        assert not missing
+
+    metadata = tomllib.loads((PROJECT_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    platform_version = metadata["tool"]["template"]["platform_version"]
+    assert f"`research-project-template` {platform_version}" in readme
+    assert platform_version in readme
 
 
 def test_committed_research_object_manifest_matches_checkout() -> None:

@@ -9,7 +9,6 @@ from pathlib import Path
 from infrastructure.autoresearch import (
     AutoResearchPlan,
     AutoResearchReport,
-    build_autoresearch_plan,
     validate_autoresearch_plan,
     write_autoresearch_report,
 )
@@ -150,20 +149,20 @@ def _verify_frozen_upstream(project_root: Path, frozen: tuple[dict, dict | None]
 
 def settle_standalone_hydration(project_root: Path, repo_root: Path) -> list[Path]:
     """Strictly consume real loop outputs; settle catalogs, hydration, then validate."""
+    from .config import _project_plan
     from ..manuscript.artifact_loader import load_loop_artifacts
     from ..manuscript.manuscript_variables import compute_variables, write_manuscript_hydration_artifacts
     from ..writers.manifests import write_artifact_manifest, write_research_object_manifest, write_schema_manifest
     from infrastructure.rendering.manuscript_injection import (
         _hydration_member,
         _rebase_output_links_for_destination,
-        hydrate_manuscript_tree,
-        stale_hydration_paths,
         substitute_manuscript_text,
     )
+    from .manuscript_hydration import hydrate_manuscript_tree, stale_hydration_paths
 
     # Refuse invalid inputs before writing sidecars, resolved sources or a primary manifest.
     artifacts = load_loop_artifacts(project_root, require_valid=True)
-    plan = build_autoresearch_plan(repo_root, project_root.name, projects_dir=str(project_root.parent))
+    plan = _project_plan(project_root, repo_root)
     generated_at = str(artifacts.loop["generated_at"])
     mode = output_inventory_mode_for_project(repo_root, project_root)
     inventory = collect_stable_output_inventory(project_root / "output", inventory_mode=mode)

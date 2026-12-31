@@ -142,6 +142,7 @@ def run_pre_readiness_visual_phase(ctx: LoopRunContext, result: AutoResearchLoop
                 ctx.output_paths,
                 generated_at=ctx.generated_at,
                 ml_result=ctx.ml_result,
+                repo_root=ctx.repo_root,
             ),
         )
     append_paths(

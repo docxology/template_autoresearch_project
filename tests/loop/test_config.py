@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+import shutil
 from pathlib import Path
 
 import pytest
+import yaml
 from infrastructure.autoresearch import build_autoresearch_plan, parse_string_sequence
 
 from template_autoresearch_project.loop.config import (
+    _project_plan,
     build_loop_config,
     load_human_review,
     load_loop_config,
@@ -19,6 +22,7 @@ def test_load_loop_config_reads_questions_and_artifacts(project_root: Path) -> N
     repo_root = project_root.parents[2]
     plan = build_autoresearch_plan(repo_root, project_root.name)
     config = load_loop_config(project_root, plan)
+    assert _project_plan(project_root).repo_root == repo_root
 
     assert config.topic.startswith("Deterministic bounded AutoResearch")
     assert len(config.research_questions) == 6
@@ -31,6 +35,45 @@ def test_load_loop_config_reads_questions_and_artifacts(project_root: Path) -> N
     assert config.security_profile.mode == "local_deterministic"
     assert config.human_review.publication_approved is False
     assert config.human_review.source_exists is True
+
+
+def test_plan_is_bound_to_the_requested_project(tmp_path: Path) -> None:
+    source = Path(__file__).resolve().parents[2]
+    project = tmp_path / "standalone-fork"
+    for name in (
+        "pyproject.toml", "autoresearch.yaml", "domain_profile.yaml", "experiment_plan.yaml",
+        "human_review.yaml", "docs/manuscript/config.yaml",
+        "docs/manuscript/00_abstract.md",
+    ):
+        destination = project / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source / name, destination)
+    overlay = project / "autoresearch.yaml"
+    settings = yaml.safe_load(overlay.read_text(encoding="utf-8"))
+    settings["topic"] = "Fork-specific research question"
+    settings["budget"]["max_iterations"] = 3
+    overlay.write_text(yaml.safe_dump(settings), encoding="utf-8")
+
+    config = load_loop_config(project)
+    assert config.topic == settings["topic"]
+    assert config.budget_policy.max_iterations == 3
+    assert config.security_profile.enabled
+    assert config.benchmark_tasks and config.review_gates
+    assert set(settings["required_artifacts"]) <= set(config.required_artifacts)
+
+    platform = tmp_path / "platform"
+    shadow = platform / "projects" / "active" / project.name
+    shadow.mkdir(parents=True)
+    (shadow / "autoresearch.yaml").write_text("topic: Wrong project\n", encoding="utf-8")
+    for root in (None, platform):
+        plan = _project_plan(project, root)
+        assert plan.repo_root == (root or project).resolve()
+        assert plan.project_root == project.resolve()
+        assert Path(plan.config.source_path) == overlay.resolve()
+        assert plan.config.strict and plan.config.topic == settings["topic"]
+        assert plan.config.budget_policy.max_iterations == 3
+        assert plan.quality_checks == tuple(settings["quality_checks"])
+        assert plan.stage_gates == tuple(settings["stage_gates"])
 
 
 def test_build_loop_config_uses_plan_required_artifacts(project_root: Path) -> None:
