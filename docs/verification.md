@@ -13,6 +13,13 @@ python -m pytest -q
 | Documentation | `docs/` pages and local links resolve |
 | Versioning | version `0.4.0` is consistent across metadata files |
 
+Run `actionlint .github/workflows/ci.yml` to check workflow expressions.
+The project test suite, source ledger and manifest checks use the offline
+provider prepared in the runner temporary directory. Each step declares
+`PYTHONPATH` locally so checkout and dependency installation run without
+the project import path. Run `python -m pytest tests/test_repository_layout.py -q`
+to check this boundary.
+
 ## Expected results
 
 Tests pass and the repository satisfies the required checks of

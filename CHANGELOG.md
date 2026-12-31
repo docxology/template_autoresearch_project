@@ -6,6 +6,11 @@ All notable changes to `template_autoresearch_project` are documented here. The 
 
 ## [Unreleased]
 
+### Fixed
+
+- Scoped the offline provider path to the three CI steps that import it.
+  The layout check now distinguishes running pytest from installing it.
+
 ## [0.4.0] - 2026-12-26
 
 ### Added
