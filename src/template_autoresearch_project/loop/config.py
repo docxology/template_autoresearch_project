@@ -17,6 +17,7 @@ from infrastructure.autoresearch import (
     ResearchIdea,
     ReviewGate,
     SecurityProfile,
+    build_autoresearch_plan,
     parse_string_sequence,
 )
 from infrastructure.core.project_paths import resolve_source_manuscript_dir
@@ -209,14 +210,34 @@ def build_loop_config(
     )
 
 
+def _repository_root(project_root: Path, repo_root: Path | None = None) -> Path:
+    """Preserve an explicit platform root or use the containing project layout."""
+    if repo_root is not None:
+        return repo_root.resolve()
+    project = project_root.resolve()
+    for parent in (project.parent, project.parent.parent):
+        if (
+            parent.name == "projects"
+            and (parent.parent / "infrastructure").is_dir()
+            and (parent.parent / "pyproject.toml").is_file()
+        ):
+            return parent.parent
+    return project
+
+
+def _project_plan(project_root: Path, repo_root: Path | None = None) -> AutoResearchPlan:
+    """Bind the SDK planner to this exact project, even with a separate platform checkout."""
+    project = project_root.resolve()
+    return build_autoresearch_plan(
+        _repository_root(project, repo_root), project.name, projects_dir=str(project.parent)
+    )
+
+
 def load_loop_config(project_root: Path, plan: AutoResearchPlan | None = None) -> AutoResearchLoopConfig:
     """Load loop configuration, optionally merged with a composed plan."""
     settings = load_manuscript_loop_settings(project_root)
     if plan is None:
-        from infrastructure.autoresearch import build_autoresearch_plan
-
-        repo_root = project_root.parents[2]
-        plan = build_autoresearch_plan(repo_root, project_root.name)
+        plan = _project_plan(project_root)
     return build_loop_config(plan, settings, human_review=load_human_review(project_root / "human_review.yaml"))
 
 

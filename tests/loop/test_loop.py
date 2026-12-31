@@ -22,7 +22,7 @@ from template_autoresearch_project.loop.loop import build_claims, run_autoresear
 from template_autoresearch_project.loop.models import AutoResearchLoopResult
 
 
-def _run_loop_without_coverage(project: Path, repo: Path) -> AutoResearchLoopResult:
+def _run_loop_without_coverage(project: Path, repo: Path | None) -> AutoResearchLoopResult:
     """Run a secondary smoke loop without tracing every training operation."""
     coverage_module = sys.modules.get("coverage")
     coverage_class = getattr(coverage_module, "Coverage", None)
@@ -427,7 +427,27 @@ def test_run_autoresearch_loop_on_clean_scaffold(tmp_path: Path, repo_root: Path
         path = project / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content)
-    result = _run_loop_without_coverage(project, repo_root)
+    result = _run_loop_without_coverage(project, repo_root if inherited else None)
+
+    data = project / "output" / "data"
+    plan = json.loads((data / "autoresearch_plan.json").read_text(encoding="utf-8"))
+    expected_root = "<repo-root>"
+    if inherited:
+        expected_root = (
+            f"<repo-root>/{project.resolve().relative_to(repo_root).as_posix()}"
+            if project.resolve().is_relative_to(repo_root)
+            else "<project-root>"
+        )
+    assert plan["project_root"] == expected_root
+    assert plan["config"]["source_path"] == f"{expected_root}/autoresearch.yaml"
+    assert plan["config"]["strict"] is True
+    assert result.config.budget_policy.max_iterations == 4
+    assert result.config.security_profile.enabled
+    assert result.config.benchmark_tasks and result.config.review_gates
+    assert result.ml_task["transformer_evaluated"] is True
+    boundary = json.loads((data / "benchmark_boundary.json").read_text(encoding="utf-8"))
+    task = json.loads((data / "mnist_task_config.json").read_text(encoding="utf-8"))
+    assert boundary["fixture_scope"]["dataset"] == task["dataset_path"]
 
     manifest_path = project / "output" / "reports" / "artifact_manifest.json"
     manifest = artifact_manifest_from_payload(json.loads(manifest_path.read_text(encoding="utf-8")))

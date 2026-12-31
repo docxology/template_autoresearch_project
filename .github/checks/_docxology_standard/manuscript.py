@@ -35,6 +35,8 @@ except ImportError:  # lightweight stdlib-only fallback for minimal manuscript v
 
 MANUSCRIPT_DIR = Path("docs/manuscript")
 DEFAULT_OUTPUT_DIR = Path("output/manuscript")
+VARIABLES_PATH = Path("output/data/manuscript_variables.json")
+_TOKEN = re.compile(r"\{\{([A-Z][A-Z0-9_]*)\}\}")
 RENDER_SCHEMA = "docxology-manuscript-render/2"
 SOURCE_DATE_EPOCH = "1798156800"  # 2026-12-25T00:00:00Z, fixed for reproducible PDF dates
 _PLACEHOLDER = re.compile(r"\{\{[^{}]+\}\}|<<[A-Z][A-Z0-9_]+>>")
@@ -88,6 +90,37 @@ def _listed_files(root: Path, config: dict[str, object]) -> tuple[list[str], lis
             continue
         names.append(item)
     return names, errors
+
+
+def _load_variables(root: Path) -> dict[str, str]:
+    """Use the loop's variable map without importing or executing the analysis."""
+    path = root / VARIABLES_PATH
+    if not path.is_file():
+        return {}
+    values = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(values, dict) or not all(isinstance(value, str) for value in values.values()):
+        raise ValueError(f"{VARIABLES_PATH} must map token names to strings")
+    return values
+
+
+def _resolved_section(path: Path, variables: dict[str, str]) -> str:
+    """Expand canonical tokens once. Leave unknown or empty values for the required check."""
+    def substitute(match: re.Match[str]) -> str:
+        value = variables.get(match[1], "")
+        return value if value.strip() else match[0]
+
+    return _TOKEN.sub(substitute, path.read_text(encoding="utf-8"))
+
+
+def _render_inputs(root: Path, names: list[str]) -> dict[str, object]:
+    base = manuscript_dir(root)
+    variables = root / VARIABLES_PATH
+    return {
+        "sources": {name: _sha256(base / name) for name in names},
+        "bibliography": _sha256(base / "references.bib"),
+        "config": _sha256(base / "config.yaml"),
+        "variables": _sha256(variables) if variables.is_file() else None,
+    }
 
 
 def validate_manuscript(root: Path) -> list[dict[str, str]]:
@@ -150,6 +183,11 @@ def validate_manuscript(root: Path) -> list[dict[str, str]]:
 
     names, errors = _listed_files(root, config)
     checks.append(_check("manuscript.files", "required", not errors and bool(names), "; ".join(errors) or f"{len(names)} sections"))
+    try:
+        variables = _load_variables(root)
+    except (OSError, ValueError) as error:
+        checks.append(_check("manuscript.variables", "required", False, str(error)))
+        return checks
     missing: list[str] = []
     placeholders: list[str] = []
     for name in names:
@@ -157,7 +195,7 @@ def validate_manuscript(root: Path) -> list[dict[str, str]]:
         if not candidate.is_file() or candidate.stat().st_size == 0:
             missing.append(name)
             continue
-        text = candidate.read_text(encoding="utf-8", errors="replace")
+        text = _resolved_section(candidate, variables)
         if _PLACEHOLDER.search(text):
             placeholders.append(name)
     checks.append(_check("manuscript.files.exist", "required", not missing, ", ".join(missing) or "all present and non-empty"))
@@ -248,7 +286,10 @@ def render_manuscript(
 
     out = (Path(output_dir) if output_dir else root / DEFAULT_OUTPUT_DIR).resolve()
     out.mkdir(parents=True, exist_ok=True)
-    combined = "\n\n".join((base / name).read_text(encoding="utf-8").strip() for name in names) + "\n"
+    variables = _load_variables(root)
+    combined = "\n\n".join(_resolved_section(base / name, variables).strip() for name in names) + "\n"
+    if _PLACEHOLDER.search(combined):
+        raise ValueError("unresolved manuscript placeholders")
     combined_path = out / "_combined_manuscript.md"
     combined_path.write_text(combined, encoding="utf-8")
 
@@ -314,9 +355,7 @@ def render_manuscript(
         "schema": RENDER_SCHEMA,
         "title": title,
         "version": version,
-        "sources": {name: _sha256(base / name) for name in names},
-        "bibliography": _sha256(base / "references.bib"),
-        "config": _sha256(base / "config.yaml"),
+        **_render_inputs(root, names),
         "outputs": outputs,
         "formats": list(requested),
         "renderers": renderers,
@@ -340,12 +379,16 @@ def check_manuscript(root: Path, output_dir: Path | None = None) -> list[dict[st
     except json.JSONDecodeError as error:
         checks.append(_check("manuscript.render.manifest", "required", False, f"invalid manifest: {error}"))
         return checks
-    base = manuscript_dir(root)
-    sources = manifest.get("sources") or {}
-    stale = [name for name, digest in sources.items() if not (base / name).is_file() or _sha256(base / name) != digest]
+    if any(check["status"] == "fail" for check in checks):
+        return checks
+    names, _ = _listed_files(root, load_config(root))
+    inputs = _render_inputs(root, names)
+    stale = [key for key, value in inputs.items() if manifest.get(key) != value]
     checks.append(_check("manuscript.render.sources", "required", not stale, ", ".join(stale) or "sources match manifest"))
     outputs = manifest.get("outputs") or {}
     bad = [name for name, digest in outputs.items() if not (out / name).is_file() or _sha256(out / name) != digest]
+    if "_combined_manuscript.md" not in outputs:
+        bad.append("_combined_manuscript.md")
     checks.append(_check("manuscript.render.outputs", "required", not bad, ", ".join(bad) or "outputs match manifest"))
     return checks
 

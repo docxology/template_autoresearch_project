@@ -9,7 +9,7 @@ from typing import Any
 from infrastructure.core.pipeline.artifacts import compute_sha256
 from infrastructure.core.project_paths import resolve_source_manuscript_dir
 
-from ..loop.config import AutoResearchLoopConfig
+from ..loop.config import AutoResearchLoopConfig, _repository_root
 from ..loop.json_coerce import mapping_list
 from ..writers.integrity_boundary import is_upstream_output
 
@@ -180,11 +180,13 @@ def supply_chain_inventory_payload(
     output_paths: list[Path],
     *,
     generated_at: str,
+    repo_root: Path | None = None,
 ) -> dict[str, object]:
     """Checksum frozen upstream inputs/leaves, never downstream presentation bytes."""
+    root = _repository_root(project_root, repo_root)
     input_paths = (
-        ("root_pyproject", project_root.parents[2] / "pyproject.toml", False),
-        ("root_uv_lock", project_root.parents[2] / "uv.lock", False),
+        ("root_pyproject", root / "pyproject.toml", False),
+        ("root_uv_lock", root / "uv.lock", False),
         ("project_pyproject", project_root / "pyproject.toml", False),
         ("project_uv_lock", project_root / "uv.lock", False),
         ("autoresearch_config", project_root / "autoresearch.yaml", True),

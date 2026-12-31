@@ -157,7 +157,7 @@ def build_benchmark_boundary(
     return {
         "schema": "template-autoresearch-benchmark-boundary-v1",
         "fixture_scope": {
-            "dataset": getattr(task, "dataset", "local fixture") if task is not None else "local fixture",
+            "dataset": getattr(task, "dataset_path", None) or "local fixture",
             "task_name": getattr(task, "name", "bounded local readiness benchmark")
             if task is not None
             else "bounded local readiness benchmark",

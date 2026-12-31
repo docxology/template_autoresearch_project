@@ -68,3 +68,11 @@ project_config:
     - id: "rq1"
       question: "What bounded offline research question should this fork answer?"
       expected_evidence: "output/reports/autoresearch_loop.md"
+
+files:
+  - "00_abstract.md"
+  - "01_introduction.md"
+  - "02_methodology.md"
+  - "03_results.md"
+  - "04_conclusion.md"
+  - "99_references.md"

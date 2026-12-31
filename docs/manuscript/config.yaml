@@ -90,6 +90,9 @@ project_config:
       expected_evidence: "output/data/autoresearch_integrity_attestation.json"
 
 files:
-  - "02_methods.md"
-  - "04_discussion.md"
+  - "00_abstract.md"
+  - "01_introduction.md"
+  - "02_methodology.md"
+  - "03_results.md"
+  - "04_conclusion.md"
   - "99_references.md"

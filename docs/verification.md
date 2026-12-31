@@ -1,6 +1,7 @@
 # Verification — template_autoresearch_project
 
-Run these checks from a clean checkout:
+Prepare the [standalone test environment](../STANDALONE.md#full-suite-source-integration)
+and run these checks from a clean checkout:
 
 ```bash
 python -m pytest -q
@@ -9,9 +10,10 @@ python -m pytest -q
 | Surface | Verified by |
 | --- | --- |
 | Tests | `python -m pytest -q` |
-| Manuscript sources | files listed in `docs/manuscript/config.yaml` exist, are non-empty, and contain no unresolved placeholders |
+| Manuscript sources | [render and check](manuscript/README.md) all six declared sections with the loop's variable map |
 | Documentation | `docs/` pages and local links resolve |
-| Versioning | version `0.4.0` is consistent across metadata files |
+| Vendored container assets | [docker README](../_template_resources/infrastructure/docker/README.md) documents the platform-root inputs required to materialize a Compose build context |
+| Versioning | package, citation, CodeMeta, Zenodo metadata, and paper declare `0.4.0`. The last published deposit retains its own version |
 
 Run `actionlint .github/workflows/ci.yml` to check workflow expressions.
 The project test suite, source ledger and manifest checks use the offline

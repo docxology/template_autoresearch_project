@@ -8,7 +8,6 @@ from pathlib import Path
 
 from infrastructure.autoresearch import (
     AutoResearchPlan,
-    build_autoresearch_plan,
     validate_autoresearch_plan,
     write_autoresearch_report,
 )
@@ -21,6 +20,7 @@ from infrastructure.validation.evidence_registry import (
 from ..writers.artifact_content import is_substantive_artifact
 from .config import (
     AutoResearchLoopConfig,
+    _project_plan,
     build_loop_config,
     load_human_review,
     load_manuscript_loop_settings,
@@ -82,20 +82,19 @@ def run_autoresearch_loop(project_root: Path, repo_root: Path | None = None) -> 
 
     Args:
         project_root: Path to the project directory whose loop is executed.
-        repo_root: Optional repository root; defaults to the project's third parent.
+        repo_root: Optional platform root. Standalone checkouts default to the project itself.
 
     Returns:
         AutoResearchLoopResult snapshot of the completed loop (stages, claims,
         readiness verdict, and existence-filtered output paths).
     """
     project_root = project_root.resolve()
-    repo_root = (repo_root or project_root.parents[2]).resolve()
+    plan = _project_plan(project_root, repo_root)
+    repo_root = plan.repo_root
     project_name = project_root.name
-    plan = build_autoresearch_plan(repo_root, project_name)
     settings = load_manuscript_loop_settings(project_root)
     human_review = load_human_review(project_root / "human_review.yaml")
     config = build_loop_config(plan, settings, human_review=human_review)
-    readiness_pre = validate_autoresearch_plan(plan, project_root, phase="intrinsic")
     stage_results = build_stage_results(config, plan_stage_count=len(plan.stages))
     # Deterministic (HEAD commit time) in TEMPLATE_DETERMINISTIC / SOURCE_DATE_EPOCH
     # mode so the emitted artifacts are byte-stable across runs; wall-clock otherwise.
@@ -162,6 +161,10 @@ def run_autoresearch_loop(project_root: Path, repo_root: Path | None = None) -> 
     )
     run_pre_extrinsic_phases(ctx, pre_readiness)
 
+    # Intrinsic checks include AI disclosure. In the standalone docs/manuscript
+    # layout that evidence is the loop's manuscript_variables.json, written by
+    # the pre-extrinsic visual phase, so validate after the sidecar exists.
+    readiness_pre = validate_autoresearch_plan(plan, project_root, phase="intrinsic")
     readiness_valid, readiness_report = resolve_extrinsic_readiness(plan, project_root, ctx, readiness_pre)
     ctx.output_paths.extend(write_autoresearch_report(project_root, readiness_report))
     claims = build_claims(config, project_root)
